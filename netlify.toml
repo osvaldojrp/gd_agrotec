@@ -1,0 +1,13 @@
+# Site estático: sem etapa de build, publica a raiz do repositório.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/casos/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

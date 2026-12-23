@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caso 03 · Telhados medidos por IA para o cadastro do IPTU | GD Agrotech</title>
+  <meta name="description" content="328 edificações de um bairro mapeadas com o SAM 3.1: paredes retas, altura pelo modelo de superfície e alertas para conferência.">
+  <meta name="theme-color" content="#002933">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Caso 03 · Telhados medidos por IA para o cadastro do IPTU | GD Agrotech">
+  <meta property="og:description" content="328 edificações de um bairro mapeadas com o SAM 3.1: paredes retas, altura pelo modelo de superfície e alertas para conferência.">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/gd-mark.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/favicon-48.png">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/gd.css">
+
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="GD Agrotech, página inicial">
+        <img class="mark" src="../assets/brand/gd-mark.svg" alt="" width="40" height="40">
+        <img class="word" src="../assets/brand/gd-wordmark-pale.svg" alt="GD Agrotech" width="194" height="15">
+      </a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a href="../index.html#solucoes">Soluções</a>
+        <a href="../index.html#tecnologia">Tecnologia</a>
+        <a href="../index.html#cases" aria-current="page">Cases</a>
+        <a href="../index.html#sobre">Sobre</a>
+        <a href="../index.html#contato">Contato</a>
+        <a class="btn btn--primary" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO DO CASE ============ -->
+    <section class="case-hero grid-bg">
+      <div class="hero__bg"><img src="img/caso3/capa.jpg" alt="" fetchpriority="high"></div>
+      <div class="container">
+        <nav class="crumbs" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="../index.html#cases">Cases</a><span>/</span>Caso 03</nav>
+        <span class="eyebrow">Caso 03 · Cadastro urbano</span>
+        <h1 class="h1">Cada telhado, <em>medido.</em></h1>
+        <p class="lead">Mapeamento automático de edificações com o SAM 3.1 sobre ortofoto e modelo de superfície de drone, para atualizar o cadastro imobiliário e apoiar o cálculo do IPTU.</p>
+        <dl class="case-meta">
+          <div><dt>Área</dt><dd>Um bairro em zona urbana, 8,4 ha</dd></div>
+          <div><dt>Resolução</dt><dd>2,9 cm por pixel</dd></div>
+          <div><dt>Modelo</dt><dd>SAM 3.1, processado localmente</dd></div>
+          <div><dt>Entrega</dt><dd>GeoPackage com uma linha por edificação</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ NÚMEROS ============ -->
+    <section class="section section--navy on-navy" style="padding-top:64px;padding-bottom:64px" aria-label="Números do levantamento">
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat"><b>328</b><span>edificações mapeadas</span></div>
+          <div class="stat"><b>20.862 <small>m²</small></b><span>de área construída</span></div>
+          <div class="stat"><b>92%</b><span>com paredes retas automáticas</span></div>
+          <div class="stat"><b>69</b><span>telhados completados sob árvores</span></div>
+          <div class="stat"><b>3,4 <small>m</small></b><span>altura mediana das edificações</span></div>
+          <div class="stat"><b>303 · 25</b><span>térreas · com 2 pavimentos (estimado)</span></div>
+          <div class="stat"><b>0,50 <small>m</small></b><span>erro médio do registro (RMSE), 21 de 23 pontos</span></div>
+          <div class="stat"><b>2,9 <small>cm</small></b><span>por pixel na ortofoto</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O DESAFIO + MAPA COMPLETO ============ -->
+    <section class="section section--light" id="desafio">
+      <div class="container">
+        <div class="split" style="align-items:start">
+          <div class="reveal">
+            <span class="eyebrow">O desafio</span>
+            <h2 class="h2">Por que medir <em>cada telhado?</em></h2>
+          </div>
+          <div class="reveal prose">
+            <p>O IPTU é calculado a partir da área construída de cada imóvel. Quando o cadastro está desatualizado, ampliações e construções novas ficam fora da conta, e a arrecadação deixa de refletir a cidade real. Medir imóvel por imóvel em campo é lento e caro.</p>
+            <p>Com um voo de drone e inteligência artificial, a prefeitura recebe o contorno de cada edificação, com área, perímetro, altura e alertas do que precisa de conferência, pronto para cruzar com o cadastro.</p>
+          </div>
+        </div>
+
+        <div class="map-block reveal" id="mapa">
+          <div class="map-block__head">
+            <h3 class="h3">Todos os <em>328 telhados</em> mapeados</h3>
+            <p class="muted">Toda a área de trabalho, com 8,4 ha, em uma imagem. Arraste a linha para comparar com a ortofoto.</p>
+          </div>
+          <div class="frame shadow">
+            <div class="compare" style="aspect-ratio: 1800 / 1873">
+              <img src="img/caso3/telhados_ortofoto.jpg" alt="Ortofoto de drone de todo o bairro, com o limite da área de trabalho tracejado" width="1800" height="1873" loading="lazy">
+              <img class="compare__top" src="img/caso3/telhados_mapa.jpg" alt="O mesmo bairro com os 328 telhados contornados pela IA em verde e as partes previstas sob árvores em laranja" width="1800" height="1873" loading="lazy">
+              <span class="compare__label compare__label--l">328 telhados · IA</span>
+              <span class="compare__label compare__label--r">Ortofoto de drone</span>
+              <input type="range" min="0" max="100" value="55" aria-label="Comparar o mapa dos telhados com a ortofoto">
+              <div class="compare__line"><div class="compare__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
+            </div>
+          </div>
+          <div class="legend">
+            <span><i class="sq-roof"></i>Telhado mapeado (paredes retas)</span>
+            <span><i class="sq-hidden"></i>Parte prevista sob árvore</span>
+            <span><i class="dash"></i>Limite da área de trabalho</span>
+          </div>
+          <p class="small muted" style="margin-top:10px">Para ver os detalhes, abra em alta resolução: <a href="img/caso3/telhados_mapa_alta.jpg" target="_blank" rel="noopener">mapa dos telhados</a> · <a href="img/caso3/telhados_ortofoto_alta.jpg" target="_blank" rel="noopener">ortofoto</a> (4.200 px, cerca de 9 cm por pixel).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section class="section section--paper" id="como-funciona">
+      <div class="container split split--wide-r">
+        <div class="reveal">
+          <figure class="figure">
+            <div class="frame shadow"><img src="img/caso3/como-funciona.jpg" alt="As quatro etapas: máscara do SAM, direção principal, paredes retas e ajuste à borda com os cantos" width="1400" height="1244" loading="lazy" style="border-radius:var(--radius)"></div>
+          </figure>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Como funciona</span>
+          <h2 class="h2">Como a IA desenha <em>paredes retas</em></h2>
+          <ol class="flow">
+            <li><b>Máscara do SAM 3.1.</b> O modelo recebe o comando “roof” (telhado) e devolve a máscara de cada edificação, pixel a pixel.</li>
+            <li><b>Direção principal.</b> A orientação dominante do telhado é calculada a partir do contorno.</li>
+            <li><b>Paredes viram retas.</b> Cada trecho do contorno é classificado como paralelo ou perpendicular a essa direção e ajustado como uma reta.</li>
+            <li><b>Borda da imagem e cantos.</b> As retas são alinhadas à borda real do telhado na ortofoto, e os cantos saem da interseção das paredes.</li>
+          </ol>
+          <div class="chips"><span class="chip">SAM 3.1 + geometria</span><span class="chip">sem treino extra</span><span class="chip">92% automático</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAREDES RETAS ============ -->
+    <section class="section section--light" id="paredes">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">Geometria</span>
+          <h2 class="h2">2.156 vértices viram <em>6 paredes</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>A máscara da IA segue os pixels e produz contornos serrilhados, com milhares de vértices. Para o cadastro, o que importa são as paredes: transformamos a máscara em um polígono de lados retos, ajustado à borda real do telhado na resolução máxima da ortofoto.</p>
+            <p>No exemplo ao lado, um telhado real: a máscara tinha 2.156 vértices; o polígono final tem 6 paredes, com as medidas de cada uma.</p>
+          </div>
+          <div class="chips"><span class="chip">área 228,7 m²</span><span class="chip">perímetro 64,6 m</span><span class="chip">cantos em ângulo reto</span></div>
+        </div>
+        <div class="reveal">
+          <figure class="figure">
+            <div class="frame shadow"><img src="img/caso3/paredes-retas.jpg" alt="Antes: contorno pixel a pixel com 2.156 vértices. Depois: 6 paredes retas com as medidas em metros" width="1400" height="1215" loading="lazy" style="border-radius:var(--radius)"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOB AS ÁRVORES ============ -->
+    <section class="section section--paper" id="arvores">
+      <div class="container split">
+        <div class="reveal order-first-sm">
+          <figure class="figure">
+            <div class="frame shadow"><img src="img/caso3/sob-as-arvores.jpg" alt="Telhado parcialmente coberto por uma árvore: a parte prevista aparece hachurada, com o modelo de superfície ao lado" width="1400" height="1244" loading="lazy" style="border-radius:var(--radius)"></div>
+          </figure>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Oclusão</span>
+          <h2 class="h2">O telhado que <em>a árvore esconde</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>Copas de árvores escondem parte de muitos telhados. Como a maioria das edificações tem forma retangular, a geometria do telhado permite prever a parte coberta, e o modelo digital de superfície (DSM) confirma que ali há algo mais alto que o solo.</p>
+            <p>A parte prevista fica registrada à parte, com a sua área, e a edificação recebe um alerta para conferência.</p>
+          </div>
+          <div class="chips"><span class="chip">69 telhados completados</span><span class="chip">278 m² previstos</span><span class="chip">sempre revisável</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VOLUME ============ -->
+    <section class="section section--navy on-navy grid-bg" id="volume">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">Altura e pavimentos</span>
+          <h2 class="h2">Do telhado <em>ao volume</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>O modelo digital de superfície do mesmo voo dá a altura de cada edificação e permite estimar o número de pavimentos, algo que a foto sozinha não mostra.</p>
+            <p>Neste bairro, a altura mediana é de 3,4 m: 303 edificações térreas e 25 com dois pavimentos, pela estimativa.</p>
+          </div>
+          <div class="chips"><span class="chip">altura mediana 3,4 m</span><span class="chip">25 com 2 pavimentos</span><span class="chip">quadra de 70 × 70 m</span></div>
+        </div>
+        <div class="reveal">
+          <figure class="figure">
+            <div class="frame"><img src="img/caso3/volume.jpg" alt="Quadra em 3D com as edificações extrudadas pela altura do modelo de superfície" width="1400" height="1244" loading="lazy" style="border-radius:var(--radius)"></div>
+            <figcaption>Quadra de 70 × 70 m em 3D, com as alturas do DSM (escala vertical ×1,5).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REGISTRO + PIXEL ============ -->
+    <section class="section section--light" id="precisao">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Precisão</span>
+          <h2 class="h2">Alinhado ao satélite, <em>ajustado ao pixel</em></h2>
+        </div>
+        <div class="cards-2">
+          <article class="pcard reveal">
+            <img src="img/caso3/registro.jpg" alt="Mapa do bairro com 23 pontos de controle automáticos e setas mostrando o deslocamento medido em cada um" width="1400" height="1244" loading="lazy" style="aspect-ratio:auto">
+            <div class="pcard__body">
+              <span class="pcard__n">REGISTRO</span>
+              <h3>Pontos de controle automáticos</h3>
+              <p>Pontos encontrados por correlação de imagem medem o deslocamento do levantamento em relação a uma base de satélite (Esri World Imagery) e corrigem posição e escala, sem marcar ponto a ponto à mão. Dos 23 pontos, 21 foram aceitos, com erro médio de 0,50 m, em SIRGAS 2000.</p>
+            </div>
+          </article>
+          <article class="pcard reveal">
+            <img src="img/caso3/pixel.jpg" alt="Canto de parede sobre a grade de pixels de 2,9 cm: contorno pixel a pixel e a parede ajustada" width="1400" height="1244" loading="lazy" style="aspect-ratio:auto">
+            <div class="pcard__body">
+              <span class="pcard__n">RESOLUÇÃO</span>
+              <h3>Cada pixel, 2,9 cm</h3>
+              <p>A reta de cada parede usa todos os pixels da borda, não apenas dois ou três vértices. Em testes com formas de referência, os cantos ficaram a 1–4 cm da posição real.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GRÁFICO ============ -->
+    <section class="section section--navy on-navy" id="numeros">
+      <div class="container split split--wide">
+        <div class="reveal">
+          <span class="eyebrow">Um bairro em números</span>
+          <h2 class="h2">Edificações <em>por tamanho</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>A maior parte das construções do bairro tem menos de 50 m². A área mediana é de 37,8 m², e a média, de 63,6 m²: poucas edificações grandes puxam a média para cima.</p>
+            <p>Das 328 edificações, 123 vieram com algum alerta para conferência, como uma parte prevista sob árvore.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="chart" id="chartSizes">
+            <div class="tooltip" role="status" aria-live="polite"></div>
+          </div>
+          <details class="table-view">
+            <summary>Ver os dados em tabela</summary>
+            <table class="data-table">
+              <thead><tr><th>Área do telhado</th><th>Edificações</th><th>% do total</th></tr></thead>
+              <tbody>
+                <tr><td>menos de 25 m²</td><td>125</td><td>38%</td></tr>
+                <tr><td>25 a 50 m²</td><td>66</td><td>20%</td></tr>
+                <tr><td>50 a 100 m²</td><td>61</td><td>19%</td></tr>
+                <tr><td>100 a 200 m²</td><td>64</td><td>20%</td></tr>
+                <tr><td>mais de 200 m²</td><td>12</td><td>4%</td></tr>
+                <tr><td><b>Total</b></td><td><b>328</b></td><td><b>100%</b></td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APLICAÇÕES ============ -->
+    <section class="section section--light" id="aplicacoes">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Aplicações</span>
+          <h2 class="h2">O mesmo mapa, <em>muitos usos</em></h2>
+          <p class="lead">Os mesmos dados atendem diferentes áreas da gestão municipal. Cada projeto é ajustado à necessidade do município.</p>
+        </div>
+        <div class="apps">
+          <div class="app reveal"><b>IPTU e cadastro imobiliário</b><span>Área construída por imóvel, pronta para cruzar com o cadastro.</span></div>
+          <div class="app reveal"><b>Obras e ampliações</b><span>Levantamentos de datas diferentes mostram o que foi construído ou ampliado.</span></div>
+          <div class="app reveal"><b>Planejamento urbano</b><span>Densidade, ocupação dos lotes e altura das edificações.</span></div>
+          <div class="app reveal"><b>Regularização fundiária</b><span>Base cartográfica atualizada dos núcleos urbanos (Reurb).</span></div>
+          <div class="app reveal"><b>Energia solar</b><span>Área e orientação dos telhados para estimar o potencial de geração.</span></div>
+          <div class="app reveal"><b>Defesa civil</b><span>Edificações em áreas de risco, com altura e número de pavimentos.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENTREGA ============ -->
+    <section class="section section--paper" id="entrega">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">O que é entregue</span>
+          <h2 class="h2">Uma camada de mapa, <em>uma linha por edificação</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>Cada edificação vem como um polígono com os seus atributos, em formatos abertos que abrem em qualquer SIG, como QGIS e ArcGIS.</p>
+            <p>O SAM 3.1 roda localmente, na nossa própria estrutura: as imagens do município não são enviadas a serviços de IA na nuvem.</p>
+          </div>
+          <div class="chips"><span class="chip">GeoPackage</span><span class="chip">Shapefile</span><span class="chip">KML</span><span class="chip">SIRGAS 2000</span></div>
+        </div>
+        <div class="reveal">
+          <table class="attr-table">
+            <caption class="sr-only">Atributos de cada edificação</caption>
+            <tbody>
+              <tr><th>area_m2</th><td>Área do telhado (m²)</td></tr>
+              <tr><th>perimetro_m</th><td>Perímetro (m)</td></tr>
+              <tr><th>altura_m · altura_max_m</th><td>Altura mediana e máxima pelo DSM (m)</td></tr>
+              <tr><th>pavimentos_est</th><td>Número de pavimentos estimado</td></tr>
+              <tr><th>area_oculta_m2</th><td>Parte prevista sob árvore (m²)</td></tr>
+              <tr><th>score</th><td>Confiança do modelo (0 a 1)</td></tr>
+              <tr><th>alertas · status</th><td>O que conferir e o andamento da revisão</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- ============ OUTROS CASES ============ -->
+    <section class="section section--paper" aria-labelledby="outros">
+      <div class="container">
+        <div class="section__head reveal" style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;max-width:none">
+          <div><span class="eyebrow">Outros cases</span><h2 class="h2" id="outros">Veja também</h2></div>
+          <a class="link-arrow" href="../index.html#cases">Todos os cases</a>
+        </div>
+        <div class="more-cases">
+          <a class="case-card reveal" href="caso_1.html">
+            <div class="case-card__img"><img src="img/caso1/capa.jpg" alt="Ortomosaico multiespectral de lavoura de café" loading="lazy"><span class="case-card__num">CASO 01</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Agricultura de precisão</span><h3>Mapeamento multiespectral e 3D de lavoura de café</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_2.html">
+            <div class="case-card__img"><img src="img/caso2/contagem.jpg" alt="Pés de café contornados e contados pela IA" loading="lazy"><span class="case-card__num">CASO 02</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Inteligência artificial</span><h3>IA para contar plantas e delimitar glebas de café</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2>Quer atualizar o cadastro imobiliário do seu município?</h2>
+        <a class="btn btn--dark" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Falar com um especialista</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../assets/brand/gd-logo-pale.svg" alt="GD Agrotech · Pulverização agrícola" width="210" height="103" loading="lazy">
+          <p>Inteligência aérea para quem planta o futuro.</p>
+          <div class="socials">
+            <a href="https://instagram.com/gdagrotech" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+            <a href="https://wa.me/5534992332660" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+            <a href="mailto:contato@gdagrotech.com.br" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Soluções</h4>
+          <ul>
+            <li><a href="../index.html#solucoes">Pulverização com drone</a></li>
+            <li><a href="../index.html#solucoes">Mapeamento agrícola</a></li>
+            <li><a href="../index.html#solucoes">Topografia e 3D</a></li>
+            <li><a href="../index.html#solucoes">IA geoespacial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Cases</h4>
+          <ul>
+            <li><a href="caso_1.html">01 · Multiespectral e 3D</a></li>
+            <li><a href="caso_2.html">02 · IA no café</a></li>
+            <li><a href="caso_3.html">03 · Cadastro urbano</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="https://wa.me/5534992332660" target="_blank" rel="noopener">(34) 99233-2660</a></li>
+            <li><a href="mailto:contato@gdagrotech.com.br">contato@gdagrotech.com.br</a></li>
+            <li>Minas Gerais · Brasil</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> GD Agrotech. Todos os direitos reservados.</span>
+        <span>Pulverização agrícola · Mapeamento · IA geoespacial</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+  <script src="../assets/js/gd.js" defer></script>
+  <script>
+  /* Gráfico: edificações por classe de área (dados reais do levantamento) */
+  (function () {
+    var box = document.getElementById('chartSizes');
+    if (!box) return;
+    var data = [
+      { k: '< 25', d: 'menos de 25 m²', v: 125 },
+      { k: '25–50', d: '25 a 50 m²', v: 66 },
+      { k: '50–100', d: '50 a 100 m²', v: 61 },
+      { k: '100–200', d: '100 a 200 m²', v: 64 },
+      { k: '> 200', d: 'mais de 200 m²', v: 12 }
+    ];
+    var total = data.reduce(function (s, x) { return s + x.v; }, 0);
+    var W = 560, H = 330, top = 34, bottom = 52, left = 8, right = 8;
+    var ph = H - top - bottom, pw = W - left - right, col = pw / data.length, bw = Math.min(64, col * 0.56), max = 140;
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Edificações por área do telhado: menos de 25 m², 125; 25 a 50, 66; 50 a 100, 61; 100 a 200, 64; mais de 200, 12.');
+    function el(n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+    [50, 100].forEach(function (g) { var y = top + ph - g / max * ph; el('line', { x1: left, x2: W - right, y1: y, y2: y, 'class': 'grid' }); });
+    var tip = box.querySelector('.tooltip');
+    data.forEach(function (d, i) {
+      var cx = left + col * i + col / 2, h = d.v / max * ph, x = cx - bw / 2, y = top + ph - h, r = Math.min(4, h / 2);
+      var hit = el('rect', { x: left + col * i + 2, y: top - 20, width: col - 4, height: ph + 20, 'class': 'bar-hit' });
+      var bar = el('path', { d: 'M' + x + ',' + (top + ph) + 'V' + (y + r) + 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y + 'H' + (x + bw - r) + 'Q' + (x + bw) + ',' + y + ' ' + (x + bw) + ',' + (y + r) + 'V' + (top + ph) + 'Z', 'class': 'bar' });
+      el('text', { x: cx, y: y - 10, 'text-anchor': 'middle', 'class': 'value-label' }, d.v);
+      el('text', { x: cx, y: top + ph + 24, 'text-anchor': 'middle', 'class': 'axis-label' }, d.k);
+      function show() {
+        bar.classList.add('is-hover');
+        var pct = Math.round(d.v / total * 100);
+        tip.innerHTML = '<b>' + d.v + ' edificações</b><br>' + d.d + ' · ' + pct + '% do total';
+        var bb = box.getBoundingClientRect(), s = bb.width / W;
+        tip.style.left = (cx * s) + 'px'; tip.style.top = (y * s) + 'px'; tip.classList.add('is-on');
+      }
+      function hide() { bar.classList.remove('is-hover'); tip.classList.remove('is-on'); }
+      hit.addEventListener('mouseenter', show); hit.addEventListener('mouseleave', hide);
+      hit.addEventListener('touchstart', show, { passive: true });
+    });
+    el('line', { x1: left, x2: W - right, y1: top + ph, y2: top + ph, 'class': 'baseline' });
+    el('text', { x: W / 2, y: H - 6, 'text-anchor': 'middle', 'class': 'axis-label' }, 'área do telhado (m²)');
+    box.insertBefore(svg, tip);
+  })();
+  </script>
+</body>
+</html>

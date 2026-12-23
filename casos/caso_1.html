@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caso 01 · Mapeamento multiespectral e 3D de lavoura de café | GD Agrotech</title>
+  <meta name="description" content="Voo em grade, nuvem de pontos com 442 milhões de pontos, modelo de superfície e NDVI em lavoura de café, com entrega em painel web.">
+  <meta name="theme-color" content="#002933">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Caso 01 · Mapeamento multiespectral e 3D de lavoura de café | GD Agrotech">
+  <meta property="og:description" content="Voo em grade, nuvem de pontos com 442 milhões de pontos, modelo de superfície e NDVI em lavoura de café, com entrega em painel web.">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/gd-mark.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/favicon-48.png">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/gd.css">
+  <style>
+    .mission { position: relative; aspect-ratio: 6 / 5; overflow: hidden; border-radius: var(--radius); background: var(--navy-deep); }
+    .mission__map { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; filter: saturate(.7); }
+    #flightCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .mission__drone { position: absolute; left: 0; top: 0; width: 46px; height: 46px; transform: translate(-50%, -50%);
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .6)); z-index: 2; will-change: transform, left, top; }
+    .mission__ui { position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; z-index: 3; }
+    .mission__tele { align-self: flex-start; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--pale);
+      background: rgba(0, 27, 34, .82); border-left: 3px solid var(--green); padding: 8px 12px; border-radius: 4px; }
+    .mission__tele b { color: var(--green); font-weight: 500; }
+    .mission__status { align-self: flex-end; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--pale);
+      background: rgba(0, 27, 34, .82); padding: 6px 10px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="GD Agrotech, página inicial">
+        <img class="mark" src="../assets/brand/gd-mark.svg" alt="" width="40" height="40">
+        <img class="word" src="../assets/brand/gd-wordmark-pale.svg" alt="GD Agrotech" width="194" height="15">
+      </a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a href="../index.html#solucoes">Soluções</a>
+        <a href="../index.html#tecnologia">Tecnologia</a>
+        <a href="../index.html#cases" aria-current="page">Cases</a>
+        <a href="../index.html#sobre">Sobre</a>
+        <a href="../index.html#contato">Contato</a>
+        <a class="btn btn--primary" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO DO CASE ============ -->
+    <section class="case-hero grid-bg">
+      <div class="hero__bg"><img src="img/caso1/capa.jpg" alt="" fetchpriority="high"></div>
+      <div class="container">
+        <nav class="crumbs" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="../index.html#cases">Cases</a><span>/</span>Caso 01</nav>
+        <span class="eyebrow">Caso 01 · Agricultura de precisão</span>
+        <h1 class="h1">Mapeamento multiespectral e 3D <em>de lavoura de café</em></h1>
+        <p class="lead">Mapeamento tridimensional, análise multiespectral e índices de vegetação para apoiar o manejo da lavoura, do voo ao painel web entregue ao cliente.</p>
+        <dl class="case-meta">
+          <div><dt>Cultura</dt><dd>Café</dd></div>
+          <div><dt>Sensores</dt><dd>RGB e multiespectral (NIR)</dd></div>
+          <div><dt>Produtos</dt><dd>Ortomosaico, nuvem de pontos, MDS e NDVI</dd></div>
+          <div><dt>Entrega</dt><dd>Painel web com cálculo de área</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ PASSO 01 · CAPTURA ============ -->
+    <section class="section section--light" id="captura">
+      <div class="container split split--wide">
+        <div class="reveal">
+          <span class="eyebrow">Passo 01 · Captura</span>
+          <h2 class="h2">Planejamento <em>de voo</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>O voo é executado em grade, com 80% de sobreposição entre as imagens, a partir de um plano carregado no aplicativo de voo. A coleta gera centenas de imagens de alta resolução (cerca de 20 MB cada).</p>
+            <p>Cada foto já sai com georreferenciamento básico, que depois é refinado com pontos de controle medidos em campo. A simulação ao lado mostra o drone percorrendo as linhas do plano sobre o talhão.</p>
+          </div>
+          <ul class="checks">
+            <li>Velocidade: 8 m/s</li>
+            <li>Altura de voo: 120 m acima do solo</li>
+            <li>Sobreposição: 80%</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <div class="frame shadow">
+            <div class="mission" id="mission">
+              <img src="img/caso1/nir.jpg" alt="" class="mission__map" loading="lazy">
+              <canvas id="flightCanvas" aria-hidden="true"></canvas>
+              <div class="mission__drone" id="droneEntity" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none"><circle cx="22" cy="22" r="15" stroke="#EAF4E5" stroke-opacity=".7" stroke-width="3"/><circle cx="78" cy="22" r="15" stroke="#EAF4E5" stroke-opacity=".7" stroke-width="3"/><circle cx="22" cy="78" r="15" stroke="#EAF4E5" stroke-opacity=".7" stroke-width="3"/><circle cx="78" cy="78" r="15" stroke="#EAF4E5" stroke-opacity=".7" stroke-width="3"/><path d="M33 33l34 34M67 33L33 67" stroke="#002933" stroke-width="9"/><rect x="38" y="38" width="24" height="24" rx="5" fill="#002933" stroke="#57BA53" stroke-width="3"/><circle cx="50" cy="50" r="4" fill="#57BA53"/></svg>
+              </div>
+              <div class="mission__ui">
+                <div class="mission__tele mono"><span>ALT 120 m</span><span>VEL 8,0 m/s</span><span>SOBREP. 80%</span><span>FOTOS <b id="photoCounter">0</b></span></div>
+                <div class="mission__status mono">Simulação · modo automático</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PASSO 02 · PROCESSAMENTO ============ -->
+    <section class="section section--paper" id="processamento">
+      <div class="container">
+        <div class="section__head center reveal">
+          <span class="eyebrow">Passo 02 · Processamento</span>
+          <h2 class="h2">Processamento <em>dos dados</em></h2>
+        </div>
+        <div class="cards-3">
+          <article class="pcard reveal">
+            <img src="img/caso1/imagens.jpg" alt="Miniaturas das imagens brutas do levantamento" loading="lazy">
+            <div class="pcard__body">
+              <span class="pcard__n">01</span>
+              <h3>Imagens brutas e alinhamento</h3>
+              <p>Centenas de imagens com alta sobreposição e resolução de 1 a 10 cm por pixel, conforme o tamanho da área e o objetivo do levantamento. O software de fotogrametria encontra pontos em comum (<i>tie points</i>) para posicionar cada câmera no espaço 3D. Quando a precisão exige, pontos de controle garantem o registro correto do mosaico.</p>
+            </div>
+          </article>
+          <article class="pcard reveal">
+            <img src="img/caso1/nuvem.jpg" alt="Nuvem de pontos 3D da lavoura com 442 milhões de pontos" loading="lazy">
+            <div class="pcard__body">
+              <span class="pcard__n">02</span>
+              <h3>Nuvem de pontos</h3>
+              <p>Uma nuvem densa, com 442 milhões de pontos neste levantamento, descreve a geometria do terreno e da lavoura. Os <i>tie points</i> e a nuvem densa são a base para um ortomosaico preciso e para modelar o relevo.</p>
+            </div>
+          </article>
+          <article class="pcard reveal">
+            <img src="img/caso1/dsm.jpg" alt="Modelo digital de superfície colorido por altitude, de 894 a 996 m" loading="lazy">
+            <div class="pcard__body">
+              <span class="pcard__n">03</span>
+              <h3>Ortomosaico, índices e modelos 3D</h3>
+              <p>Geramos o mosaico multiespectral (visível e infravermelho próximo) e calculamos índices de vegetação, como o NDVI. Também geramos os modelos de superfície (MDS) e de terreno (MDT). Em áreas de vegetação densa, o MDT tende a ser menos preciso, porque o solo fica pouco visível.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PASSO 03 · ANÁLISE ============ -->
+    <section class="section section--light" id="analise">
+      <div class="container">
+        <div class="section__head center reveal">
+          <span class="eyebrow">Passo 03 · Análise</span>
+          <h2 class="h2">NDVI × <em>multiespectral</em></h2>
+          <p class="lead">Com imagens no visível e no infravermelho próximo, calculamos índices de vegetação que ajudam a relacionar o mapa com o estado fisiológico das plantas. O NDVI (Índice de Vegetação por Diferença Normalizada) é um dos mais usados para acompanhar o vigor e a sanidade da vegetação.</p>
+        </div>
+        <div class="reveal" style="max-width:960px;margin-inline:auto">
+          <div class="frame shadow">
+            <div class="compare" style="aspect-ratio: 4 / 3">
+              <img src="img/caso1/nir.jpg" alt="Imagem multiespectral em falsa cor (NIR, G, R) da lavoura" width="1800" height="1688" loading="lazy">
+              <img class="compare__top" src="img/caso1/ndvi.jpg" alt="Mapa de NDVI do mesmo trecho da lavoura" width="1800" height="1688" loading="lazy">
+              <span class="compare__label compare__label--l">NDVI</span>
+              <span class="compare__label compare__label--r">Multiespectral (NIR, G, R)</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Comparar NDVI e imagem multiespectral">
+              <div class="compare__line"><div class="compare__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
+            </div>
+          </div>
+          <p class="small muted" style="margin-top:16px">Arraste a linha para comparar. No NDVI, os tons de verde mais escuros indicam maior vigor das plantas; os tons claros, solo exposto e carreadores.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PASSO 04 · ENTREGA ============ -->
+    <section class="section section--navy on-navy grid-bg" id="entrega">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Passo 04 · Entrega</span>
+          <h2 class="h2">Entrega <em>personalizada</em></h2>
+          <p class="lead">A entrega depende da demanda de cada cliente. Na GD Agrotech não entregamos só o produto: entregamos a solução, da forma mais acessível possível. Neste caso, o cliente precisava calcular a área recém-plantada com café. O painel abaixo, feito no Google Earth Engine, permite medir áreas e navegar pelos mosaicos do levantamento, com acesso remoto pela nuvem.</p>
+        </div>
+        <div class="device reveal">
+          <div class="device__bar"><i></i><i></i><i></i></div>
+          <iframe src="https://ee-opereira.projects.earthengine.app/view/napoleaogleba1" title="Painel web do levantamento (Google Earth Engine)" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <p class="small muted" style="margin-top:14px">O painel não abriu? <a href="https://ee-opereira.projects.earthengine.app/view/napoleaogleba1" target="_blank" rel="noopener" style="color:var(--green)">Abra em uma nova aba</a>.</p>
+      </div>
+    </section>
+    <!-- ============ OUTROS CASES ============ -->
+    <section class="section section--paper" aria-labelledby="outros">
+      <div class="container">
+        <div class="section__head reveal" style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;max-width:none">
+          <div><span class="eyebrow">Outros cases</span><h2 class="h2" id="outros">Veja também</h2></div>
+          <a class="link-arrow" href="../index.html#cases">Todos os cases</a>
+        </div>
+        <div class="more-cases">
+          <a class="case-card reveal" href="caso_2.html">
+            <div class="case-card__img"><img src="img/caso2/contagem.jpg" alt="Pés de café contornados e contados pela IA" loading="lazy"><span class="case-card__num">CASO 02</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Inteligência artificial</span><h3>IA para contar plantas e delimitar glebas de café</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_3.html">
+            <div class="case-card__img"><img src="img/caso3/mapa.jpg" alt="Bairro com os telhados contornados pela IA" loading="lazy"><span class="case-card__num">CASO 03</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Cadastro urbano</span><h3>Telhados medidos por IA para o cadastro do IPTU</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2>Quer ver a sua lavoura em NDVI e em 3D?</h2>
+        <a class="btn btn--dark" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Falar com um especialista</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../assets/brand/gd-logo-pale.svg" alt="GD Agrotech · Pulverização agrícola" width="210" height="103" loading="lazy">
+          <p>Inteligência aérea para quem planta o futuro.</p>
+          <div class="socials">
+            <a href="https://instagram.com/gdagrotech" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+            <a href="https://wa.me/5534992332660" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+            <a href="mailto:contato@gdagrotech.com.br" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Soluções</h4>
+          <ul>
+            <li><a href="../index.html#solucoes">Pulverização com drone</a></li>
+            <li><a href="../index.html#solucoes">Mapeamento agrícola</a></li>
+            <li><a href="../index.html#solucoes">Topografia e 3D</a></li>
+            <li><a href="../index.html#solucoes">IA geoespacial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Cases</h4>
+          <ul>
+            <li><a href="caso_1.html">01 · Multiespectral e 3D</a></li>
+            <li><a href="caso_2.html">02 · IA no café</a></li>
+            <li><a href="caso_3.html">03 · Cadastro urbano</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="https://wa.me/5534992332660" target="_blank" rel="noopener">(34) 99233-2660</a></li>
+            <li><a href="mailto:contato@gdagrotech.com.br">contato@gdagrotech.com.br</a></li>
+            <li>Minas Gerais · Brasil</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> GD Agrotech. Todos os direitos reservados.</span>
+        <span>Pulverização agrícola · Mapeamento · IA geoespacial</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+  <script src="../assets/js/gd.js" defer></script>
+  <script>
+  /* Simulação ilustrativa do plano de voo em grade */
+  (function () {
+    var box = document.getElementById('mission'), cv = document.getElementById('flightCanvas');
+    if (!box || !cv) return;
+    var ctx = cv.getContext('2d'), drone = document.getElementById('droneEntity'), counter = document.getElementById('photoCounter');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, wps = [], seg = 0, t = 0, photos = 0, raf = null, lastShot = 0;
+    function size() {
+      W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var pad = Math.max(34, W * .07), lines = 6; wps = [];
+      for (var i = 0; i < lines; i++) {
+        var y = pad + i * (H - 2 * pad) / (lines - 1);
+        if (i % 2 === 0) { wps.push({ x: pad, y: y }); wps.push({ x: W - pad, y: y }); }
+        else { wps.push({ x: W - pad, y: y }); wps.push({ x: pad, y: y }); }
+      }
+    }
+    function draw(cx, cy) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.setLineDash([6, 6]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(234,244,229,.45)';
+      ctx.beginPath(); ctx.moveTo(wps[0].x, wps[0].y);
+      for (var i = 1; i < wps.length; i++) ctx.lineTo(wps[i].x, wps[i].y);
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = '#57BA53'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(wps[0].x, wps[0].y);
+      for (var j = 1; j <= seg && j < wps.length; j++) ctx.lineTo(wps[j].x, wps[j].y);
+      if (cx !== undefined) ctx.lineTo(cx, cy);
+      ctx.stroke();
+      ctx.fillStyle = '#EAF4E5';
+      wps.forEach(function (p) { ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, 6.283); ctx.fill(); });
+    }
+    function step(now) {
+      var a = wps[seg], b = wps[seg + 1];
+      if (!b) { seg = 0; t = 0; photos = 0; counter.textContent = '0'; raf = requestAnimationFrame(step); return; }
+      var len = Math.hypot(b.x - a.x, b.y - a.y); t += 2.2 / Math.max(len, 1);
+      if (t >= 1) { t = 0; seg++; raf = requestAnimationFrame(step); return; }
+      var x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+      draw(x, y);
+      drone.style.left = x + 'px'; drone.style.top = y + 'px';
+      drone.style.transform = 'translate(-50%,-50%) rotate(' + (Math.atan2(b.y - a.y, b.x - a.x) * 57.3 + 90) + 'deg)';
+      if (Math.abs(b.y - a.y) < 1 && now - lastShot > 260) {
+        lastShot = now; photos++; counter.textContent = photos;
+        ctx.strokeStyle = 'rgba(234,244,229,.8)'; ctx.lineWidth = 1; ctx.strokeRect(x - 16, y - 12, 32, 24);
+      }
+      raf = requestAnimationFrame(step);
+    }
+    size(); draw(); drone.style.left = wps[0].x + 'px'; drone.style.top = wps[0].y + 'px';
+    window.addEventListener('resize', function () { size(); draw(); });
+    if (still || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { if (!raf) raf = requestAnimationFrame(step); }
+      else { cancelAnimationFrame(raf); raf = null; }
+    }).observe(box);
+  })();
+  </script>
+</body>
+</html>

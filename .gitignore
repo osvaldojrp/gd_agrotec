@@ -1,0 +1,11 @@
+# Sistema
+.DS_Store
+
+# Imagens antigas que o site não usa mais (ficam só no computador)
+/topo_site.jpg
+/slider_rgb.jpg
+/slider_nir.jpg
+/case_topografia.jpg
+/sobre_drone.jpg
+/icon.png
+/promo_video/
