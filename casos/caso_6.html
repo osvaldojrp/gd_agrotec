@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caso 06 · Topografia por drone para projetar redes elétricas | GD Agrotech</title>
+  <meta name="description" content="Exemplo ilustrativo: planta planialtimétrica com curvas de 1 m, perfil longitudinal com folga do cabo ao solo e cadastro das árvores na faixa de servidão, a partir de um levantamento por drone.">
+  <meta name="theme-color" content="#002933">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Caso 06 · Topografia por drone para projetar redes elétricas | GD Agrotech">
+  <meta property="og:description" content="Exemplo ilustrativo: planta planialtimétrica com curvas de 1 m, perfil longitudinal com folga do cabo ao solo e cadastro das árvores na faixa de servidão, a partir de um levantamento por drone.">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/gd-mark.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/favicon-48.png">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/gd.css?v=20261226">
+  <style>@media (max-width: 640px) { #perfil .points-table th { grid-row: span 4; } }</style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="GD Agrotech, página inicial">
+        <img class="mark" src="../assets/brand/gd-mark.svg" alt="" width="40" height="40">
+        <img class="word" src="../assets/brand/gd-wordmark-pale.svg" alt="GD Agrotech" width="194" height="15">
+      </a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a href="../index.html#solucoes">Soluções</a>
+        <a href="../index.html#tecnologia">Tecnologia</a>
+        <a href="../index.html#cases" aria-current="page">Cases</a>
+        <a href="../index.html#sobre">Sobre</a>
+        <a href="../index.html#contato">Contato</a>
+        <a class="btn btn--primary" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO DO CASE ============ -->
+    <section class="case-hero grid-bg">
+      <div class="hero__bg"><img src="img/caso6/capa.jpg" alt="" fetchpriority="high"></div>
+      <div class="container">
+        <nav class="crumbs" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="../index.html#cases">Cases</a><span>/</span>Caso 06</nav>
+        <span class="eyebrow">Caso 06 · Engenharia e obras elétricas · exemplo ilustrativo</span>
+        <h1 class="h1">Topografia de precisão para <em>projetar a rede elétrica</em></h1>
+        <p class="lead">Antes do primeiro poste, o projeto precisa conhecer o terreno: cotas, desníveis, árvores, construções e acessos ao longo de todo o traçado. Com fotogrametria por drone e pontos de controle, entregamos a planta planialtimétrica, o perfil longitudinal e o cadastro das interferências, prontos para o projeto e para a obra.</p>
+        <dl class="case-meta">
+          <div><dt>Serviço</dt><dd>Levantamento planialtimétrico por drone para redes de distribuição</dd></div>
+          <div><dt>Base</dt><dd>Ortomosaico de 2,7 cm e modelos de superfície e de terreno</dd></div>
+          <div><dt>Exemplo</dt><dd>Extensão de rede rural com 206 m e 6 postes</dd></div>
+          <div><dt>Entrega</dt><dd>Planta, perfil, interferências e arquivos para CAD e SIG</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ AVISO ============ -->
+    <section class="section section--light" style="padding-top:40px;padding-bottom:0">
+      <div class="container">
+        <div class="notice reveal" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+          <p><b>Exemplo ilustrativo.</b> O terreno vem de um levantamento real da GD com drone. O traçado da rede, os postes e os parâmetros de projeto são hipotéticos e servem só para mostrar o tipo de entrega. Em breve, este case recebe os dados de uma obra real.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NÚMEROS ============ -->
+    <section class="section section--light" style="padding-top:40px;padding-bottom:64px" aria-label="Números do exemplo">
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat"><b>206 <small>m</small></b><span>de traçado no exemplo, com 6 postes e 5 vãos</span></div>
+          <div class="stat"><b>1 <small>m</small></b><span>entre curvas de nível, com curvas mestras a cada 5 m</span></div>
+          <div class="stat"><b>2,7 <small>cm</small></b><span>por pixel no ortomosaico que serve de base à planta</span></div>
+          <div class="stat"><b>7,5 <small>m</small></b><span>de desnível entre o poste mais alto e o mais baixo</span></div>
+          <div class="stat"><b>8,0 <small>m</small></b><span>de folga mínima do cabo ao solo, acima dos 6 m adotados no exemplo</span></div>
+          <div class="stat"><b>3</b><span>árvores com copa dentro da faixa de servidão de 15 m</span></div>
+          <div class="stat"><b>50%</b><span>menos copa na faixa que no traçado reto: 141 contra 284 m²</span></div>
+          <div class="stat"><b>20 <small>m</small></b><span>de altura na maior árvore junto ao traçado, medida no modelo 3D</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O DESAFIO ============ -->
+    <section class="section section--paper" id="desafio">
+      <div class="container split" style="align-items:start">
+        <div class="reveal">
+          <span class="eyebrow">O desafio</span>
+          <h2 class="h2">O projeto da rede <em>começa no terreno</em></h2>
+        </div>
+        <div class="reveal prose">
+          <p>Uma rede de distribuição depende do relevo. É ele que define onde cada poste fica, o comprimento dos vãos, a altura das estruturas e a folga do cabo ao solo. Ao longo do traçado, também é preciso saber o que está no caminho: árvores, construções, cercas, estradas e cursos d'água.</p>
+          <p>O levantamento ponto a ponto mede só onde a equipe pisa. O drone cobre o corredor inteiro num voo: o ortomosaico mostra cada interferência e o modelo 3D dá a cota do terreno e a altura de cada árvore. Com pontos de controle medidos com GNSS, o projeto parte de uma base precisa e o traçado pode ser testado no escritório antes de ir a campo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARTA ============ -->
+    <section class="section section--light" id="carta">
+      <div class="container split split--wide-r" style="align-items:start">
+        <div class="reveal">
+          <span class="eyebrow">Planta planialtimétrica</span>
+          <h2 class="h2">A carta topográfica <em>já pensada para a obra</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>A planta reúne o que o projetista e a equipe de obra precisam numa folha só: curvas de nível de 1 m sobre o ortomosaico, o traçado com os postes numerados, o comprimento de cada vão, a faixa de servidão e as copas que entram nela.</p>
+            <p>No exemplo, o traçado reto entre a derivação e o galpão passaria sobre a copa de uma árvore grande. Com um vértice a mais, o traçado ajustado se afasta dessa copa e reduz pela metade a vegetação dentro da faixa, de 284 para 141 m². Três copas ainda entram na faixa e vão para a lista de poda ou supressão.</p>
+          </div>
+          <ul class="checks">
+            <li><span><strong>Relevo:</strong> curvas de 1 m, cotas e desníveis ao longo do traçado.</span></li>
+            <li><span><strong>Rede:</strong> postes, vãos, vértices e deflexões, com a faixa de servidão.</span></li>
+            <li><span><strong>Interferências:</strong> árvores com altura medida, construções, acessos e travessias.</span></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <figure class="figure">
+            <div class="frame shadow" style="background:#fff"><a href="img/caso6/carta.jpg" target="_blank" rel="noopener" aria-label="Abrir a planta em tamanho real"><img src="img/caso6/carta.jpg" alt="Planta planialtimétrica do exemplo: ortomosaico claro com curvas de nível de 1 m, traçado vermelho da rede com 6 postes numerados, vãos de 26,6 a 56,2 m, faixa de servidão amarela, copas de árvores dentro da faixa em laranja e o traçado reto descartado tracejado" width="1300" height="1620" loading="lazy"></a></div>
+            <figcaption><b>Planta do exemplo.</b> Coordenadas locais; as originais foram omitidas. Traçado e postes hipotéticos. Toque na imagem para abrir em tamanho real.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERFIL ============ -->
+    <section class="section section--paper" id="perfil">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Perfil longitudinal</span>
+          <h2 class="h2">Cada vão conferido, <em>do cabo ao solo</em></h2>
+          <p class="lead">Ao longo do traçado, o modelo de terreno dá o perfil do chão e o modelo de superfície mostra o que está acima dele. Com a altura de fixação e a flecha de cada vão, a folga do cabo ao solo é calculada em toda a extensão, não só nos postes.</p>
+        </div>
+        <figure class="figure reveal">
+          <div class="frame shadow" style="background:#fff"><a href="img/caso6/perfil.jpg" target="_blank" rel="noopener" aria-label="Abrir o perfil em tamanho real"><img src="img/caso6/perfil.jpg" alt="Perfil longitudinal do exemplo: terreno em marrom, vegetação em verde, seis postes, o cabo em vermelho com a folga mínima de cada vão entre 8,0 e 8,7 m, a linha tracejada da folga mínima de 6 m e três árvores laterais projetadas, a maior com 20 m" width="1600" height="760" loading="lazy"></a></div>
+          <figcaption>Exagero vertical de 2,7 vezes. As árvores A1 a A3 ficam ao lado do eixo, dentro da faixa, e aparecem projetadas no perfil.</figcaption>
+        </figure>
+        <div class="split reveal" style="margin-top:48px;align-items:start">
+          <div class="prose">
+            <h3 class="h3--plain">Os vãos do exemplo</h3>
+            <p>O vão mais longo tem 56,2 m e a menor folga ao solo é de 8,0 m. Nos vértices P2 e P3 o traçado muda de direção (18° e 60°), e ali entram estruturas de ângulo. As três árvores da faixa têm a copa acima da altura do cabo: a lista vai para o pedido de poda ou supressão.</p>
+            <p class="small muted">Parâmetros do exemplo: vão máximo de 60 m, cabo fixado a 9 m do solo, flecha calculada com a catenária, folga mínima de 6 m e faixa de 15 m. Num projeto real, esses valores seguem as normas técnicas e o padrão da concessionária.</p>
+          </div>
+          <div>
+            <table class="attr-table points-table">
+              <caption class="sr-only">Vãos do traçado de exemplo</caption>
+              <thead><tr><th scope="col">Vão</th><th scope="col">Comprimento</th><th scope="col">Flecha</th><th scope="col">Folga mínima</th><th scope="col">Desnível</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">P1–P2</th><td data-label="Comprimento">56,2 m</td><td data-label="Flecha">0,56 m</td><td data-label="Folga mínima">8,0 m</td><td data-label="Desnível">−3,4 m</td></tr>
+                <tr><th scope="row">P2–P3</th><td data-label="Comprimento">26,6 m</td><td data-label="Flecha">0,13 m</td><td data-label="Folga mínima">8,7 m</td><td data-label="Desnível">−2,9 m</td></tr>
+                <tr><th scope="row">P3–P4</th><td data-label="Comprimento">40,9 m</td><td data-label="Flecha">0,30 m</td><td data-label="Folga mínima">8,1 m</td><td data-label="Desnível">+1,1 m</td></tr>
+                <tr><th scope="row">P4–P5</th><td data-label="Comprimento">40,9 m</td><td data-label="Flecha">0,30 m</td><td data-label="Folga mínima">8,6 m</td><td data-label="Desnível">+0,3 m</td></tr>
+                <tr><th scope="row">P5–P6</th><td data-label="Comprimento">40,9 m</td><td data-label="Flecha">0,30 m</td><td data-label="Folga mínima">8,5 m</td><td data-label="Desnível">−2,5 m</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTERFERÊNCIAS ============ -->
+    <section class="section section--navy on-navy" id="interferencias">
+      <div class="container split" style="align-items:start">
+        <div class="reveal">
+          <span class="eyebrow">Interferências</span>
+          <h2 class="h2">Cada árvore medida <em>antes da obra</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>O modelo 3D separa o terreno da vegetação. Para cada copa que entra na faixa de servidão, a planilha traz a altura, a distância ao eixo, a posição no traçado e a área dentro da faixa. É a base para o pedido de poda ou supressão e para o orçamento da limpeza da faixa.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <table class="data-table">
+            <caption class="sr-only">Árvores dentro da faixa de servidão no exemplo</caption>
+            <thead><tr><th scope="col">Árvore</th><th scope="col">Altura</th><th scope="col">Distância ao eixo</th><th scope="col">Posição no traçado</th><th scope="col">Copa na faixa</th></tr></thead>
+            <tbody>
+              <tr><td>A1</td><td>12,4 m</td><td>6,9 m</td><td>56 m</td><td>27 m²</td></tr>
+              <tr><td>A2</td><td>12,8 m</td><td>4,6 m</td><td>59 m</td><td>30 m²</td></tr>
+              <tr><td>A3</td><td>20,0 m</td><td>2,8 m</td><td>78 m</td><td>84 m²</td></tr>
+            </tbody>
+          </table>
+          <p class="note" style="margin-top:18px">Altura da copa dentro da faixa, medida pela diferença entre os modelos de superfície e de terreno. Valores do exemplo ilustrativo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO TRABALHAMOS ============ -->
+    <section class="section section--navy on-navy grid-bg" id="como-funciona" style="border-top:1px solid var(--line-on-navy)">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Como trabalhamos</span>
+          <h2 class="h2">Do voo <em>à planta do projeto</em></h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><span class="step__n">01</span><h3>Corredor e controle</h3><p>Definimos o corredor do traçado e distribuímos os pontos de controle, medidos com GNSS RTK.</p></div>
+          <div class="step reveal"><span class="step__n">02</span><h3>Voo</h3><p>Voo automático com alta sobreposição, cobrindo o corredor e as alternativas de traçado.</p></div>
+          <div class="step reveal"><span class="step__n">03</span><h3>Processamento</h3><p>Ortomosaico, nuvem de pontos, modelos de superfície e de terreno, curvas de nível e interferências.</p></div>
+          <div class="step reveal"><span class="step__n">04</span><h3>Entrega</h3><p>Planta, perfil, lista de postes e de interferências, nos formatos do projetista e da concessionária.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APLICAÇÕES ============ -->
+    <section class="section section--light" id="aplicacoes">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Aplicações</span>
+          <h2 class="h2">Um levantamento, <em>várias etapas da obra</em></h2>
+        </div>
+        <div class="apps">
+          <div class="app reveal"><b>Extensão de rede rural</b><span>Traçado até a sede, o galpão, o secador ou a bomba d'água.</span></div>
+          <div class="app reveal"><b>Pivôs e irrigação</b><span>Rede de média tensão até o centro do pivô e as casas de bomba.</span></div>
+          <div class="app reveal"><b>Redes urbanas e loteamentos</b><span>Posteamento ao longo das ruas, com fachadas, calçadas e árvores medidas.</span></div>
+          <div class="app reveal"><b>Subestações e usinas solares</b><span>Terreno para implantação, terraplenagem e drenagem.</span></div>
+          <div class="app reveal"><b>Faixa de servidão</b><span>Vegetação na faixa e altura das copas para poda e manutenção.</span></div>
+          <div class="app reveal"><b>Acompanhamento da obra</b><span>Postes implantados conferidos contra o projeto, com novo voo.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENTREGA ============ -->
+    <section class="section section--paper" id="entrega">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">O que é entregue</span>
+          <h2 class="h2">Pronto para o <em>projeto e para a obra</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>As camadas saem georreferenciadas, nos formatos que o escritório de projeto e a equipe de campo já usam. A planta e o perfil também vão em PDF para impressão.</p>
+          </div>
+          <div class="chips"><span class="chip">DXF (CAD)</span><span class="chip">PDF</span><span class="chip">GeoTIFF</span><span class="chip">Shapefile</span><span class="chip">KML</span></div>
+        </div>
+        <div class="reveal">
+          <table class="attr-table">
+            <caption class="sr-only">Arquivos entregues</caption>
+            <tbody>
+              <tr><th>planta</th><td>Planta planialtimétrica com curvas de nível, traçado, postes, vãos e faixa de servidão</td></tr>
+              <tr><th>perfil</th><td>Perfil longitudinal com terreno, vegetação, postes, cabo e folga ao solo</td></tr>
+              <tr><th>postes</th><td>Lista com número, coordenadas, cota, vão, deflexão e tipo de estrutura</td></tr>
+              <tr><th>interferencias</th><td>Árvores, construções, cercas, estradas e travessias, com altura e posição</td></tr>
+              <tr><th>curvas_nivel</th><td>Curvas de 1 m (ou conforme o projeto), com as mestras identificadas</td></tr>
+              <tr><th>mdt · mds · orto</th><td>Modelos de terreno e de superfície e o ortomosaico, em GeoTIFF</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- ============ OUTROS CASES ============ -->
+    <section class="section section--paper" aria-labelledby="outros">
+      <div class="container">
+        <div class="section__head reveal" style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;max-width:none">
+          <div><span class="eyebrow">Outros cases</span><h2 class="h2" id="outros">Veja também</h2></div>
+          <a class="link-arrow" href="../index.html#cases">Todos os cases</a>
+        </div>
+        <div class="more-cases">
+          <a class="case-card reveal" href="caso_1.html">
+            <div class="case-card__img"><img src="img/caso1/capa.jpg" alt="Ortomosaico multiespectral de lavoura de café" loading="lazy"><span class="case-card__num">CASO 01</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Agricultura de precisão</span><h3>Mapeamento multiespectral e 3D de lavoura de café</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_2.html">
+            <div class="case-card__img"><img src="img/caso2/contagem.jpg" alt="Pés de café contornados e contados pela IA" loading="lazy"><span class="case-card__num">CASO 02</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Inteligência artificial</span><h3>IA para contar plantas e delimitar glebas de café</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_3.html">
+            <div class="case-card__img"><img src="img/caso3/mapa.jpg" alt="Bairro com os telhados contornados pela IA" loading="lazy"><span class="case-card__num">CASO 03</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Cadastro urbano</span><h3>Telhados medidos por IA para o cadastro do IPTU</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_4.html">
+            <div class="case-card__img"><img src="img/caso4/capa.jpg" alt="Linhas de soja vistas pelo drone, com as falhas de plantio marcadas em laranja" loading="lazy"><span class="case-card__num">CASO 04</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Agricultura de precisão</span><h3>Falhas de plantio, vigor e zonas de manejo em soja e milho</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_5.html">
+            <div class="case-card__img"><img src="img/caso5/capa.jpg" alt="Fileiras de café vistas pelo drone, com as rotas de pulverização em branco no sentido das fileiras" loading="lazy"><span class="case-card__num">CASO 05</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Pulverização com drone</span><h3>Adubação foliar com o DJI T25 no sentido das fileiras, longe das árvores</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2>Vai projetar ou ampliar uma rede elétrica?</h2>
+        <a class="btn btn--dark" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Falar com um especialista</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../assets/brand/gd-logo-pale.svg" alt="GD Agrotech · Pulverização agrícola" width="210" height="103" loading="lazy">
+          <p>Inteligência aérea para quem planta o futuro.</p>
+          <div class="socials">
+            <a href="https://instagram.com/gdagrotech" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+            <a href="https://wa.me/5534992332660" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+            <a href="mailto:contato@gdagrotech.com.br" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Soluções</h4>
+          <ul>
+            <li><a href="../index.html#solucoes">Pulverização com drone</a></li>
+            <li><a href="../index.html#solucoes">Mapeamento agrícola</a></li>
+            <li><a href="../index.html#solucoes">Topografia e 3D</a></li>
+            <li><a href="../index.html#solucoes">IA geoespacial</a></li>
+            <li><a href="../index.html#solucoes">Engenharia elétrica</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Cases</h4>
+          <ul>
+            <li><a href="caso_1.html">01 · Multiespectral e 3D</a></li>
+            <li><a href="caso_2.html">02 · IA no café</a></li>
+            <li><a href="caso_3.html">03 · Cadastro urbano</a></li>
+            <li><a href="caso_4.html">04 · Soja e milho</a></li>
+            <li><a href="caso_5.html">05 · Pulverização no café</a></li>
+            <li><a href="caso_6.html">06 · Redes elétricas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="https://wa.me/5534992332660" target="_blank" rel="noopener">(34) 99233-2660</a></li>
+            <li><a href="mailto:contato@gdagrotech.com.br">contato@gdagrotech.com.br</a></li>
+            <li>Sede em Minas Gerais · atendimento em todo o Sudeste</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> GD Agrotech. Todos os direitos reservados.</span>
+        <span>Pulverização agrícola · Mapeamento · IA geoespacial</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+  <script src="../assets/js/gd.js?v=20261226" defer></script>
+</body>
+</html>

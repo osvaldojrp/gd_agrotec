@@ -492,3 +492,50 @@ details.table-view summary { cursor: pointer; font-size: 14px; color: var(--gree
   .points-table td::before { content: attr(data-label) " · "; color: var(--muted); font-size: 13px; }
   .points-table td:nth-of-type(2) { white-space: normal; }
 }
+
+/* ===== caso 05 ===== */
+/* quinto card da página inicial: ocupa a linha inteira */
+@media (min-width: 901px) {
+  .case-card--wide { grid-column: 1 / -1; flex-direction: row; }
+  .case-card--wide .case-card__img { aspect-ratio: auto; flex: 0 0 56%; min-height: 360px; }
+  .case-card--wide .case-card__body { padding: 40px 44px; justify-content: center; }
+  .case-card--wide h3 { font-size: 25px; }
+}
+/* barras horizontais: destaque + neutras */
+.chart .bar--muted { fill: rgba(234, 244, 229, .34); }
+.chart .bar--muted.is-hover { fill: rgba(234, 244, 229, .52); }
+.chart .cat-label { fill: var(--pale); font-size: 15px; font-weight: 600; font-family: var(--font-head); }
+/* 5 cases: cada página mostra 4 outros, em 2 × 2 */
+.more-cases { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .more-cases { grid-template-columns: 1fr; } }
+
+/* ===== 6 cases, 5 soluções, vídeo e aviso de exemplo ===== */
+/* cada página mostra os outros 5 cases: 3 + 2 */
+.more-cases { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1100px) { .more-cases { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .more-cases { grid-template-columns: 1fr; } }
+/* 5 soluções: 3 em cima, 2 embaixo */
+.services { grid-template-columns: repeat(6, 1fr); }
+.services .service { grid-column: span 2; }
+.services .service:nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 1080px) {
+  .services { grid-template-columns: repeat(2, 1fr); }
+  .services .service, .services .service:nth-child(n+4) { grid-column: auto; }
+  .services .service:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .services { grid-template-columns: 1fr; }
+  .services .service:last-child { grid-column: auto; }
+}
+/* aviso: exemplo ilustrativo */
+.notice { display: flex; gap: 14px; align-items: flex-start; padding: 18px 22px; border-radius: var(--radius); background: #FFF6DB;
+  border: 1px solid #F2CF6B; border-left: 4px solid #E0A800; color: var(--ink); }
+.notice svg { width: 22px; height: 22px; flex: none; color: #9A6B00; margin-top: 1px; }
+.notice p { margin: 0; font-size: 15px; line-height: 1.55; }
+.notice b { color: var(--navy); }
+/* vídeo institucional */
+.video-wrap { max-width: 980px; margin: 0 auto; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: var(--navy-deep); box-shadow: var(--shadow); }
+.video-frame video { width: 100%; height: 100%; display: block; object-fit: cover; background: var(--navy-deep); }
+/* hero sem a faixa de números */
+@media (max-width: 900px) { .hero__content { padding-bottom: 80px; } }
