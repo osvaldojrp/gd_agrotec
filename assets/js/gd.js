@@ -67,6 +67,44 @@
     });
   });
 
+  /* Foto e vídeo: o loop sem som de cada card só toca quando está visível
+     (e não toca com "reduzir movimento"); o botão abre o filme completo numa janela */
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var loops = Array.prototype.slice.call(document.querySelectorAll('video.media-loop'));
+  var tocar = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  var visiveis = [];
+  if (!reduz && loops.length && 'IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target, i = visiveis.indexOf(v);
+        if (e.isIntersecting) { if (i < 0) visiveis.push(v); tocar(v); }
+        else { if (i >= 0) visiveis.splice(i, 1); v.pause(); }
+      });
+    }, { threshold: 0.25 });
+    loops.forEach(function (v) { vio.observe(v); });
+  }
+  var dlg = document.getElementById('video-dialog');
+  if (dlg && typeof dlg.showModal === 'function') {
+    var dv = dlg.querySelector('video');
+    document.querySelectorAll('.media-play[data-video]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        loops.forEach(function (v) { v.pause(); });
+        dv.poster = a.getAttribute('data-poster') || '';
+        dv.src = a.getAttribute('data-video');
+        dlg.setAttribute('aria-label', a.getAttribute('data-title') || 'Vídeo');
+        dlg.showModal();
+        tocar(dv);
+      });
+    });
+    dlg.addEventListener('close', function () {
+      dv.pause(); dv.removeAttribute('src'); dv.load();
+      if (!reduz) visiveis.forEach(tocar);
+    });
+    dlg.querySelector('.video-dialog__close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+  }
+
   /* Ano corrente no rodapé */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

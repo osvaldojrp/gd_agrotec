@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/gd.css?v=20261226b">
+  <link rel="stylesheet" href="assets/css/gd.css?v=20261226c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -190,7 +190,12 @@
         </div>
         <div class="media-cards">
           <article class="media-card reveal">
-            <div class="media-card__media" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h17v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M3.5 10l-.6-3.2a1.5 1.5 0 0 1 1.2-1.75l13.4-2.5a1.5 1.5 0 0 1 1.75 1.2L19.6 6.6 3.5 10z"/><path d="M7.6 4.3l2.3 3.6M12.2 3.4l2.3 3.6"/><path d="M10 13.5v4.5l3.8-2.25z"/></svg><span>Vídeos cinematográficos</span></div>
+            <div class="media-card__media media-card__media--video">
+              <video class="media-loop" muted loop playsinline preload="none" poster="assets/video/cinematografico.jpg" aria-hidden="true" tabindex="-1">
+                <source src="assets/video/cinematografico_loop.mp4" type="video/mp4">
+              </video>
+              <a class="media-play" href="assets/video/cinematografico.mp4" data-video="assets/video/cinematografico.mp4" data-poster="assets/video/cinematografico.jpg" data-title="Vídeo cinematográfico da GD Agrotech"><span class="media-play__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="media-play__text">Assistir ao filme<small>1:12 · com som</small></span></a>
+            </div>
             <div class="media-card__body">
               <h3>Vídeos cinematográficos</h3>
               <p>Planos aéreos com movimentos suaves, a melhor luz do dia e edição com trilha e tratamento de cor, para contar a história de uma marca, de um evento, de uma fazenda ou de um lugar.</p>
@@ -203,7 +208,12 @@
             </div>
           </article>
           <article class="media-card reveal">
-            <div class="media-card__media" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M4 21h16"/><path d="M9 21v-5h6v5"/><circle cx="12" cy="10.5" r="1.6"/></svg><span>Setor imobiliário</span></div>
+            <div class="media-card__media media-card__media--video">
+              <video class="media-loop" muted loop playsinline preload="none" poster="assets/video/imobiliario.jpg" aria-hidden="true" tabindex="-1">
+                <source src="assets/video/imobiliario_loop.mp4" type="video/mp4">
+              </video>
+              <a class="media-play" href="assets/video/imobiliario.mp4" data-video="assets/video/imobiliario.mp4" data-poster="assets/video/imobiliario.jpg" data-title="Vídeo aéreo para o setor imobiliário da GD Agrotech"><span class="media-play__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="media-play__text">Assistir ao vídeo<small>0:58 · com som</small></span></a>
+            </div>
             <div class="media-card__body">
               <h3>Vídeos para o setor imobiliário</h3>
               <p>Vídeos e fotos aéreas de casas, fazendas, loteamentos e empreendimentos, mostrando o imóvel, o terreno, os acessos e o entorno.</p>
@@ -425,6 +435,14 @@
     </section>
   </main>
 
+  <!-- janela do filme completo (aberta pelos botões dos cards de foto e vídeo) -->
+  <dialog class="video-dialog" id="video-dialog" aria-label="Vídeo">
+    <div class="video-dialog__box">
+      <button class="video-dialog__close" type="button" aria-label="Fechar vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <video controls playsinline preload="none"></video>
+    </div>
+  </dialog>
+
   <!-- ============ RODAPÉ ============ -->
   <footer class="site-footer">
     <div class="container">
@@ -480,6 +498,6 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 
-  <script src="assets/js/gd.js?v=20261226" defer></script>
+  <script src="assets/js/gd.js?v=20261226b" defer></script>
 </body>
 </html>
