@@ -4,19 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Caso 04 · Falhas de plantio, vigor e zonas de manejo em soja e milho | GD Agrotech</title>
-  <meta name="description" content="Dois pivôs, 167 ha: 1.869 km de linhas de soja analisadas, 116 mil falhas localizadas, vigor do milho, zonas de manejo e pontos de vistoria.">
+  <meta name="description" content="Dois pivôs, 167 ha: 1.876 km de linhas de soja analisadas, 84 mil falhas localizadas, vigor do milho, zonas de manejo e pontos de vistoria.">
   <meta name="theme-color" content="#002933">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Caso 04 · Falhas de plantio, vigor e zonas de manejo em soja e milho | GD Agrotech">
-  <meta property="og:description" content="Dois pivôs, 167 ha: 1.869 km de linhas de soja analisadas, 116 mil falhas localizadas, vigor do milho, zonas de manejo e pontos de vistoria.">
+  <meta property="og:description" content="Dois pivôs, 167 ha: 1.876 km de linhas de soja analisadas, 84 mil falhas localizadas, vigor do milho, zonas de manejo e pontos de vistoria.">
   <link rel="icon" type="image/svg+xml" href="../assets/brand/gd-mark.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/favicon-48.png">
   <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/gd.css">
+  <link rel="stylesheet" href="../assets/css/gd.css?v=20261226b">
+  <style>
+    /* Caso 4: legenda dos traços de falha e recortes do mapa */
+    .legend i.seg { width: 30px; height: 14px; border-radius: 4px; background: #00262F; position: relative; flex: none; }
+    .legend i.seg::after { content: ''; position: absolute; left: 5px; right: 5px; top: 50%; transform: translateY(-50%); background: #FFD60A; border-radius: 2px; }
+    .legend i.seg--s::after { height: 2px; opacity: .6; }
+    .legend i.seg--m::after { height: 3px; opacity: .9; }
+    .legend i.seg--l::after { height: 5px; box-shadow: 0 0 0 1px #001B22; }
+    .legend i.seg--ring { background: #00262F; border: 2px solid rgba(234, 244, 229, .7); }
+    .legend i.seg--ring::after { display: none; }
+    .legend i.yl { width: 26px; height: 6px; border-radius: 2px; background: #FFD60A; box-shadow: 0 0 0 1px #001B22; flex: none; }
+    .zooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px;
+      width: min(1160px, calc(100vw - 40px)); position: relative; left: 50%; transform: translateX(-50%); }
+    .zooms .figure { margin: 0; }
+    .zooms img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+    .zooms figcaption { font-size: 14.5px; }
+    @media (max-width: 860px) { .zooms { grid-template-columns: 1fr; gap: 24px; } }
+    .pcard img.zmap { aspect-ratio: 1 / 1; object-fit: cover; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -32,6 +50,7 @@
       </button>
       <nav class="nav" id="menu" aria-label="Principal">
         <a href="../index.html#solucoes">Soluções</a>
+        <a href="../index.html#foto-video">Foto e vídeo</a>
         <a href="../index.html#tecnologia">Tecnologia</a>
         <a href="../index.html#cases" aria-current="page">Cases</a>
         <a href="../index.html#sobre">Sobre</a>
@@ -49,7 +68,7 @@
         <nav class="crumbs" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="../index.html#cases">Cases</a><span>/</span>Caso 04</nav>
         <span class="eyebrow">Caso 04 · Soja e milho irrigados</span>
         <h1 class="h1">Soja e milho, <em>linha por linha.</em></h1>
-        <p class="lead">Dois pivôs centrais, 167 ha e um voo de drone. Com visão computacional, localizamos as falhas de plantio da soja, mapeamos o vigor do milho, desenhamos zonas de manejo e indicamos onde o agrônomo deve ir primeiro.</p>
+        <p class="lead">Dois pivôs centrais, 167 ha e um voo de drone. Com visão computacional, localizamos as falhas de plantio da soja, mapeamos o vigor do milho, desenhamos zonas de manejo e indicamos onde o agrônomo deve ir primeiro. Esses mapas são a base da agricultura de precisão: replantio, adubação e vistoria passam a ser decididos metro a metro, e não pela média do talhão.</p>
         <dl class="case-meta">
           <div><dt>Área</dt><dd>Dois pivôs: soja (107,9 ha) e milho (59,1 ha)</dd></div>
           <div><dt>Levantamento</dt><dd>2 de janeiro de 2026, início do ciclo</dd></div>
@@ -64,12 +83,12 @@
       <div class="container">
         <div class="stats reveal">
           <div class="stat"><b>167 <small>ha</small></b><span>mapeados em dois pivôs</span></div>
-          <div class="stat"><b>1.869 <small>km</small></b><span>de linhas de soja analisadas, uma a uma</span></div>
-          <div class="stat"><b>116 mil</b><span>falhas de plantio localizadas na soja</span></div>
-          <div class="stat"><b>6,1%</b><span>do comprimento das linhas sem plantas</span></div>
-          <div class="stat"><b>≈ 5,7 <small>ha</small></b><span>equivalentes sem plantas na soja</span></div>
+          <div class="stat"><b>1.876 <small>km</small></b><span>de linhas de soja analisadas, uma a uma</span></div>
+          <div class="stat"><b>84 mil</b><span>falhas de plantio localizadas na soja</span></div>
+          <div class="stat"><b>3,9%</b><span>do comprimento das linhas sem plantas</span></div>
+          <div class="stat"><b>≈ 3,7 <small>ha</small></b><span>equivalentes sem plantas na soja</span></div>
           <div class="stat"><b>3 + 3</b><span>zonas de manejo, uma divisão por pivô</span></div>
-          <div class="stat"><b>20</b><span>manchas priorizadas para vistoria</span></div>
+          <div class="stat"><b>17</b><span>manchas priorizadas para vistoria</span></div>
           <div class="stat"><b>27 mil</b><span>pixels de drone em cada pixel do satélite</span></div>
         </div>
       </div>
@@ -118,28 +137,28 @@
         <div class="reveal">
           <figure class="figure">
             <div class="frame shadow">
-              <div class="compare" style="aspect-ratio: 1400 / 867">
-                <img src="img/caso4/falhas_ortofoto.jpg" alt="Ortofoto de drone de um trecho de soja com 100 × 62 m, com as linhas de plantio e manchas de solo exposto" width="1400" height="867" loading="lazy">
-                <img class="compare__top" src="img/caso4/falhas_ia.jpg" alt="O mesmo trecho com cada falha de plantio marcada em laranja ao longo das linhas" width="1400" height="867" loading="lazy">
+              <div class="compare" style="aspect-ratio: 1400 / 868">
+                <img src="img/caso4/falhas_ortofoto.jpg" alt="Ortofoto de drone de um trecho de soja com 100 × 62 m, com as linhas de plantio e manchas de solo exposto" width="1400" height="868" loading="lazy">
+                <img class="compare__top" src="img/caso4/falhas_ia.jpg" alt="O mesmo trecho com cada falha de plantio marcada em amarelo ao longo das linhas" width="1400" height="868" loading="lazy">
                 <span class="compare__label compare__label--l">Falhas · IA</span>
                 <span class="compare__label compare__label--r">Ortofoto</span>
                 <input type="range" min="0" max="100" value="55" aria-label="Comparar as falhas detectadas com a ortofoto">
                 <div class="compare__line"><div class="compare__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
               </div>
             </div>
-            <figcaption>Trecho de 100 × 62 m na resolução total. <b>Em laranja</b>, cada trecho de linha com 0,5 m ou mais sem plantas. A faixa clara em arco é o rastro de uma torre do pivô.</figcaption>
+            <figcaption>Trecho de 100 × 62 m na resolução total. <b>Em amarelo</b>, cada trecho de linha com 0,5 m ou mais sem plantas. A faixa clara em arco é o rastro das rodas de uma torre do pivô.</figcaption>
           </figure>
         </div>
         <div class="reveal">
           <span class="eyebrow">Soja · estande</span>
-          <h2 class="h2">1.869 km de linhas, <em>conferidos</em></h2>
+          <h2 class="h2">1.876 km de linhas, <em>conferidos</em></h2>
           <ol class="flow">
             <li><b>Planta, palha ou solo.</b> Um índice de verde calculado em cada pixel de 6 cm separa a soja da palhada e do solo exposto.</li>
-            <li><b>Direção das linhas.</b> A análise de frequência (Fourier) de cada bloco de 15 m encontra o ângulo de plantio e o espaçamento de 0,50 m entre linhas.</li>
+            <li><b>Direção das linhas.</b> A análise de frequência (Fourier) de cada bloco de 15 m encontra o ângulo de plantio e o espaçamento de 0,50 m. A posição de cada linha é reajustada a cada 2 m, e onde as duas direções de plantio do pivô se encontram, cada trecho é lido na sua direção.</li>
             <li><b>Linha por linha.</b> Cada linha é percorrida pixel a pixel. Trechos com 0,5 m ou mais sem plantas viram uma falha, com posição e comprimento.</li>
             <li><b>Calibração local.</b> O nível de solo e de planta é medido em cada bloco, para que variações de luz não sejam confundidas com falha.</li>
           </ol>
-          <div class="chips"><span class="chip">116.311 falhas</span><span class="chip">114,9 km sem plantas</span><span class="chip">6,1% das linhas</span></div>
+          <div class="chips"><span class="chip">83.697 falhas</span><span class="chip">73,1 km sem plantas</span><span class="chip">3,9% das linhas</span></div>
         </div>
       </div>
 
@@ -147,13 +166,30 @@
         <div class="map-block reveal" id="mapa-falhas">
           <div class="map-block__head">
             <h3 class="h3">Onde estão as falhas, <em>em todo o pivô</em></h3>
-            <p class="muted">Porcentagem do comprimento das linhas sem plantas, em células de 5 m, nos 95,9 ha analisados.</p>
+            <p class="muted">Cada traço amarelo é uma falha medida na linha, na posição real, sobre a ortofoto do pivô (95,9 ha analisados). Quanto mais longo o trecho sem plantas, mais grosso o traço. Os quadros A, B e C aparecem abaixo na resolução total.</p>
           </div>
-          <div class="frame shadow"><img src="img/caso4/falhas_mapa.jpg" alt="Mapa do pivô de soja com a porcentagem de falhas: a maior parte em tons claros, com faixas retas mais escuras paralelas ao plantio" width="1400" height="1404" loading="lazy" style="border-radius:var(--radius)"></div>
+          <div class="frame shadow"><img src="img/caso4/falhas_mapa.jpg" alt="Pivô de soja inteiro sobre a ortofoto escurecida, com cada falha de plantio em amarelo: traços curtos espalhados, faixas no sentido do plantio e manchas mais densas, e três quadros marcados A, B e C" width="1800" height="1800" loading="lazy" style="border-radius:var(--radius)"></div>
           <div class="legend">
-            <span><i class="grad grad--gap"></i>0% → 20% ou mais da linha sem plantas</span>
-            <span><i class="sq" style="background:#C8D0CD"></i>Fora da análise (centro, cabeceira circular e borda)</span>
+            <span><i class="seg seg--s"></i>0,5 a 2 m</span>
+            <span><i class="seg seg--m"></i>2 a 5 m</span>
+            <span><i class="seg seg--l"></i>5 m ou mais</span>
+            <span><i class="seg seg--ring"></i>Limite da análise (centro e borda)</span>
           </div>
+          <div class="zooms">
+            <figure class="figure">
+              <div class="frame shadow"><img src="img/caso4/falhas_zoom_a.jpg" alt="Recorte A, zona boa: poucas falhas curtas e espalhadas ao longo das linhas de soja" width="840" height="560" loading="lazy"></div>
+              <figcaption><b>A · Zona boa.</b> 3% das linhas sem plantas: falhas curtas e espalhadas.</figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="frame shadow"><img src="img/caso4/falhas_zoom_b.jpg" alt="Recorte B, zona de atenção: falhas curtas mais frequentes, em várias linhas vizinhas" width="840" height="560" loading="lazy"></div>
+              <figcaption><b>B · Zona de atenção.</b> Cerca de 7,5% das linhas sem plantas, com falhas em linhas vizinhas.</figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="frame shadow"><img src="img/caso4/falhas_zoom_c.jpg" alt="Recorte C, ponto de vistoria Soja 1: falhas juntas, com estande ralo e solo exposto entre as plantas" width="840" height="560" loading="lazy"></div>
+              <figcaption><b>C · Ponto de vistoria Soja 1.</b> Mancha de 2.032 m² com 13% da linha sem plantas.</figcaption>
+            </figure>
+          </div>
+          <p class="note">Recortes de 48 × 32 m com 6 cm por pixel. Os arcos claros que cruzam os recortes são rastros das rodas das torres do pivô, onde também não há plantas.</p>
         </div>
       </div>
     </section>
@@ -163,10 +199,10 @@
       <div class="container split split--wide">
         <div class="reveal">
           <span class="eyebrow">Diagnóstico</span>
-          <h2 class="h2">Falhas pontuais <em>× falhas em faixa</em></h2>
+          <h2 class="h2">Falhas pontuais, <em>faixas e manchas</em></h2>
           <div class="prose" style="margin-top:18px">
-            <p>71% das falhas têm entre 0,5 e 1 m e estão espalhadas pelo pivô: é o retrato da emergência, com sementes que não germinaram ou plântulas que se perderam.</p>
-            <p>As falhas longas, com 5 m ou mais, são poucas (622), mas formam faixas retas, paralelas ao plantio, que atravessam o pivô. Esse desenho costuma indicar um problema na semeadura, como uma linha da plantadeira falhando ou espaçamento irregular entre passadas, e vale uma conversa com o operador antes da próxima safra.</p>
+            <p>77% das falhas têm entre 0,5 e 1 m: é o retrato da emergência, com sementes que não germinaram ou plântulas que se perderam. Falhas longas, com 5 m ou mais, são raras (58).</p>
+            <p>Mesmo curtas, as falhas não se espalham por igual. No mapa, elas se alinham em faixas no sentido do plantio, linhas com mais falhas que as vizinhas, e se juntam em manchas, como a do recorte C. Faixas assim valem uma conversa com o operador sobre a semeadura antes da próxima safra; manchas pedem uma visita ao campo.</p>
           </div>
         </div>
         <div class="reveal">
@@ -178,11 +214,11 @@
             <table class="data-table">
               <thead><tr><th>Comprimento da falha</th><th>Falhas</th><th>Extensão</th><th>% das linhas</th></tr></thead>
               <tbody>
-                <tr><td>0,5 a 1 m</td><td>82.496</td><td>57,4 km</td><td>3,07%</td></tr>
-                <tr><td>1 a 2 m</td><td>27.406</td><td>37,0 km</td><td>1,98%</td></tr>
-                <tr><td>2 a 5 m</td><td>5.787</td><td>15,7 km</td><td>0,84%</td></tr>
-                <tr><td>5 m ou mais</td><td>622</td><td>4,8 km</td><td>0,26%</td></tr>
-                <tr><td><b>Total</b></td><td><b>116.311</b></td><td><b>114,9 km</b></td><td><b>6,14%</b></td></tr>
+                <tr><td>0,5 a 1 m</td><td>64.341</td><td>44,3 km</td><td>2,36%</td></tr>
+                <tr><td>1 a 2 m</td><td>16.978</td><td>22,5 km</td><td>1,20%</td></tr>
+                <tr><td>2 a 5 m</td><td>2.320</td><td>5,8 km</td><td>0,31%</td></tr>
+                <tr><td>5 m ou mais</td><td>58</td><td>0,4 km</td><td>0,02%</td></tr>
+                <tr><td><b>Total</b></td><td><b>83.697</b></td><td><b>73,1 km</b></td><td><b>3,90%</b></td></tr>
               </tbody>
             </table>
           </details>
@@ -219,23 +255,23 @@
         <div class="section__head reveal">
           <span class="eyebrow">Zonas de manejo</span>
           <h2 class="h2">Do mapa à decisão, <em>talhão por talhão</em></h2>
-          <p class="lead">As medições viram poucas zonas, grandes o bastante para a máquina e para o manejo. Os números nos mapas são os pontos de vistoria da tabela abaixo.</p>
+          <p class="lead">As medições viram poucas zonas, grandes o bastante para a máquina e para o manejo, desenhadas sobre a própria ortofoto. Os números nos mapas são os pontos de vistoria da tabela abaixo; em cinza, o que fica fora da análise (centro e borda do pivô).</p>
         </div>
         <div class="cards-2">
           <article class="pcard reveal">
-            <img src="img/caso4/zonas_soja.jpg" alt="Pivô de soja dividido em três zonas de estande, com cinco pontos de vistoria numerados" width="1400" height="1404" loading="lazy" style="aspect-ratio:1/1;object-fit:cover">
+            <img class="zmap" src="img/caso4/zonas_soja.jpg" alt="Pivô de soja sobre a ortofoto, dividido em três zonas de estande com contornos, cinco pontos de vistoria numerados, escala e norte" width="1400" height="1400" loading="lazy">
             <div class="pcard__body">
               <span class="pcard__n">SOJA · ESTANDE</span>
               <h3>Zonas pela porcentagem de falhas</h3>
               <ul class="zone-list">
-                <li><i style="background:#57BA53"></i>Boa, até 5% de falhas<b>49,3 ha</b></li>
-                <li><i style="background:#F6C45C"></i>Atenção, 5 a 10%<b>35,7 ha</b></li>
-                <li><i style="background:#E76624"></i>Crítica, acima de 10%<b>10,9 ha</b></li>
+                <li><i style="background:#57BA53"></i>Boa, até 5% de falhas<b>72,3 ha</b></li>
+                <li><i style="background:#F6C45C"></i>Atenção, 5 a 10%<b>22,1 ha</b></li>
+                <li><i style="background:#E76624"></i>Crítica, acima de 10%<b>1,4 ha</b></li>
               </ul>
             </div>
           </article>
           <article class="pcard reveal">
-            <img src="img/caso4/zonas_milho.jpg" alt="Pivô de milho dividido em três zonas de vigor relativo, com cinco pontos de vistoria numerados" width="1400" height="1488" loading="lazy" style="aspect-ratio:1/1;object-fit:cover">
+            <img class="zmap" src="img/caso4/zonas_milho.jpg" alt="Pivô de milho sobre a ortofoto, dividido em três zonas de vigor relativo com contornos, cinco pontos de vistoria numerados, escala e norte" width="1400" height="1400" loading="lazy">
             <div class="pcard__body">
               <span class="pcard__n">MILHO · VIGOR</span>
               <h3>Zonas pelo vigor relativo</h3>
@@ -269,8 +305,8 @@
           </div>
           <div class="reveal">
             <div class="prose">
-              <p>Manchas que fogem do padrão do entorno viram pontos de vistoria, em ordem de prioridade pela área e pela intensidade. Na soja, são trechos com muitas falhas juntas. No milho, manchas com vigor bem abaixo do entorno.</p>
-              <p>A imagem mostra o efeito, não a causa. Uma mancha pode ser doença, praga, nematoide, compactação ou falha de irrigação, e quem confirma é o agrônomo no campo. A IA reduz 167 ha a 20 lugares para olhar primeiro.</p>
+              <p>Manchas que fogem do padrão viram pontos de vistoria, em ordem de prioridade pela área e pela intensidade. Na soja, são as maiores manchas da zona crítica, com mais de 10% da linha sem plantas. No milho, manchas com vigor bem abaixo do entorno.</p>
+              <p>A imagem mostra o efeito, não a causa. Uma mancha pode ser doença, praga, nematoide, compactação ou falha de irrigação, e quem confirma é o agrônomo no campo. A IA reduz 167 ha a 17 lugares para olhar primeiro.</p>
             </div>
           </div>
         </div>
@@ -279,11 +315,11 @@
               <caption class="sr-only">Pontos de vistoria prioritários</caption>
               <thead><tr><th>Ponto</th><th>Posição a partir do centro do pivô</th><th>Área</th><th>O que a imagem mostra</th></tr></thead>
               <tbody>
-                <tr><th>Soja 1</th><td data-label="Posição">454 m a noroeste</td><td data-label="Área">734 m²</td><td data-label="O que a imagem mostra">18% da linha sem plantas</td></tr>
-                <tr><th>Soja 2</th><td data-label="Posição">323 m a noroeste</td><td data-label="Área">586 m²</td><td data-label="O que a imagem mostra">21% da linha sem plantas</td></tr>
-                <tr><th>Soja 3</th><td data-label="Posição">513 m ao sul</td><td data-label="Área">423 m²</td><td data-label="O que a imagem mostra">18% da linha sem plantas</td></tr>
-                <tr><th>Soja 4</th><td data-label="Posição">317 m ao sul</td><td data-label="Área">304 m²</td><td data-label="O que a imagem mostra">20% da linha sem plantas</td></tr>
-                <tr><th>Soja 5</th><td data-label="Posição">224 m a noroeste</td><td data-label="Área">260 m²</td><td data-label="O que a imagem mostra">20% da linha sem plantas</td></tr>
+                <tr><th>Soja 1</th><td data-label="Posição">479 m a sudoeste</td><td data-label="Área">2.032 m²</td><td data-label="O que a imagem mostra">13% da linha sem plantas</td></tr>
+                <tr><th>Soja 2</th><td data-label="Posição">494 m ao sul</td><td data-label="Área">728 m²</td><td data-label="O que a imagem mostra">11% da linha sem plantas</td></tr>
+                <tr><th>Soja 3</th><td data-label="Posição">491 m a sudoeste</td><td data-label="Área">542 m²</td><td data-label="O que a imagem mostra">12% da linha sem plantas</td></tr>
+                <tr><th>Soja 4</th><td data-label="Posição">518 m a sudoeste</td><td data-label="Área">423 m²</td><td data-label="O que a imagem mostra">12% da linha sem plantas</td></tr>
+                <tr><th>Soja 5</th><td data-label="Posição">325 m ao sul</td><td data-label="Área">371 m²</td><td data-label="O que a imagem mostra">11% da linha sem plantas</td></tr>
                 <tr><th>Milho 1</th><td data-label="Posição">63 m a oeste</td><td data-label="Área">754 m²</td><td data-label="O que a imagem mostra">vigor bem abaixo do entorno</td></tr>
                 <tr><th>Milho 2</th><td data-label="Posição">88 m a leste</td><td data-label="Área">234 m²</td><td data-label="O que a imagem mostra">vigor bem abaixo do entorno</td></tr>
                 <tr><th>Milho 3</th><td data-label="Posição">149 m a sudeste</td><td data-label="Área">152 m²</td><td data-label="O que a imagem mostra">vigor bem abaixo do entorno</td></tr>
@@ -291,7 +327,7 @@
                 <tr><th>Milho 5</th><td data-label="Posição">155 m a noroeste</td><td data-label="Área">186 m²</td><td data-label="O que a imagem mostra">vigor bem abaixo do entorno</td></tr>
               </tbody>
             </table>
-            <p class="small muted" style="margin-top:12px">Os 10 primeiros de 20 pontos (14 na soja e 6 no milho). No relatório, cada ponto segue com coordenada GPS e arquivo KML para abrir no celular. Aqui mostramos só a posição relativa ao centro, para preservar a localização da propriedade.</p>
+            <p class="small muted" style="margin-top:12px">Os 10 primeiros de 17 pontos (11 na soja e 6 no milho). No relatório, cada ponto segue com coordenada GPS e arquivo KML para abrir no celular. Aqui mostramos só a posição relativa ao centro, para preservar a localização da propriedade.</p>
         </div>
         <div class="note reveal" style="margin-top:48px">
           <b>E as doenças?</b> Uma foto RGB mostra o sintoma quando ele já é visível. Com voos repetidos ao longo do ciclo, dá para ver se uma mancha cresce, o que é típico de doença ou praga, ou se fica estável, o que é típico de solo ou de plantio. Para antecipar o estresse antes que ele apareça a olho nu, usamos câmera multiespectral, com red edge e infravermelho próximo, como no <a href="caso_1.html">Caso 01</a>.
@@ -322,7 +358,7 @@
         <div class="section__head reveal">
           <span class="eyebrow">Aplicações</span>
           <h2 class="h2">Um voo, <em>muitas decisões</em></h2>
-          <p class="lead">O mesmo levantamento atende diferentes decisões da safra. Cada projeto é ajustado à cultura e ao momento do ciclo.</p>
+          <p class="lead">O mesmo levantamento atende diferentes decisões da safra e é a porta de entrada da agricultura de precisão: os mapas viram prescrição para a máquina e roteiro para o campo. Cada projeto é ajustado à cultura e ao momento do ciclo.</p>
         </div>
         <div class="apps">
           <div class="app reveal"><b>Estande e replantio</b><span>Falhas medidas em metros e em hectares, para decidir com número na mão.</span></div>
@@ -383,6 +419,14 @@
             <div class="case-card__img"><img src="img/caso3/mapa.jpg" alt="Bairro com os telhados contornados pela IA" loading="lazy"><span class="case-card__num">CASO 03</span></div>
             <div class="case-card__body"><span class="case-card__tag">Cadastro urbano</span><h3>Telhados medidos por IA para o cadastro do IPTU</h3><span class="link-arrow">Ver o case</span></div>
           </a>
+          <a class="case-card reveal" href="caso_5.html">
+            <div class="case-card__img"><img src="img/caso5/capa.jpg" alt="Fileiras de café vistas pelo drone, com as rotas de pulverização em branco no sentido das fileiras" loading="lazy"><span class="case-card__num">CASO 05</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Pulverização com drone</span><h3>Adubação foliar com o DJI T25 no sentido das fileiras, longe das árvores</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_6.html">
+            <div class="case-card__img"><img src="img/caso6/capa.jpg" alt="Traçado de uma rede elétrica com seis postes sobre o ortomosaico de uma lavoura, com curvas de nível e a faixa de servidão" loading="lazy"><span class="case-card__num">CASO 06</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Engenharia elétrica</span><h3>Topografia por drone para projetar redes elétricas</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
         </div>
       </div>
     </section>
@@ -399,7 +443,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="../assets/brand/gd-logo-pale.svg" alt="GD Agrotech · Pulverização agrícola" width="210" height="103" loading="lazy">
+          <img src="../assets/brand/gd-logo-pale.svg?v=20261226" alt="GD Agrotech · Inteligência espacial" width="210" height="103" loading="lazy">
           <p>Inteligência aérea para quem planta o futuro.</p>
           <div class="socials">
             <a href="https://instagram.com/gdagrotech" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -414,6 +458,8 @@
             <li><a href="../index.html#solucoes">Mapeamento agrícola</a></li>
             <li><a href="../index.html#solucoes">Topografia e 3D</a></li>
             <li><a href="../index.html#solucoes">IA geoespacial</a></li>
+            <li><a href="../index.html#solucoes">Engenharia elétrica</a></li>
+            <li><a href="../index.html#foto-video">Eventos e imobiliário</a></li>
           </ul>
         </div>
         <div>
@@ -423,6 +469,8 @@
             <li><a href="caso_2.html">02 · IA no café</a></li>
             <li><a href="caso_3.html">03 · Cadastro urbano</a></li>
             <li><a href="caso_4.html">04 · Soja e milho</a></li>
+            <li><a href="caso_5.html">05 · Pulverização no café</a></li>
+            <li><a href="caso_6.html">06 · Redes elétricas</a></li>
           </ul>
         </div>
         <div>
@@ -430,7 +478,7 @@
           <ul>
             <li><a href="https://wa.me/5534992332660" target="_blank" rel="noopener">(34) 99233-2660</a></li>
             <li><a href="mailto:contato@gdagrotech.com.br">contato@gdagrotech.com.br</a></li>
-            <li>Minas Gerais · Brasil</li>
+            <li>Sede em Minas Gerais · atendimento em todo o Sudeste</li>
           </ul>
         </div>
       </div>
@@ -443,7 +491,7 @@
 
   <a class="wa-float" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
-  <script src="../assets/js/gd.js" defer></script>
+  <script src="../assets/js/gd.js?v=20261226" defer></script>
   <script>
   /* Gráficos do caso 4 (dados reais do levantamento) */
   (function () {
@@ -455,17 +503,17 @@
     var box = document.getElementById('chartGaps');
     if (box) {
       var data = [
-        { k: '0,5–1 m', v: 3.07, n: '82.496', km: '57,4' },
-        { k: '1–2 m', v: 1.98, n: '27.406', km: '37,0' },
-        { k: '2–5 m', v: 0.84, n: '5.787', km: '15,7' },
-        { k: '≥ 5 m', v: 0.26, n: '622', km: '4,8' }
+        { k: '0,5–1 m', v: 2.36, n: '64.341', km: '44,3' },
+        { k: '1–2 m', v: 1.20, n: '16.978', km: '22,5' },
+        { k: '2–5 m', v: 0.31, n: '2.320', km: '5,8' },
+        { k: '≥ 5 m', v: 0.02, n: '58', km: '0,4' }
       ];
-      var W = 560, H = 330, top = 34, bottom = 52, left = 8, right = 8, max = 3.5;
+      var W = 560, H = 330, top = 34, bottom = 52, left = 8, right = 8, max = 2.5;
       var ph = H - top - bottom, pw = W - left - right, col = pw / data.length, bw = Math.min(72, col * 0.56);
       var svg = document.createElementNS(NS, 'svg'), el = mk(svg);
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img');
-      svg.setAttribute('aria-label', 'Falhas por comprimento, em porcentagem do comprimento das linhas: 0,5 a 1 m, 3,07%; 1 a 2 m, 1,98%; 2 a 5 m, 0,84%; 5 m ou mais, 0,26%.');
-      [1, 2, 3].forEach(function (g) { var y = top + ph - g / max * ph; el('line', { x1: left, x2: W - right, y1: y, y2: y, 'class': 'grid' }); });
+      svg.setAttribute('aria-label', 'Falhas por comprimento, em porcentagem do comprimento das linhas: 0,5 a 1 m, 2,36%; 1 a 2 m, 1,20%; 2 a 5 m, 0,31%; 5 m ou mais, 0,02%.');
+      [0.5, 1, 1.5, 2].forEach(function (g) { var y = top + ph - g / max * ph; el('line', { x1: left, x2: W - right, y1: y, y2: y, 'class': 'grid' }); });
       var tip = box.querySelector('.tooltip');
       data.forEach(function (d, i) {
         var cx = left + col * i + col / 2, h = d.v / max * ph, x = cx - bw / 2, y = top + ph - h, r = Math.min(4, h / 2);
