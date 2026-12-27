@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caso 07 · Café e mata nativa mapeados por IA em imagem de satélite | GD Agrotech</title>
+  <meta name="description" content="Café e mata nativa de um município inteiro do Sul de Minas, 286 km², mapeados com o SAM 3.1 sobre imagens gratuitas do satélite CBERS-4A com 2 m de resolução: 4.630 ha de café, 9.540 ha de mata nativa e 84% de acerto numa conferência às cegas em 150 pontos sorteados.">
+  <meta name="theme-color" content="#002933">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Caso 07 · Café e mata nativa mapeados por IA em imagem de satélite | GD Agrotech">
+  <meta property="og:description" content="Café e mata nativa de um município inteiro do Sul de Minas, 286 km², mapeados com o SAM 3.1 sobre imagens gratuitas do satélite CBERS-4A com 2 m de resolução: 4.630 ha de café, 9.540 ha de mata nativa e 84% de acerto numa conferência às cegas em 150 pontos sorteados.">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/gd-mark.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/favicon-48.png">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/gd.css?v=20261226b">
+  <style>
+    .split--wide-l { grid-template-columns: 5fr 7fr; }
+    .checks--2 { grid-template-columns: 1fr 1fr; column-gap: 48px; }
+    @media (max-width: 900px) { .split--wide-l { grid-template-columns: 1fr; } .checks--2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="GD Agrotech, página inicial">
+        <img class="mark" src="../assets/brand/gd-mark.svg" alt="" width="40" height="40">
+        <img class="word" src="../assets/brand/gd-wordmark-pale.svg" alt="GD Agrotech" width="194" height="15">
+      </a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a href="../index.html#solucoes">Soluções</a>
+        <a href="../index.html#foto-video">Foto e vídeo</a>
+        <a href="../index.html#tecnologia">Tecnologia</a>
+        <a href="../index.html#cases" aria-current="page">Cases</a>
+        <a href="../index.html#sobre">Sobre</a>
+        <a href="../index.html#contato">Contato</a>
+        <a class="btn btn--primary" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO DO CASE ============ -->
+    <section class="case-hero grid-bg">
+      <div class="hero__bg"><img src="img/caso7/capa.jpg?v=20261227" alt="" fetchpriority="high"></div>
+      <div class="container">
+        <nav class="crumbs" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="../index.html#cases">Cases</a><span>/</span>Caso 07</nav>
+        <span class="eyebrow">Caso 07 · Mapeamento por imagem de satélite</span>
+        <h1 class="h1">Café e mata nativa de um município inteiro, <em>mapeados por IA em imagem de satélite gratuita</em></h1>
+        <p class="lead">O drone mostra o detalhe de cada planta. Para enxergar um município inteiro de uma vez, usamos imagens gratuitas do satélite sino-brasileiro CBERS-4A, com pixels de 2&nbsp;m. O SAM 3.1 recortou cerca de 35&nbsp;mil talhões, pastos e manchas de vegetação em 286&nbsp;km², e um classificador treinado sobre esses recortes separou o café e a mata nativa. Depois, o mapa foi conferido às cegas em 150 pontos sorteados.</p>
+        <dl class="case-meta">
+          <div><dt>Serviço</dt><dd>Mapeamento de uso do solo por IA em imagem de satélite</dd></div>
+          <div><dt>Imagem</dt><dd>CBERS-4A, câmera WPM, 2&nbsp;m com fusão pancromática, 2026. Distribuição gratuita pelo INPE</dd></div>
+          <div><dt>Área</dt><dd>286&nbsp;km², um município cafeeiro do Sul de Minas</dd></div>
+          <div><dt>Entrega</dt><dd>Mapa de café e mata nativa em 2&nbsp;m, áreas e conferência de exatidão</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ NÚMEROS ============ -->
+    <section class="section section--light" style="padding-top:40px;padding-bottom:64px" aria-label="Números do mapeamento">
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat"><b>286&nbsp;<small>km²</small></b><span>mapeados de uma vez, sem nenhum voo</span></div>
+          <div class="stat"><b>2&nbsp;<small>m</small></b><span>por pixel: são 225 pixels em cada pixel de 30&nbsp;m dos mapas nacionais de uso do solo</span></div>
+          <div class="stat"><b>R$ 0</b><span>de imagem: as cenas vêm do catálogo gratuito do INPE</span></div>
+          <div class="stat"><b>35&nbsp;<small>mil</small></b><span>objetos recortados pelo SAM 3.1 em 216 blocos de 2&nbsp;km</span></div>
+          <div class="stat"><b>4.630&nbsp;<small>ha</small></b><span>de café, 16% do município</span></div>
+          <div class="stat"><b>9.540&nbsp;<small>ha</small></b><span>de mata nativa, 33% do município</span></div>
+          <div class="stat"><b>84%</b><span>de acerto na conferência às cegas, em 150 pontos sorteados</span></div>
+          <div class="stat"><b>90%</b><span>da área delimitada por objetos do SAM 3.1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O DESAFIO ============ -->
+    <section class="section section--paper" id="desafio">
+      <div class="container split" style="align-items:start">
+        <div class="reveal">
+          <span class="eyebrow">O desafio</span>
+          <h2 class="h2">Do talhão <em>ao município</em></h2>
+        </div>
+        <div class="reveal prose">
+          <p>Um drone cobre algumas centenas de hectares por dia, com centímetros de detalhe. Cooperativas, prefeituras e compradores de café, porém, precisam olhar a região inteira para saber onde está o café, onde está a mata e quanto há de cada um. Para isso, o caminho é o satélite.</p>
+          <p>Os mapas nacionais de uso do solo usam pixels de 10 a 30&nbsp;m. No Sul de Minas, com propriedades pequenas, talhões estreitos e matas em faixas ao longo dos córregos, muitos pixels de 30&nbsp;m misturam café, pasto e mata. O CBERS-4A, satélite do Brasil e da China, distribui de graça pelo INPE imagens com 2&nbsp;m de resolução. Nessa escala, cada talhão e cada fragmento de mata aparece com a sua forma. Faltava uma forma de transformar essas imagens em mapa sem desenhar talhão por talhão.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ A IMAGEM ============ -->
+    <section class="section section--light" id="imagem">
+      <div class="container split split--wide-l" style="align-items:start">
+        <div class="reveal">
+          <span class="eyebrow">A imagem</span>
+          <h2 class="h2">Uma imagem de 2&nbsp;m, <em>sem custo</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>O CBERS-4A passou 14 vezes sobre o município em 2026. Juntamos as passagens num mosaico com o melhor pixel sem nuvem de cada lugar. Quase tudo vem da cena de 7 de maio, que estava 97,5% limpa.</p>
+          </div>
+          <ul class="checks">
+            <li><span><strong>Fusão pancromática:</strong> a banda pancromática de 2&nbsp;m dá o detalhe, e as quatro bandas multiespectrais de 8&nbsp;m dão a cor. O resultado tem quatro bandas a 2&nbsp;m: vermelho, verde, azul e infravermelho próximo.</span></li>
+            <li><span><strong>Calibração:</strong> cada cena foi convertida em reflectância e alinhada às demais, com erro mediano abaixo de 1&nbsp;m.</span></li>
+            <li><span><strong>Infravermelho:</strong> na falsa-cor, a mata nativa fica vermelho-escura e rugosa, o café vermelho e regular, e o pasto rosado e liso.</span></li>
+            <li><span><strong>Recorte:</strong> o mosaico é recortado no limite oficial do município, com 286&nbsp;km².</span></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <figure class="figure">
+            <div class="frame shadow" style="background:#fff"><a href="img/caso7/imagem.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho real"><img src="img/caso7/imagem.jpg?v=20261227" alt="O município inteiro em cor natural na imagem CBERS-4A de 2&nbsp;m, com um quadrado amarelo marcando um detalhe de 840&nbsp;m, mostrado ao lado em cor natural, com as fileiras de café visíveis, e em falsa-cor infravermelha, com a mata em vermelho-escuro e o pasto em rosa" width="1927" height="1692" loading="lazy"></a></div>
+            <figcaption><b>A imagem de partida.</b> Mosaico CBERS-4A de 2026 em cor natural. O detalhe tem 840&nbsp;m de lado; nele, as fileiras de café aparecem como textura listrada. Toque na imagem para abrir em tamanho real.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O MÉTODO ============ -->
+    <section class="section section--paper" id="metodo">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">O método</span>
+          <h2 class="h2">O SAM 3.1 recorta, <em>o classificador decide</em></h2>
+          <p class="lead">Quando pedimos "coffee plantation", o SAM 3.1 não achou nada: ele não aprendeu como o café aparece visto do espaço, a 2&nbsp;m. Mas o modelo recorta muito bem talhões, pastos e matas. Por isso, o SAM 3.1 entra no que faz melhor, que é delimitar, e a decisão sobre o que é cada recorte fica com um classificador treinado na própria imagem.</p>
+        </div>
+        <figure class="figure reveal">
+          <div class="frame shadow" style="background:#fff"><a href="img/caso7/metodo.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir o método em tamanho real"><img src="img/caso7/metodo.jpg?v=20261227" alt="Quatro painéis do mesmo bloco de 2&nbsp;km: a imagem CBERS-4A em cor natural, os contornos dos objetos do SAM 3.1 coloridos pelo comando que os gerou, cada objeto pintado como café, mata nativa ou outros usos, e o mapa final de 2&nbsp;m" width="2200" height="640" loading="lazy"></a></div>
+          <figcaption><b>Um bloco de 2&nbsp;km, do recorte ao mapa.</b> No painel 2, a cor do contorno indica o comando de texto que gerou o objeto. O painel 3 mostra só os objetos da primeira passada. No painel 4, os blocos vizinhos, que se sobrepõem, também votam.</figcaption>
+        </figure>
+        <div class="reveal" style="margin-top:40px">
+          <ul class="checks checks--2">
+            <li><span><strong>Recorte:</strong> 216 blocos de 2&nbsp;km, sobrepostos, com os comandos "field", "pasture", "forest" e "trees". Uma segunda passada, mais sensível, pega o que escapou da primeira. No total, são 34.941 objetos.</span></li>
+            <li><span><strong>Assinatura:</strong> cada objeto leva o vetor visual do próprio SAM 3.1, com 1.024 números, a cor nas quatro bandas, o NDVI e a textura das linhas de plantio.</span></li>
+            <li><span><strong>Amostras:</strong> os objetos foram agrupados em 60 famílias parecidas. O analista olhou cada família na imagem e marcou café, mata nativa, outros usos ou misto. As famílias mistas ficaram fora, e sobraram 13.158 objetos de treino.</span></li>
+            <li><span><strong>Mapa:</strong> o classificador separa todos os objetos. Em cada pixel, o objeto menor decide, e os blocos vizinhos votam. Os 10% da área sem nenhum objeto, quase todos na cidade, nas estradas e nas bordas, foram preenchidos por um classificador de pixels treinado nos próprios objetos.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O MAPA ============ -->
+    <section class="section section--light" id="mapa">
+      <div class="container split split--wide-r" style="align-items:start">
+        <div class="reveal">
+          <figure class="figure">
+            <div class="frame shadow" style="background:#fff"><a href="img/caso7/mapa.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir o mapa em tamanho real"><img src="img/caso7/mapa.jpg?v=20261227" alt="Mapa do município com o café em âmbar, concentrado no norte e no centro, a mata nativa em verde-escuro, com um grande maciço no sudeste e faixas ao longo dos córregos, e os outros usos em bege, incluindo a área urbana no sudoeste" width="2274" height="2612" loading="lazy"></a></div>
+            <figcaption><b>Café e mata nativa no município.</b> Mapa de 2&nbsp;m feito com o SAM 3.1 sobre o CBERS-4A de 2026. Coordenadas omitidas. Toque na imagem para abrir em tamanho real.</figcaption>
+          </figure>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">O mapa</span>
+          <h2 class="h2">O município inteiro, <em>talhão por talhão</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>O café se concentra no norte e no centro do município, em talhões que seguem as curvas de nível. A mata nativa forma um grande maciço no sudeste e uma rede de faixas ao longo dos córregos, que liga os fragmentos. A cidade, os pastos e as áreas de solo exposto ficam em outros usos.</p>
+          </div>
+          <table class="attr-table" style="margin-top:24px">
+            <caption class="sr-only">Área de cada classe no mapa</caption>
+            <tbody>
+              <tr><th>Café</th><td>4.630&nbsp;ha · 16,2% do município</td></tr>
+              <tr><th>Mata nativa</th><td>9.540&nbsp;ha · 33,3%</td></tr>
+              <tr><th>Outros usos</th><td>14.469&nbsp;ha · 50,5%</td></tr>
+              <tr><th>Município</th><td>28.638&nbsp;ha</td></tr>
+            </tbody>
+          </table>
+          <p class="small muted" style="margin-top:14px">Áreas medidas no mapa de 2&nbsp;m. Corrigidas pela conferência por amostragem, as estimativas ficam em cerca de 4.200&nbsp;ha de café e 8.600&nbsp;ha de mata nativa.</p>
+        </div>
+      </div>
+      <div class="container" style="margin-top:64px">
+        <div class="map-block reveal" id="detalhe">
+          <div class="map-block__head">
+            <h3 class="h3">Imagem e mapa, <em>no mesmo recorte</em></h3>
+            <p class="muted">Um trecho de 1,4&nbsp;km. À esquerda, o mapa do SAM 3.1 sobre a imagem; à direita, a imagem sozinha. Arraste a linha para comparar.</p>
+          </div>
+          <div class="frame shadow" style="max-width:900px;margin:0 auto">
+            <div class="compare" style="aspect-ratio: 1 / 1">
+              <img src="img/caso7/det_img.jpg?v=20261227" alt="Trecho de 1,4&nbsp;km em cor natural, com talhões de café listrados, faixas de mata ao longo dos córregos, pastos e estradas de terra" width="1400" height="1400" loading="lazy">
+              <img class="compare__top" src="img/caso7/det_sam.jpg?v=20261227" alt="O mesmo trecho com o café pintado em âmbar e a mata nativa em verde, com os contornos de cada mancha" width="1400" height="1400" loading="lazy">
+              <span class="compare__label compare__label--l">Mapa · SAM 3.1</span>
+              <span class="compare__label compare__label--r">Imagem · 2&nbsp;m</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Comparar o mapa do SAM 3.1 com a imagem">
+              <div class="compare__line"><div class="compare__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
+            </div>
+          </div>
+          <div class="legend">
+            <span><i style="background:#C27C0E;border-radius:3px"></i>Café</span>
+            <span><i style="background:#1F6E43;border-radius:3px"></i>Mata nativa</span>
+            <span><i style="background:transparent;border:1px solid #9fb7b0;border-radius:3px"></i>Outros usos (sem cor)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONFERÊNCIA ============ -->
+    <section class="section section--navy on-navy" id="conferencia">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Conferência</span>
+          <h2 class="h2">Conferido às cegas, <em>ponto a ponto</em></h2>
+          <p class="lead">Sorteamos 150 pontos, 50 em cada classe do mapa. Cada ponto foi interpretado na imagem sem que o mapa estivesse à vista, e só depois as duas respostas foram cruzadas. Ponderado pela área de cada classe, o acerto global é de 84%.</p>
+        </div>
+        <div class="split reveal" style="align-items:start">
+          <div>
+            <div style="overflow-x:auto">
+            <table class="data-table">
+              <caption class="sr-only">Exatidão do mapa por classe na conferência às cegas</caption>
+              <thead><tr><th scope="col">Classe</th><th scope="col">O que o mapa marca está certo</th><th scope="col">O que existe foi mapeado</th></tr></thead>
+              <tbody>
+                <tr><td>Café</td><td>74%</td><td>82%</td></tr>
+                <tr><td>Mata nativa</td><td>80%</td><td>89%</td></tr>
+                <tr><td>Outros usos</td><td>90%</td><td>82%</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <p class="note" style="margin-top:18px">A primeira coluna é a exatidão do usuário, ou seja, a chance de acertar quem vai a campo num ponto marcado como café. A segunda é a exatidão do produtor, a parte do café real que o mapa encontrou. As duas foram estimadas com o peso da área de cada classe.</p>
+          </div>
+          <div class="prose">
+            <h3 class="h3--plain" style="color:var(--pale);margin-bottom:12px">Onde o mapa erra</h3>
+            <p>Dos 28 desacordos, 17 ficam a menos de 10&nbsp;m de uma borda entre classes. As máscaras do SAM 3.1 têm cerca de 7&nbsp;m de precisão nessa imagem, e as bordas saem arredondadas. A maior parte dos outros erros é café podado ou muito claro, que se confunde com pasto e solo exposto.</p>
+            <h3 class="h3--plain" style="color:var(--pale);margin:28px 0 12px">O que a conferência não substitui</h3>
+            <p>A conferência foi feita pelo mesmo analista, sobre a mesma imagem, e não substitui a verificação em campo. Eucalipto e outras árvores plantadas podem entrar como mata nativa. Num projeto, os pontos duvidosos vão para campo ou para um voo de drone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APLICAÇÕES ============ -->
+    <section class="section section--light" id="aplicacoes">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Aplicações</span>
+          <h2 class="h2">Uma imagem gratuita, <em>várias decisões</em></h2>
+        </div>
+        <div class="apps">
+          <div class="app reveal"><b>Parque cafeeiro regional</b><span>Área de café por município, microbacia ou região, para cooperativas, armazéns e prefeituras.</span></div>
+          <div class="app reveal"><b>Rastreabilidade do café</b><span>Talhões de café e remanescentes de mata no mesmo mapa, como base para demonstrar produção sem desmatamento a compradores e ao regulamento europeu (EUDR).</span></div>
+          <div class="app reveal"><b>CAR, APP e reserva legal</b><span>Remanescentes de mata nativa e faixas ao longo dos córregos, propriedade por propriedade.</span></div>
+          <div class="app reveal"><b>Crédito rural e seguro</b><span>Conferência da área de café declarada, sem precisar ir a cada propriedade.</span></div>
+          <div class="app reveal"><b>Onde voar o drone</b><span>O satélite aponta os talhões e as dúvidas, e o drone entra para o detalhe, como nos casos <a href="caso_1.html">01</a>, <a href="caso_2.html">02</a> e <a href="caso_5.html">05</a>.</span></div>
+          <div class="app reveal"><b>Monitoramento anual</b><span>O mesmo método refeito a cada ano, com novas passagens do CBERS-4A, mostra o café novo, o café erradicado e a mata que se perdeu ou se recuperou.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO TRABALHAMOS ============ -->
+    <section class="section section--navy on-navy grid-bg" id="como-funciona">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Como trabalhamos</span>
+          <h2 class="h2">Da cena de satélite <em>ao mapa conferido</em></h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><span class="step__n">01</span><h3>Imagem</h3><p>Busca das passagens do ano no catálogo do INPE, máscara de nuvens, mosaico com o melhor pixel e fusão para 2&nbsp;m.</p></div>
+          <div class="step reveal"><span class="step__n">02</span><h3>Objetos</h3><p>O SAM 3.1 recorta talhões, pastos e matas em blocos sobrepostos, e cada objeto ganha a sua assinatura visual.</p></div>
+          <div class="step reveal"><span class="step__n">03</span><h3>Classificação</h3><p>Amostras marcadas pelo analista treinam o classificador, que gera o mapa de café, mata nativa e outros usos.</p></div>
+          <div class="step reveal"><span class="step__n">04</span><h3>Conferência</h3><p>Pontos sorteados e conferidos às cegas medem o acerto. Os pontos duvidosos vão para campo ou para um voo de drone.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENTREGA ============ -->
+    <section class="section section--paper" id="entrega">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">O que é entregue</span>
+          <h2 class="h2">Mapa pronto <em>para o SIG e para o campo</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>Os arquivos saem georreferenciados, prontos para o SIG, para cruzar com limites de propriedades e microbacias e para a vistoria no celular. O mapa e a conferência também vão em PDF.</p>
+          </div>
+          <div class="chips"><span class="chip">GeoTIFF</span><span class="chip">GeoPackage</span><span class="chip">Shapefile</span><span class="chip">KML</span><span class="chip">CSV</span><span class="chip">PDF</span></div>
+        </div>
+        <div class="reveal">
+          <table class="attr-table">
+            <caption class="sr-only">Arquivos entregues</caption>
+            <tbody>
+              <tr><th>classes_2m.tif</th><td>Mapa de café, mata nativa e outros usos em 2&nbsp;m</td></tr>
+              <tr><th>cafe_mata.gpkg</th><td>Polígonos de café e de mata nativa com a área de cada um, para SIG</td></tr>
+              <tr><th>areas.csv</th><td>Área de cada classe no município e em cada propriedade ou microbacia, quando houver limites</td></tr>
+              <tr><th>imagem_2m.tif</th><td>Mosaico CBERS-4A de 2&nbsp;m com quatro bandas, para consulta e novos mapas</td></tr>
+              <tr><th>conferencia</th><td>Pontos sorteados, interpretação e exatidão por classe</td></tr>
+              <tr><th>mapa.pdf</th><td>Mapa do município com legenda, áreas e escala</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OUTROS CASES ============ -->
+    <section class="section section--paper" aria-labelledby="outros">
+      <div class="container">
+        <div class="section__head reveal" style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;max-width:none">
+          <div><span class="eyebrow">Outros cases</span><h2 class="h2" id="outros">Veja também</h2></div>
+          <a class="link-arrow" href="../index.html#cases">Todos os cases</a>
+        </div>
+        <div class="more-cases">
+          <a class="case-card reveal" href="caso_1.html">
+            <div class="case-card__img"><img src="img/caso1/capa.jpg" alt="Ortomosaico multiespectral de lavoura de café" loading="lazy"><span class="case-card__num">CASO 01</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Agricultura de precisão</span><h3>Mapeamento multiespectral e 3D de lavoura de café</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_2.html">
+            <div class="case-card__img"><img src="img/caso2/contagem.jpg" alt="Pés de café contornados e contados pela IA" loading="lazy"><span class="case-card__num">CASO 02</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Inteligência artificial</span><h3>IA para contar plantas e delimitar glebas de café</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_3.html">
+            <div class="case-card__img"><img src="img/caso3/mapa.jpg" alt="Bairro com os telhados contornados pela IA" loading="lazy"><span class="case-card__num">CASO 03</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Cadastro urbano</span><h3>Telhados medidos por IA para o cadastro do IPTU</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_4.html">
+            <div class="case-card__img"><img src="img/caso4/capa.jpg" alt="Linhas de soja vistas pelo drone, com as falhas de plantio marcadas em amarelo" loading="lazy"><span class="case-card__num">CASO 04</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Agricultura de precisão</span><h3>Falhas de plantio, vigor e zonas de manejo em soja e milho</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_5.html">
+            <div class="case-card__img"><img src="img/caso5/capa.jpg" alt="Fileiras de café vistas pelo drone, com as rotas de pulverização em branco no sentido das fileiras" loading="lazy"><span class="case-card__num">CASO 05</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Pulverização com drone</span><h3>Adubação foliar com o DJI T25 no sentido das fileiras, longe das árvores</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+          <a class="case-card reveal" href="caso_6.html">
+            <div class="case-card__img"><img src="img/caso6/capa.jpg?v=20261227" alt="Vista 3D de um bairro com a rede elétrica projetada ao longo das calçadas" loading="lazy"><span class="case-card__num">CASO 06</span></div>
+            <div class="case-card__body"><span class="case-card__tag">Engenharia elétrica</span><h3>A rede elétrica de um bairro projetada sobre a nuvem de pontos</h3><span class="link-arrow">Ver o case</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2>Precisa mapear uma região inteira?</h2>
+        <a class="btn btn--dark" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Falar com um especialista</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../assets/brand/gd-logo-pale.svg?v=20261226" alt="GD Agrotech · Inteligência espacial" width="210" height="103" loading="lazy">
+          <p>Inteligência aérea para quem planta o futuro.</p>
+          <div class="socials">
+            <a href="https://instagram.com/gdagrotech" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+            <a href="https://wa.me/5534992332660" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+            <a href="mailto:contato@gdagrotech.com.br" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Soluções</h4>
+          <ul>
+            <li><a href="../index.html#solucoes">Pulverização com drone</a></li>
+            <li><a href="../index.html#solucoes">Mapeamento agrícola</a></li>
+            <li><a href="../index.html#solucoes">Topografia e 3D</a></li>
+            <li><a href="../index.html#solucoes">IA geoespacial</a></li>
+            <li><a href="../index.html#solucoes">Engenharia elétrica</a></li>
+            <li><a href="../index.html#foto-video">Vídeos cinematográficos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Cases</h4>
+          <ul>
+            <li><a href="caso_1.html">01 · Multiespectral e 3D</a></li>
+            <li><a href="caso_2.html">02 · IA no café</a></li>
+            <li><a href="caso_3.html">03 · Cadastro urbano</a></li>
+            <li><a href="caso_4.html">04 · Soja e milho</a></li>
+            <li><a href="caso_5.html">05 · Pulverização no café</a></li>
+            <li><a href="caso_6.html">06 · Redes elétricas</a></li>
+            <li><a href="caso_7.html">07 · Satélite e IA</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="https://wa.me/5534992332660" target="_blank" rel="noopener">(34) 99233-2660</a></li>
+            <li><a href="mailto:contato@gdagrotech.com.br">contato@gdagrotech.com.br</a></li>
+            <li>Sede em Minas Gerais · atendimento em todo o Sudeste</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> GD Agrotech. Todos os direitos reservados.</span>
+        <span>Pulverização agrícola · Mapeamento · IA geoespacial</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+  <script src="../assets/js/gd.js?v=20261226" defer></script>
+</body>
+</html>
