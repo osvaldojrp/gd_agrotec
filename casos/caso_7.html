@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Caso 07 · Café e mata nativa mapeados por IA em imagem de satélite | GD Agrotech</title>
-  <meta name="description" content="Café e mata nativa de um município inteiro do Sul de Minas, 286 km², mapeados com o SAM 3.1 sobre imagens gratuitas do satélite CBERS-4A com 2 m de resolução: 4.630 ha de café, 9.540 ha de mata nativa e 84% de acerto numa conferência às cegas em 150 pontos sorteados.">
+  <meta name="description" content="Café e mata nativa de um município inteiro do Sul de Minas, 286 km², mapeados com o SAM 3.1 sobre imagens gratuitas do satélite CBERS-4A com 2 m de resolução: 4.630 ha de café, 9.540 ha de mata nativa e 84% de acerto numa conferência às cegas em 150 pontos sorteados, comparados ao MapBiomas de 30 m e à área de café do IBGE.">
   <meta name="theme-color" content="#002933">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Caso 07 · Café e mata nativa mapeados por IA em imagem de satélite | GD Agrotech">
-  <meta property="og:description" content="Café e mata nativa de um município inteiro do Sul de Minas, 286 km², mapeados com o SAM 3.1 sobre imagens gratuitas do satélite CBERS-4A com 2 m de resolução: 4.630 ha de café, 9.540 ha de mata nativa e 84% de acerto numa conferência às cegas em 150 pontos sorteados.">
+  <meta property="og:description" content="Café e mata nativa de um município inteiro do Sul de Minas, 286 km², mapeados com o SAM 3.1 sobre imagens gratuitas do satélite CBERS-4A com 2 m de resolução: 4.630 ha de café, 9.540 ha de mata nativa e 84% de acerto numa conferência às cegas em 150 pontos sorteados, comparados ao MapBiomas de 30 m e à área de café do IBGE.">
   <link rel="icon" type="image/svg+xml" href="../assets/brand/gd-mark.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/favicon-48.png">
   <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
@@ -20,7 +20,12 @@
   <style>
     .split--wide-l { grid-template-columns: 5fr 7fr; }
     .checks--2 { grid-template-columns: 1fr 1fr; column-gap: 48px; }
+    .stats--3 { grid-template-columns: repeat(3, 1fr); }
+    .stat__fonte { display: block; font-style: normal; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .section--paper .stat--nosso { box-shadow: inset 0 4px 0 #C27C0E; }
+    .section--paper .stat--nosso .stat__fonte { color: #8A5609; }
     @media (max-width: 900px) { .split--wide-l { grid-template-columns: 1fr; } .checks--2 { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .stats.stats--3 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -70,13 +75,13 @@
       <div class="container">
         <div class="stats reveal">
           <div class="stat"><b>286&nbsp;<small>km²</small></b><span>mapeados de uma vez, sem nenhum voo</span></div>
-          <div class="stat"><b>2&nbsp;<small>m</small></b><span>por pixel: são 225 pixels em cada pixel de 30&nbsp;m dos mapas nacionais de uso do solo</span></div>
+          <div class="stat"><b>2&nbsp;<small>m</small></b><span>por pixel: cada pixel de 30&nbsp;m do MapBiomas contém cerca de 210 pixels do nosso mapa</span></div>
           <div class="stat"><b>R$ 0</b><span>de imagem: as cenas vêm do catálogo gratuito do INPE</span></div>
           <div class="stat"><b>35&nbsp;<small>mil</small></b><span>objetos recortados pelo SAM 3.1 em 216 blocos de 2&nbsp;km</span></div>
           <div class="stat"><b>4.630&nbsp;<small>ha</small></b><span>de café, 16% do município</span></div>
           <div class="stat"><b>9.540&nbsp;<small>ha</small></b><span>de mata nativa, 33% do município</span></div>
           <div class="stat"><b>84%</b><span>de acerto na conferência às cegas, em 150 pontos sorteados</span></div>
-          <div class="stat"><b>90%</b><span>da área delimitada por objetos do SAM 3.1</span></div>
+          <div class="stat"><b>3%</b><span>de diferença para a área de café do IBGE. No MapBiomas, de 30&nbsp;m, a diferença é de 24%</span></div>
         </div>
       </div>
     </section>
@@ -228,6 +233,43 @@
       </div>
     </section>
 
+    <!-- ============ MAPBIOMAS E IBGE ============ -->
+    <section class="section section--paper" id="mapbiomas">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Comparação com o MapBiomas e o IBGE</span>
+          <h2 class="h2">2&nbsp;m contra 30&nbsp;m: <em>quanto café cada mapa encontra</em></h2>
+          <p class="lead">O MapBiomas é a referência nacional de uso do solo: mapeia o Brasil inteiro, todo ano desde 1985, com pixels de 30&nbsp;m. Comparamos o nosso mapa de 2&nbsp;m com ele e com a área de café que o IBGE publica para o município. Os números do MapBiomas são os oficiais, calculados nos seus próprios pixels de 30&nbsp;m, sem nenhuma mudança de resolução.</p>
+        </div>
+        <div class="stats stats--3 reveal">
+          <div class="stat"><em class="stat__fonte">IBGE · PAM 2025</em><b>4.500&nbsp;<small>ha</small></b><span>de café: a área destinada à colheita que o IBGE estima para o município</span></div>
+          <div class="stat stat--nosso"><em class="stat__fonte">Nosso mapa · 2&nbsp;m · 2026</em><b>4.630&nbsp;<small>ha</small></b><span>3% acima do IBGE. Com a correção pela conferência às cegas, 4.195&nbsp;ha, 7% abaixo</span></div>
+          <div class="stat"><em class="stat__fonte">MapBiomas · 30&nbsp;m · 2025</em><b>3.423&nbsp;<small>ha</small></b><span>24% abaixo do IBGE: são 1.077&nbsp;ha de café a menos</span></div>
+        </div>
+        <figure class="figure reveal" style="margin-top:48px">
+          <div class="frame shadow" style="background:#fff"><a href="img/caso7/serie_cafe.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir o gráfico em tamanho real"><img src="img/caso7/serie_cafe.jpg?v=20261227" alt="Gráfico de linhas da área de café no município de 2000 a 2025. A linha do IBGE fica entre 3.950 e 6.500&nbsp;ha e termina em 4.500&nbsp;ha em 2025. A linha do MapBiomas sobe de 1.700 para cerca de 3.500&nbsp;ha e termina em 3.423&nbsp;ha, sempre abaixo do IBGE. Em 2026, o ponto do nosso mapa de 2&nbsp;m marca 4.630&nbsp;ha, e a estimativa corrigida pela conferência marca 4.195&nbsp;ha" width="2200" height="1080" loading="lazy"></a></div>
+          <figcaption><b>Área de café no município, de 2000 a 2025.</b> O MapBiomas ficou abaixo do IBGE nos 26 anos da série. O ponto cheio é a área medida no nosso mapa de 2&nbsp;m, e o círculo vazado é a estimativa corrigida pela conferência às cegas.</figcaption>
+        </figure>
+        <figure class="figure reveal" style="margin-top:64px">
+          <div class="frame shadow" style="background:#fff"><a href="img/caso7/grade30m.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir a grade em tamanho real"><img src="img/caso7/grade30m.jpg?v=20261227" alt="Trecho de 380&nbsp;m com a grade de pixels do MapBiomas desenhada sobre a imagem de 2&nbsp;m e sobre o nosso mapa. Um quadrado amarelo, na quina de um talhão de café junto à sede de uma fazenda, tem 48% de café, 11% de mata nativa e 41% de outros usos" width="1628" height="914" loading="lazy"></a></div>
+          <figcaption><b>A grade real do MapBiomas sobre o nosso mapa.</b> Cada quadrado é um pixel do MapBiomas, na posição exata em que ele é publicado. O quadrado amarelo mistura café, mata e estrada. O MapBiomas dá a ele uma única classe, e o nosso mapa tem cerca de 210 pixels dentro dele, cada um com a sua.</figcaption>
+        </figure>
+        <div class="split reveal" style="align-items:start;margin-top:48px">
+          <div class="prose">
+            <h3 class="h3--plain" style="margin-bottom:12px">Por que o pixel de 30&nbsp;m perde café</h3>
+            <p>Nesta latitude, um pixel do MapBiomas cobre cerca de 830&nbsp;m² e recebe uma classe só. No Sul de Minas, os talhões são pequenos e são cortados por carreadores, estradas, sedes e árvores. Muitos pixels de 30&nbsp;m misturam café com outra coisa, e o café fica sem pixel próprio.</p>
+            <p>O MapBiomas também põe 4.160&nbsp;ha do município, 14,5% da área, em <strong>mosaico de usos</strong>: pixels em que, a 30&nbsp;m, não dá para separar lavoura de pasto. No mapa de 2&nbsp;m, cada pedaço dessas áreas recebe a sua própria classe.</p>
+          </div>
+          <div class="prose">
+            <h3 class="h3--plain" style="margin-bottom:12px">E a mata nativa</h3>
+            <p>O MapBiomas marca 6.733&nbsp;ha de formação florestal, e o nosso mapa marca 9.540&nbsp;ha, ou cerca de 8.600&nbsp;ha depois da correção pela conferência. Parte da diferença vem das faixas estreitas ao longo dos córregos e dos pequenos fragmentos, que a 2&nbsp;m têm a sua própria forma.</p>
+            <p>Outra parte é eucalipto: o MapBiomas o separa como silvicultura (224&nbsp;ha), e o nosso mapa ainda não.</p>
+          </div>
+        </div>
+        <p class="note">O IBGE informa a área destinada à colheita, sem o café em formação, que ainda não produz; por isso, um mapa da área plantada tende a ficar um pouco acima dele. A PAM é uma estimativa que o IBGE faz para cada município com informações locais, e não um mapa. O nosso mapa é de 2026; o MapBiomas e o IBGE vão até 2025, o último ano publicado. Fontes: <a href="https://sidra.ibge.gov.br/tabela/1613" target="_blank" rel="noopener">IBGE, Produção Agrícola Municipal, tabela 1613</a> e <a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/" target="_blank" rel="noopener">MapBiomas Brasil, Coleção 11, estatísticas de cobertura por município</a>.</p>
+      </div>
+    </section>
+
     <!-- ============ APLICAÇÕES ============ -->
     <section class="section section--light" id="aplicacoes">
       <div class="container">
@@ -282,6 +324,7 @@
               <tr><th>areas.csv</th><td>Área de cada classe no município e em cada propriedade ou microbacia, quando houver limites</td></tr>
               <tr><th>imagem_2m.tif</th><td>Mosaico CBERS-4A de 2&nbsp;m com quatro bandas, para consulta e novos mapas</td></tr>
               <tr><th>conferencia</th><td>Pontos sorteados, interpretação e exatidão por classe</td></tr>
+              <tr><th>comparacao.csv</th><td>Áreas comparadas com o MapBiomas e com o IBGE, e as frações de café e mata dentro de cada pixel de 30&nbsp;m do MapBiomas</td></tr>
               <tr><th>mapa.pdf</th><td>Mapa do município com legenda, áreas e escala</td></tr>
             </tbody>
           </table>
