@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Caso 06 · Topografia por drone para projetar redes elétricas | GD Agrotech</title>
-  <meta name="description" content="Exemplo ilustrativo: planta planialtimétrica com curvas de 1 m, perfil longitudinal com folga do cabo ao solo e cadastro das árvores na faixa de servidão, a partir de um levantamento por drone.">
+  <title>Caso 06 · Rede elétrica de um bairro projetada sobre a nuvem de pontos | GD Agrotech</title>
+  <meta name="description" content="Anteprojeto demonstrativo com dados reais de levantamento: 90 postes alinhados junto ao meio-fio, 8 transformadores, rede primária e secundária, ramais e iluminação para um bairro de 8,4 ha, com ruas e calçadas mapeadas pelo SAM 3.1 e cada vão conferido contra o terreno, as copas e as fachadas na nuvem de pontos do drone.">
   <meta name="theme-color" content="#002933">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Caso 06 · Topografia por drone para projetar redes elétricas | GD Agrotech">
-  <meta property="og:description" content="Exemplo ilustrativo: planta planialtimétrica com curvas de 1 m, perfil longitudinal com folga do cabo ao solo e cadastro das árvores na faixa de servidão, a partir de um levantamento por drone.">
+  <meta property="og:title" content="Caso 06 · Rede elétrica de um bairro projetada sobre a nuvem de pontos | GD Agrotech">
+  <meta property="og:description" content="Anteprojeto demonstrativo com dados reais de levantamento: 90 postes alinhados junto ao meio-fio, 8 transformadores, rede primária e secundária, ramais e iluminação para um bairro de 8,4 ha, com ruas e calçadas mapeadas pelo SAM 3.1 e cada vão conferido contra o terreno, as copas e as fachadas na nuvem de pontos do drone.">
   <link rel="icon" type="image/svg+xml" href="../assets/brand/gd-mark.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/favicon-48.png">
   <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
@@ -17,7 +17,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/gd.css?v=20261226b">
-  <style>@media (max-width: 640px) { #perfil .points-table th { grid-row: span 4; } }</style>
+  <style>
+    .split--wide-l { grid-template-columns: 5fr 7fr; }
+    #perfil .points-table thead th { text-transform: none; letter-spacing: .04em; font-size: 13px; }
+    @media (max-width: 900px) { .split--wide-l { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { #zonas .points-table th { grid-row: span 5; } #perfil .points-table th { grid-row: span 4; } }
+    @media (max-width: 640px) {
+      #interferencias .data-table { font-size: 13px; }
+      #interferencias .data-table th, #interferencias .data-table td { padding: 8px 5px; }
+      #interferencias .data-table td { white-space: nowrap; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -49,14 +59,14 @@
       <div class="hero__bg"><img src="img/caso6/capa.jpg" alt="" fetchpriority="high"></div>
       <div class="container">
         <nav class="crumbs" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="../index.html#cases">Cases</a><span>/</span>Caso 06</nav>
-        <span class="eyebrow">Caso 06 · Engenharia e obras elétricas · exemplo ilustrativo</span>
-        <h1 class="h1">Topografia de precisão para <em>projetar a rede elétrica</em></h1>
-        <p class="lead">Antes do primeiro poste, o projeto precisa conhecer o terreno: cotas, desníveis, árvores, construções e acessos ao longo de todo o traçado. Com fotogrametria por drone e pontos de controle, entregamos a planta planialtimétrica, o perfil longitudinal e o cadastro das interferências, prontos para o projeto e para a obra.</p>
+        <span class="eyebrow">Caso 06 · Engenharia elétrica · anteprojeto demonstrativo</span>
+        <h1 class="h1">A rede elétrica de um bairro, <em>projetada sobre a nuvem de pontos</em></h1>
+        <p class="lead">Com o mesmo voo do cadastro urbano, fizemos o anteprojeto completo da rede de distribuição de um bairro de 8,4 ha. O SAM 3.1 mapeou o leito das ruas e as calçadas no ortomosaico, e os postes seguem em linha reta junto ao meio-fio, sem entrar em lotes e quintais. Os transformadores foram dimensionados pela carga de cada imóvel, com rede primária e secundária, ramais e iluminação. Cada vão foi conferido contra o terreno, as copas e as fachadas medidas em 3D.</p>
         <dl class="case-meta">
-          <div><dt>Serviço</dt><dd>Levantamento planialtimétrico por drone para redes de distribuição</dd></div>
-          <div><dt>Base</dt><dd>Ortomosaico de 2,7 cm e modelos de superfície e de terreno</dd></div>
-          <div><dt>Exemplo</dt><dd>Extensão de rede rural com 206 m e 6 postes</dd></div>
-          <div><dt>Entrega</dt><dd>Planta, perfil, interferências e arquivos para CAD e SIG</dd></div>
+          <div><dt>Serviço</dt><dd>Anteprojeto de rede de distribuição urbana sobre levantamento por drone</dd></div>
+          <div><dt>Base</dt><dd>Nuvem de 195 milhões de pontos classificada, mapa temático do SAM 3.1 e o cadastro de telhados do caso 03</dd></div>
+          <div><dt>Área</dt><dd>8,4 ha, 328 edificações e 1,9 km de ruas</dd></div>
+          <div><dt>Entrega</dt><dd>Planta, perfil, interferências, quantitativos e arquivos para CAD e SIG</dd></div>
         </dl>
       </div>
     </section>
@@ -66,23 +76,23 @@
       <div class="container">
         <div class="notice reveal" role="note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
-          <p><b>Exemplo ilustrativo.</b> O terreno vem de um levantamento real da GD com drone. O traçado da rede, os postes e os parâmetros de projeto são hipotéticos e servem só para mostrar o tipo de entrega. Em breve, este case recebe os dados de uma obra real.</p>
+          <p><b>Anteprojeto demonstrativo com dados reais de levantamento.</b> Terreno, árvores, edificações e ruas vêm do voo real da GD sobre o bairro. Os critérios de projeto, as cargas e o ponto de conexão são premissas adotadas para a demonstração. O bairro já tem rede elétrica: este estudo não foi feito para a concessionária e não substitui o projeto executivo, que exige levantamento de campo, os padrões da concessionária e a aprovação dela.</p>
         </div>
       </div>
     </section>
 
     <!-- ============ NÚMEROS ============ -->
-    <section class="section section--light" style="padding-top:40px;padding-bottom:64px" aria-label="Números do exemplo">
+    <section class="section section--light" style="padding-top:40px;padding-bottom:64px" aria-label="Números do anteprojeto">
       <div class="container">
         <div class="stats reveal">
-          <div class="stat"><b>206 <small>m</small></b><span>de traçado no exemplo, com 6 postes e 5 vãos</span></div>
-          <div class="stat"><b>1 <small>m</small></b><span>entre curvas de nível, com curvas mestras a cada 5 m</span></div>
-          <div class="stat"><b>2,7 <small>cm</small></b><span>por pixel no ortomosaico que serve de base à planta</span></div>
-          <div class="stat"><b>7,5 <small>m</small></b><span>de desnível entre o poste mais alto e o mais baixo</span></div>
-          <div class="stat"><b>8,0 <small>m</small></b><span>de folga mínima do cabo ao solo, acima dos 6 m adotados no exemplo</span></div>
-          <div class="stat"><b>3</b><span>árvores com copa dentro da faixa de servidão de 15 m</span></div>
-          <div class="stat"><b>50%</b><span>menos copa na faixa que no traçado reto: 141 contra 284 m²</span></div>
-          <div class="stat"><b>20 <small>m</small></b><span>de altura na maior árvore junto ao traçado, medida no modelo 3D</span></div>
+          <div class="stat"><b>195 <small>mi</small></b><span>de pontos na nuvem classificada, a base de todo o projeto</span></div>
+          <div class="stat"><b>90</b><span>postes a 30 cm do meio-fio, em linha reta e com vãos de até 35 m</span></div>
+          <div class="stat"><b>8</b><span>transformadores, com 525 kVA para 426 kVA de demanda com reserva</span></div>
+          <div class="stat"><b>190</b><span>imóveis atendidos, cada ramal até o padrão de entrada na frente do lote</span></div>
+          <div class="stat"><b>697 <small>m</small></b><span>de rede primária compacta e 1,52 km de secundária multiplexada</span></div>
+          <div class="stat"><b>2,4%</b><span>de queda de tensão máxima na rede secundária, abaixo dos 4% adotados</span></div>
+          <div class="stat"><b>8,3 <small>m</small></b><span>de folga mínima da rede primária ao solo, com 6,0 m exigidos</span></div>
+          <div class="stat"><b>0</b><span>vãos da rede primária com copa no caminho; as 5 árvores da secundária vão para a poda</span></div>
         </div>
       </div>
     </section>
@@ -92,70 +102,144 @@
       <div class="container split" style="align-items:start">
         <div class="reveal">
           <span class="eyebrow">O desafio</span>
-          <h2 class="h2">O projeto da rede <em>começa no terreno</em></h2>
+          <h2 class="h2">Projetar a rede <em>de um bairro inteiro</em></h2>
         </div>
         <div class="reveal prose">
-          <p>Uma rede de distribuição depende do relevo. É ele que define onde cada poste fica, o comprimento dos vãos, a altura das estruturas e a folga do cabo ao solo. Ao longo do traçado, também é preciso saber o que está no caminho: árvores, construções, cercas, estradas e cursos d'água.</p>
-          <p>O levantamento ponto a ponto mede só onde a equipe pisa. O drone cobre o corredor inteiro num voo: o ortomosaico mostra cada interferência e o modelo 3D dá a cota do terreno e a altura de cada árvore. Com pontos de controle medidos com GNSS, o projeto parte de uma base precisa e o traçado pode ser testado no escritório antes de ir a campo.</p>
+          <p>Uma rede urbana é mais que uma fila de postes. O projeto precisa saber onde está cada imóvel e quanto ele vai consumir, onde termina o leito da rua e começa a calçada, onde acaba a via pública e começam os lotes, quanto o terreno sobe e desce e em que poste cada transformador atende melhor a sua vizinhança. Em campo, juntar tudo isso leva semanas de trena, estação total e caderneta.</p>
+          <p>Aqui partimos do mesmo voo do <a href="caso_3.html">caso 03</a>, em que a IA mediu os 328 telhados do bairro. O projeto de fotogrametria desse voo guarda uma nuvem de 195 milhões de pontos, separada em solo, vegetação, edificações, veículos e estruturas. Sobre o ortomosaico do mesmo voo, o SAM 3.1 separou o leito das ruas, as calçadas, as árvores e os quintais. Assim, terreno, copas, fachadas e o limite da via pública entram no projeto com medidas reais, e cada decisão pode ser conferida em 3D antes de a equipe ir a campo.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ CARTA ============ -->
-    <section class="section section--light" id="carta">
-      <div class="container split split--wide-r" style="align-items:start">
+    <!-- ============ CAMADAS ============ -->
+    <section class="section section--light" id="camadas">
+      <div class="container split split--wide-l" style="align-items:start">
         <div class="reveal">
-          <span class="eyebrow">Planta planialtimétrica</span>
-          <h2 class="h2">A carta topográfica <em>já pensada para a obra</em></h2>
+          <span class="eyebrow">A base 3D</span>
+          <h2 class="h2">Quatro camadas <em>tiradas do voo</em></h2>
           <div class="prose" style="margin-top:18px">
-            <p>A planta reúne o que o projetista e a equipe de obra precisam numa folha só: curvas de nível de 1 m sobre o ortomosaico, o traçado com os postes numerados, o comprimento de cada vão, a faixa de servidão e as copas que entram nela.</p>
-            <p>No exemplo, o traçado reto entre a derivação e o galpão passaria sobre a copa de uma árvore grande. Com um vértice a mais, o traçado ajustado se afasta dessa copa e reduz pela metade a vegetação dentro da faixa, de 284 para 141 m². Três copas ainda entram na faixa e vão para a lista de poda ou supressão.</p>
+            <p>A nuvem classificada e o ortomosaico viram uma grade de 20 cm com o que o projeto precisa saber sobre o bairro.</p>
           </div>
           <ul class="checks">
-            <li><span><strong>Relevo:</strong> curvas de 1 m, cotas e desníveis ao longo do traçado.</span></li>
-            <li><span><strong>Rede:</strong> postes, vãos, vértices e deflexões, com a faixa de servidão.</span></li>
-            <li><span><strong>Interferências:</strong> árvores com altura medida, construções, acessos e travessias.</span></li>
+            <li><span><strong>Mapa temático:</strong> o SAM 3.1 segmentou o ortomosaico em leito da rua, calçada, árvore, gramado, solo exposto, piscina e veículo, em blocos sobrepostos de 10 cm por pixel. Os telhados vêm do caso 03.</span></li>
+            <li><span><strong>Terreno:</strong> o chão sem casas e árvores, com curvas de 1 m. São 18,6 m de desnível dentro da área e ruas com até 11,5% de declividade.</span></li>
+            <li><span><strong>Copas:</strong> 493 copas separadas uma a uma, cada uma com a sua altura.</span></li>
+            <li><span><strong>Via pública e eixos:</strong> 1,56 ha de leito e 2,26 ha de via pública, de um alinhamento de lotes ao outro, com 1,9 km de eixos retos centrados entre os meios-fios.</span></li>
           </ul>
         </div>
         <div class="reveal">
           <figure class="figure">
-            <div class="frame shadow" style="background:#fff"><a href="img/caso6/carta.jpg" target="_blank" rel="noopener" aria-label="Abrir a planta em tamanho real"><img src="img/caso6/carta.jpg" alt="Planta planialtimétrica do exemplo: ortomosaico claro com curvas de nível de 1 m, traçado vermelho da rede com 6 postes numerados, vãos de 26,6 a 56,2 m, faixa de servidão amarela, copas de árvores dentro da faixa em laranja e o traçado reto descartado tracejado" width="1300" height="1620" loading="lazy"></a></div>
-            <figcaption><b>Planta do exemplo.</b> Coordenadas locais; as originais foram omitidas. Traçado e postes hipotéticos. Toque na imagem para abrir em tamanho real.</figcaption>
+            <div class="frame shadow" style="background:#fff"><a href="img/caso6/camadas.jpg" target="_blank" rel="noopener" aria-label="Abrir as camadas em tamanho real"><img src="img/caso6/camadas.jpg" alt="Quatro mapas do bairro: o mapa temático do SAM 3.1 com leito, calçadas, árvores, gramados e telhados; o modelo de terreno com relevo sombreado e curvas de 1 m; a altura das copas; e a via pública com o leito, as calçadas e os eixos das ruas" width="2046" height="2396" loading="lazy"></a></div>
+            <figcaption><b>As camadas do bairro.</b> Grade de 20 cm. O mapa temático é a segmentação do SAM 3.1 sobre o ortomosaico; terreno e copas vêm da nuvem. Cotas relativas ao ponto mais baixo da área; coordenadas omitidas. Toque na imagem para abrir em tamanho real.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- ============ PERFIL ============ -->
-    <section class="section section--paper" id="perfil">
+    <!-- ============ VISTA 3D ============ -->
+    <section class="section section--paper" id="vista3d">
       <div class="container">
         <div class="section__head reveal">
-          <span class="eyebrow">Perfil longitudinal</span>
-          <h2 class="h2">Cada vão conferido, <em>do cabo ao solo</em></h2>
-          <p class="lead">Ao longo do traçado, o modelo de terreno dá o perfil do chão e o modelo de superfície mostra o que está acima dele. Com a altura de fixação e a flecha de cada vão, a folga do cabo ao solo é calculada em toda a extensão, não só nos postes.</p>
+          <span class="eyebrow">Vista 3D</span>
+          <h2 class="h2">A rede projetada <em>dentro da nuvem de pontos</em></h2>
+          <p class="lead">Postes, cabos e transformadores desenhados no mesmo espaço das casas e das árvores. É nessa vista que o projetista confere, vão a vão, se o cabo passa livre.</p>
         </div>
         <figure class="figure reveal">
-          <div class="frame shadow" style="background:#fff"><a href="img/caso6/perfil.jpg" target="_blank" rel="noopener" aria-label="Abrir o perfil em tamanho real"><img src="img/caso6/perfil.jpg" alt="Perfil longitudinal do exemplo: terreno em marrom, vegetação em verde, seis postes, o cabo em vermelho com a folga mínima de cada vão entre 8,0 e 8,7 m, a linha tracejada da folga mínima de 6 m e três árvores laterais projetadas, a maior com 20 m" width="1600" height="760" loading="lazy"></a></div>
-          <figcaption>Exagero vertical de 2,7 vezes. As árvores A1 a A3 ficam ao lado do eixo, dentro da faixa, e aparecem projetadas no perfil.</figcaption>
+          <div class="frame shadow"><a href="img/caso6/capa.jpg" target="_blank" rel="noopener" aria-label="Abrir a vista 3D em tamanho real"><img src="img/caso6/capa.jpg" alt="Vista 3D oblíqua do bairro feita da nuvem de pontos, com telhados, árvores e ruas; a rede primária em laranja, a secundária em verde e os postes em branco ao longo das calçadas" width="1920" height="1080" loading="lazy"></a></div>
+          <figcaption><b>Vista 3D do anteprojeto.</b> Rede primária em laranja, secundária em verde, postes em branco e transformadores marcados com um ponto laranja. A imagem é a própria nuvem de pontos renderizada; para dar volume, as fachadas foram extrudadas dos contornos dos telhados do caso 03 até a altura medida, e o solo sem pontos foi preenchido com a cor do ortomosaico.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PLANTA DA REDE ============ -->
+    <section class="section section--light" id="rede">
+      <div class="container split split--wide-l" style="align-items:start">
+        <div class="reveal">
+          <span class="eyebrow">Planta da rede</span>
+          <h2 class="h2">Postes junto ao meio-fio, <em>em linha reta</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>O meio-fio de cada trecho reto foi medido em cortes transversais sobre o leito mapeado pelo SAM 3.1. Os postes ficam numa linha reta a 30 cm do meio-fio, com espaçamento igual dentro de cada quadra. Nas esquinas, um único poste fica no encontro das duas calçadas e atende as duas ruas.</p>
+            <p>Em cada rua, os postes vão do lado com mais imóveis, para encurtar os ramais. A rede não desvia das árvores: onde uma copa fica no caminho, ela entra na lista de poda. Cabos e ramais foram conferidos contra o limite da via pública para não cruzar lotes e quintais. Os vãos têm 18,9 m em média e no máximo 35,3 m.</p>
+          </div>
+          <ul class="checks">
+            <li><span><strong>Rede primária:</strong> 697 m de cabo compacto de 15 kV, do ponto de conexão aos 8 transformadores.</span></li>
+            <li><span><strong>Rede secundária:</strong> 1,52 km de cabo multiplexado, 70 mm² nos troncos mais carregados e 35 mm² nas pontas.</span></li>
+            <li><span><strong>Ramais:</strong> 190 ligações com 9,9 m em média, do poste ao padrão de entrada na frente do lote. Em 51 imóveis recuados ou de fundos, o trecho dali até a casa é do consumidor.</span></li>
+            <li><span><strong>Iluminação:</strong> 60 luminárias LED, de 100 W nas vias principais e de 60 W nas demais.</span></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <figure class="figure">
+            <div class="frame shadow" style="background:#fff"><a href="img/caso6/rede.jpg" target="_blank" rel="noopener" aria-label="Abrir a planta da rede em tamanho real"><img src="img/caso6/rede.jpg" alt="Planta do anteprojeto sobre o ortomosaico clareado: rede primária em laranja, rede secundária em verde com traço mais grosso nos trechos de 70 mm², ramais em cinza até a frente de cada lote, postes numerados, luminárias em amarelo, oito transformadores identificados e o ponto de conexão em losango" width="2200" height="2288" loading="lazy"></a></div>
+            <figcaption><b>Planta do anteprojeto.</b> Ponto de conexão hipotético. Coordenadas omitidas. Toque na imagem para abrir em tamanho real.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRANSFORMADORES ============ -->
+    <section class="section section--paper" id="zonas">
+      <div class="container split split--wide-r" style="align-items:start">
+        <div class="reveal">
+          <figure class="figure">
+            <div class="frame shadow" style="background:#fff"><a href="img/caso6/zonas.jpg" target="_blank" rel="noopener" aria-label="Abrir as zonas dos transformadores em tamanho real"><img src="img/caso6/zonas.jpg" alt="Mapa do bairro com os imóveis coloridos pela área de atendimento de cada um dos oito transformadores, com rótulos de potência, uso e queda de tensão máxima" width="2200" height="2288" loading="lazy"></a></div>
+            <figcaption><b>Zonas de atendimento.</b> Cada cor é a área de um transformador. Os rótulos dão a potência, o uso e a maior queda de tensão da zona.</figcaption>
+          </figure>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Transformadores</span>
+          <h2 class="h2">Cada transformador <em>na medida da vizinhança</em></h2>
+          <div class="prose" style="margin-top:18px">
+            <p>A carga de cada imóvel foi estimada pela área construída medida no caso 03, com 20% de reserva para crescimento. Os transformadores ficam nos postes que deixam a rede mais curta até as cargas, sem passar da potência de cada um. A bitola do cabo foi escolhida trecho a trecho, pela carga e pela queda de tensão.</p>
+          </div>
+          <table class="attr-table points-table" style="margin-top:24px">
+            <caption class="sr-only">Transformadores do anteprojeto</caption>
+            <thead><tr><th scope="col">Trafo</th><th scope="col">Potência</th><th scope="col">Carga</th><th scope="col">Uso</th><th scope="col">Imóveis</th><th scope="col">Queda máx.</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">T1</th><td data-label="Potência">75 kVA</td><td data-label="Carga">71,4 kVA</td><td data-label="Uso">95%</td><td data-label="Imóveis">32</td><td data-label="Queda máx.">1,9%</td></tr>
+              <tr><th scope="row">T2</th><td data-label="Potência">75 kVA</td><td data-label="Carga">49,2 kVA</td><td data-label="Uso">66%</td><td data-label="Imóveis">22</td><td data-label="Queda máx.">1,4%</td></tr>
+              <tr><th scope="row">T3</th><td data-label="Potência">75 kVA</td><td data-label="Carga">49,5 kVA</td><td data-label="Uso">66%</td><td data-label="Imóveis">18</td><td data-label="Queda máx.">2,4%</td></tr>
+              <tr><th scope="row">T4</th><td data-label="Potência">30 kVA</td><td data-label="Carga">23,3 kVA</td><td data-label="Uso">78%</td><td data-label="Imóveis">11</td><td data-label="Queda máx.">0,8%</td></tr>
+              <tr><th scope="row">T5</th><td data-label="Potência">75 kVA</td><td data-label="Carga">71,0 kVA</td><td data-label="Uso">95%</td><td data-label="Imóveis">33</td><td data-label="Queda máx.">2,2%</td></tr>
+              <tr><th scope="row">T6</th><td data-label="Potência">75 kVA</td><td data-label="Carga">61,4 kVA</td><td data-label="Uso">82%</td><td data-label="Imóveis">31</td><td data-label="Queda máx.">1,8%</td></tr>
+              <tr><th scope="row">T7</th><td data-label="Potência">75 kVA</td><td data-label="Carga">55,8 kVA</td><td data-label="Uso">74%</td><td data-label="Imóveis">24</td><td data-label="Queda máx.">2,2%</td></tr>
+              <tr><th scope="row">T8</th><td data-label="Potência">45 kVA</td><td data-label="Carga">44,6 kVA</td><td data-label="Uso">99%</td><td data-label="Imóveis">19</td><td data-label="Queda máx.">1,5%</td></tr>
+            </tbody>
+          </table>
+          <p class="small muted" style="margin-top:14px">A carga já inclui a reserva de 20%. Queda de tensão na rede secundária, do transformador ao poste mais distante, com limite de 4% adotado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERFIL ============ -->
+    <section class="section section--light" id="perfil">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Perfil da rede primária</span>
+          <h2 class="h2">Do ponto de conexão ao último transformador, <em>vão a vão</em></h2>
+          <p class="lead">O tronco da rede primária tem 25 postes e 469 m. O perfil mostra o terreno, as casas e as copas ao longo do traçado, os postes com a altura real e o cabo com a flecha de cada vão. A folga mínima ao solo é de 8,3 m, com 6,0 m exigidos.</p>
+        </div>
+        <figure class="figure reveal">
+          <div class="frame shadow" style="background:#fff"><a href="img/caso6/perfil.jpg" target="_blank" rel="noopener" aria-label="Abrir o perfil em tamanho real"><img src="img/caso6/perfil.jpg" alt="Perfil longitudinal do tronco da rede primária em duas faixas: terreno, casas e copas ao longo do traçado, 25 postes numerados, o cabo primário em laranja e o secundário em verde com a flecha de cada vão, e a folga mínima ao solo indicada" width="2400" height="1420" loading="lazy"></a></div>
+          <figcaption>Exagero vertical de 2,2 vezes. O perfil foi dividido em duas faixas na mesma escala. Cotas relativas.</figcaption>
         </figure>
         <div class="split reveal" style="margin-top:48px;align-items:start">
           <div class="prose">
-            <h3 class="h3--plain">Os vãos do exemplo</h3>
-            <p>O vão mais longo tem 56,2 m e a menor folga ao solo é de 8,0 m. Nos vértices P2 e P3 o traçado muda de direção (18° e 60°), e ali entram estruturas de ângulo. As três árvores da faixa têm a copa acima da altura do cabo: a lista vai para o pedido de poda ou supressão.</p>
-            <p class="small muted">Parâmetros do exemplo: vão máximo de 60 m, cabo fixado a 9 m do solo, flecha calculada com a catenária, folga mínima de 6 m e faixa de 15 m. Num projeto real, esses valores seguem as normas técnicas e o padrão da concessionária.</p>
+            <h3 class="h3--plain">Altura e esforço <em>de cada poste</em></h3>
+            <p>Os postes de 11 m levam a rede primária e os transformadores; os de 9 m, só a secundária. O esforço de cada um segue a função na rede: 300 daN nos trechos retos, 600 daN em ângulos, derivações e transformadores e 1.000 daN nos fins de linha.</p>
+            <p>A folga ao solo foi calculada em toda a extensão de cada vão, com a flecha do cabo, e não só nos postes. A menor folga da rede secundária é de 6,3 m, com 5,5 m exigidos. Nenhum poste precisou ser alteado.</p>
           </div>
           <div>
             <table class="attr-table points-table">
-              <caption class="sr-only">Vãos do traçado de exemplo</caption>
-              <thead><tr><th scope="col">Vão</th><th scope="col">Comprimento</th><th scope="col">Flecha</th><th scope="col">Folga mínima</th><th scope="col">Desnível</th></tr></thead>
+              <caption class="sr-only">Postes por altura e esforço</caption>
+              <thead><tr><th scope="col">Altura</th><th scope="col">300 daN</th><th scope="col">600 daN</th><th scope="col">1.000 daN</th><th scope="col">Total</th></tr></thead>
               <tbody>
-                <tr><th scope="row">P1–P2</th><td data-label="Comprimento">56,2 m</td><td data-label="Flecha">0,56 m</td><td data-label="Folga mínima">8,0 m</td><td data-label="Desnível">−3,4 m</td></tr>
-                <tr><th scope="row">P2–P3</th><td data-label="Comprimento">26,6 m</td><td data-label="Flecha">0,13 m</td><td data-label="Folga mínima">8,7 m</td><td data-label="Desnível">−2,9 m</td></tr>
-                <tr><th scope="row">P3–P4</th><td data-label="Comprimento">40,9 m</td><td data-label="Flecha">0,30 m</td><td data-label="Folga mínima">8,1 m</td><td data-label="Desnível">+1,1 m</td></tr>
-                <tr><th scope="row">P4–P5</th><td data-label="Comprimento">40,9 m</td><td data-label="Flecha">0,30 m</td><td data-label="Folga mínima">8,6 m</td><td data-label="Desnível">+0,3 m</td></tr>
-                <tr><th scope="row">P5–P6</th><td data-label="Comprimento">40,9 m</td><td data-label="Flecha">0,30 m</td><td data-label="Folga mínima">8,5 m</td><td data-label="Desnível">−2,5 m</td></tr>
+                <tr><th scope="row">9 m</th><td data-label="300 daN">19</td><td data-label="600 daN">16</td><td data-label="1.000 daN">20</td><td data-label="Total">55</td></tr>
+                <tr><th scope="row">11 m</th><td data-label="300 daN">16</td><td data-label="600 daN">18</td><td data-label="1.000 daN">1</td><td data-label="Total">35</td></tr>
+                <tr><th scope="row">Total</th><td data-label="300 daN">35</td><td data-label="600 daN">34</td><td data-label="1.000 daN">21</td><td data-label="Total">90</td></tr>
               </tbody>
             </table>
+            <p class="small muted" style="margin-top:14px">Estruturas: 35 de tangente, 14 de ângulo, 12 de derivação, 8 de transformador e 21 de fim de linha.</p>
           </div>
         </div>
       </div>
@@ -163,41 +247,123 @@
 
     <!-- ============ INTERFERÊNCIAS ============ -->
     <section class="section section--navy on-navy" id="interferencias">
-      <div class="container split" style="align-items:start">
-        <div class="reveal">
+      <div class="container">
+        <div class="section__head reveal">
           <span class="eyebrow">Interferências</span>
-          <h2 class="h2">Cada árvore medida <em>antes da obra</em></h2>
-          <div class="prose" style="margin-top:18px">
-            <p>O modelo 3D separa o terreno da vegetação. Para cada copa que entra na faixa de servidão, a planilha traz a altura, a distância ao eixo, a posição no traçado e a área dentro da faixa. É a base para o pedido de poda ou supressão e para o orçamento da limpeza da faixa.</p>
+          <h2 class="h2">Copas e fachadas <em>conferidas na nuvem</em></h2>
+          <p class="lead">Em cada vão, um envelope em volta do cabo foi cruzado com os pontos de vegetação e de edificação: 1,0 m para a rede primária compacta e 0,5 m para a secundária. Como a rede segue o meio-fio sem desviar, as árvores no caminho viram poda: nenhum vão da rede primária tem copa no envelope, e na secundária cinco árvores vão para a lista de poda antes da obra.</p>
+        </div>
+        <figure class="figure reveal">
+          <div class="frame shadow" style="background:#fff"><a href="img/caso6/corte.jpg" target="_blank" rel="noopener" aria-label="Abrir o corte em tamanho real"><img src="img/caso6/corte.jpg" alt="Corte lateral do vão P79–P80 feito com os pontos da nuvem: casas, muros e uma árvore, os dois postes, o cabo secundário em verde com o envelope de 0,5 m sombreado, e os pontos da copa que entram no envelope destacados em laranja" width="2000" height="819" loading="lazy"></a></div>
+          <figcaption><b>Corte do vão P79–P80.</b> Rede secundária, 29,3 m. Pontos da nuvem até 3 m de cada lado do eixo, sem exagero vertical. Em laranja, a parte da copa de 9,1 m que entra no envelope de 0,5 m do cabo.</figcaption>
+        </figure>
+        <div class="split reveal" style="margin-top:48px;align-items:start">
+          <div>
+            <h3 class="h3--plain" style="color:var(--pale);margin-bottom:8px">Vãos da secundária com copa no envelope</h3>
+            <div style="overflow-x:auto">
+            <table class="data-table">
+              <caption class="sr-only">Vãos com vegetação dentro do envelope do cabo</caption>
+              <thead><tr><th scope="col">Vão</th><th scope="col">Comprimento</th><th scope="col">Folga ao solo</th><th scope="col">Altura da copa</th></tr></thead>
+              <tbody>
+                <tr><td>P5–P6</td><td>29,5 m</td><td>6,6 m</td><td>7,7 m</td></tr>
+                <tr><td>P26–P86</td><td>13,6 m</td><td>6,9 m</td><td>8,7 m</td></tr>
+                <tr><td>P29–P88</td><td>13,0 m</td><td>6,9 m</td><td>16,9 m</td></tr>
+                <tr><td>P31–P88</td><td>16,0 m</td><td>7,0 m</td><td>16,9 m</td></tr>
+                <tr><td>P43–P64</td><td>35,3 m</td><td>6,4 m</td><td>6,3 m</td></tr>
+                <tr><td>P79–P80</td><td>29,3 m</td><td>6,5 m</td><td>9,1 m</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <p class="note" style="margin-top:18px">Altura da copa acima do solo, medida pela diferença entre a nuvem e o modelo de terreno. Os vãos P29–P88 e P31–P88 passam pela mesma árvore. Outros quatro vãos têm só galhos soltos no envelope, sem copa individualizada.</p>
+          </div>
+          <div>
+            <h3 class="h3--plain" style="color:var(--pale);margin-bottom:12px">Por que rede compacta</h3>
+            <div class="prose">
+              <p>O cabo nu pede mais distância das árvores. Com o mesmo traçado, a comparação na nuvem mostra que a rede compacta dispensa a poda na rede primária.</p>
+            </div>
+            <table class="data-table">
+              <caption class="sr-only">Comparação entre cabo nu e rede compacta na rede primária</caption>
+              <thead><tr><th scope="col">Rede primária</th><th scope="col">Afastamento</th><th scope="col">Vãos com copa</th><th scope="col">Copas</th></tr></thead>
+              <tbody>
+                <tr><td>Cabo nu</td><td>2,0 m</td><td>4</td><td>2</td></tr>
+                <tr><td>Compacta</td><td>1,0 m</td><td>0</td><td>0</td></tr>
+              </tbody>
+            </table>
+            <h3 class="h3--plain" style="color:var(--pale);margin:36px 0 12px">O que fica para o projeto executivo</h3>
+            <div class="prose">
+              <p>Em ruas de calçada estreita, a linha junto ao meio-fio passa perto das casas: em 11 vãos da rede primária, uma fachada ou um beiral com altura próxima à do cabo fica a menos de 1,5 m na horizontal. Nesses vãos, o executivo deve usar braço afastador ou confirmar o afastamento da rede compacta no padrão da concessionária.</p>
+              <p>Um vão de esquina corta 1,4 m do canto de um lote, três ramais encostam em lotes vizinhos e outros três passam de 30 m. Todos ficam marcados para a conferência em campo.</p>
+            </div>
           </div>
         </div>
-        <div class="reveal">
-          <table class="data-table">
-            <caption class="sr-only">Árvores dentro da faixa de servidão no exemplo</caption>
-            <thead><tr><th scope="col">Árvore</th><th scope="col">Altura</th><th scope="col">Distância ao eixo</th><th scope="col">Posição no traçado</th><th scope="col">Copa na faixa</th></tr></thead>
-            <tbody>
-              <tr><td>A1</td><td>12,4 m</td><td>6,9 m</td><td>56 m</td><td>27 m²</td></tr>
-              <tr><td>A2</td><td>12,8 m</td><td>4,6 m</td><td>59 m</td><td>30 m²</td></tr>
-              <tr><td>A3</td><td>20,0 m</td><td>2,8 m</td><td>78 m</td><td>84 m²</td></tr>
-            </tbody>
-          </table>
-          <p class="note" style="margin-top:18px">Altura da copa dentro da faixa, medida pela diferença entre os modelos de superfície e de terreno. Valores do exemplo ilustrativo.</p>
+      </div>
+    </section>
+
+    <!-- ============ QUANTITATIVOS E PREMISSAS ============ -->
+    <section class="section section--light" id="quantitativos">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Quantitativos e premissas</span>
+          <h2 class="h2">A lista de materiais <em>sai do próprio projeto</em></h2>
+          <p class="lead">Como cada poste, vão e ramal está desenhado sobre medidas reais, os quantitativos saem prontos para o orçamento, junto com as premissas que os geraram.</p>
+        </div>
+        <div class="split" style="align-items:start">
+          <div class="reveal">
+            <h3 class="h3--plain" style="margin-bottom:16px">Materiais</h3>
+            <table class="attr-table">
+              <caption class="sr-only">Lista de materiais do anteprojeto</caption>
+              <tbody>
+                <tr><th>Postes de 9 m</th><td>55 (19 de 300, 16 de 600 e 20 de 1.000 daN)</td></tr>
+                <tr><th>Postes de 11 m</th><td>35 (16 de 300, 18 de 600 e 1 de 1.000 daN)</td></tr>
+                <tr><th>Transformadores</th><td>6 de 75 kVA, 1 de 45 kVA e 1 de 30 kVA (525 kVA)</td></tr>
+                <tr><th>Cabo compacto 15 kV</th><td>697 m de 3×50 mm² com mensageiro</td></tr>
+                <tr><th>Multiplexado 70 mm²</th><td>260 m de 3×1×70 + 54,6 mm²</td></tr>
+                <tr><th>Multiplexado 35 mm²</th><td>1.258 m de 3×1×35 + 54,6 mm²</td></tr>
+                <tr><th>Ramais</th><td>190 ligações, 1.889 m no total</td></tr>
+                <tr><th>Luminárias LED</th><td>42 de 60 W e 18 de 100 W (4,3 kW)</td></tr>
+                <tr><th>Estruturas</th><td>35 tangentes, 14 de ângulo, 12 de derivação, 8 de transformador e 21 de fim de linha</td></tr>
+                <tr><th>Poda</th><td>5 árvores na rede secundária, com altura e posição</td></tr>
+              </tbody>
+            </table>
+            <p class="small muted" style="margin-top:14px">Comprimentos medidos no traçado, sem sobras de montagem.</p>
+          </div>
+          <div class="reveal">
+            <h3 class="h3--plain" style="margin-bottom:16px">Premissas adotadas</h3>
+            <table class="attr-table">
+              <caption class="sr-only">Premissas de projeto adotadas na demonstração</caption>
+              <tbody>
+                <tr><th>Mapa temático</th><td>SAM 3.1 sobre o ortomosaico de 10 cm: leito da rua, calçada, árvore, gramado, solo exposto, piscina e veículo</td></tr>
+                <tr><th>Posição dos postes</th><td>Linha reta a 30 cm do meio-fio, do lado da rua com mais imóveis, com vãos de até 35 m</td></tr>
+                <tr><th>Via pública</th><td>Cabos e ramais sem cruzar lotes; o ramal termina no padrão de entrada, no alinhamento do lote</td></tr>
+                <tr><th>Tensões</th><td>Primária de 13,8 kV e secundária de 127/220 V</td></tr>
+                <tr><th>Demanda</th><td>1,2 a 2,8 kVA por imóvel, pela área construída; acima de 300 m², 0,012 kVA/m²; mais 20% de reserva</td></tr>
+                <tr><th>Imóveis</th><td>Edificações a partir de 30 m²; as menores contam como anexo do imóvel vizinho</td></tr>
+                <tr><th>Queda de tensão</th><td>Até 4% na rede secundária e 1% no ramal</td></tr>
+                <tr><th>Cabos secundários</th><td>35 mm² para até 20 kVA e 70 mm² para até 45 kVA por trecho</td></tr>
+                <tr><th>Folga ao solo</th><td>6,0 m na primária e 5,5 m na secundária, com a flecha de cada vão</td></tr>
+                <tr><th>Afastamentos</th><td>Copas: 1,0 m da primária compacta e 0,5 m da secundária. Fachadas: 1,5 m da primária</td></tr>
+                <tr><th>Iluminação</th><td>LED de 100 W nas vias principais e 60 W nas demais, com pelo menos 15 m entre luminárias</td></tr>
+                <tr><th>Conexão</th><td>Ponto hipotético numa das extremidades do bairro</td></tr>
+              </tbody>
+            </table>
+            <p class="small muted" style="margin-top:14px">Valores adotados para a demonstração. No projeto executivo, demanda, estruturas, cabos e afastamentos seguem as normas técnicas e os padrões da concessionária.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============ COMO TRABALHAMOS ============ -->
-    <section class="section section--navy on-navy grid-bg" id="como-funciona" style="border-top:1px solid var(--line-on-navy)">
+    <section class="section section--navy on-navy grid-bg" id="como-funciona">
       <div class="container">
         <div class="section__head reveal">
           <span class="eyebrow">Como trabalhamos</span>
-          <h2 class="h2">Do voo <em>à planta do projeto</em></h2>
+          <h2 class="h2">Do voo <em>ao anteprojeto da rede</em></h2>
         </div>
         <div class="steps">
-          <div class="step reveal"><span class="step__n">01</span><h3>Corredor e controle</h3><p>Definimos o corredor do traçado e distribuímos os pontos de controle, medidos com GNSS RTK.</p></div>
-          <div class="step reveal"><span class="step__n">02</span><h3>Voo</h3><p>Voo automático com alta sobreposição, cobrindo o corredor e as alternativas de traçado.</p></div>
-          <div class="step reveal"><span class="step__n">03</span><h3>Processamento</h3><p>Ortomosaico, nuvem de pontos, modelos de superfície e de terreno, curvas de nível e interferências.</p></div>
-          <div class="step reveal"><span class="step__n">04</span><h3>Entrega</h3><p>Planta, perfil, lista de postes e de interferências, nos formatos do projetista e da concessionária.</p></div>
+          <div class="step reveal"><span class="step__n">01</span><h3>Voo e nuvem</h3><p>Voo fotogramétrico com pontos de controle e nuvem de pontos classificada em solo, vegetação, edificações, veículos e estruturas.</p></div>
+          <div class="step reveal"><span class="step__n">02</span><h3>Base 3D</h3><p>Modelo de terreno, altura das copas e das fachadas, mapa temático do SAM 3.1 com leito e calçadas, eixos das ruas e cadastro dos imóveis.</p></div>
+          <div class="step reveal"><span class="step__n">03</span><h3>Projeto</h3><p>Postes junto ao meio-fio, transformadores pela carga, cabos pela queda de tensão e rede primária até o ponto de conexão.</p></div>
+          <div class="step reveal"><span class="step__n">04</span><h3>Conferência</h3><p>Folga ao solo, copas e fachadas checadas vão a vão na nuvem, com a lista de poda e os quantitativos.</p></div>
         </div>
       </div>
     </section>
@@ -207,15 +373,15 @@
       <div class="container">
         <div class="section__head reveal">
           <span class="eyebrow">Aplicações</span>
-          <h2 class="h2">Um levantamento, <em>várias etapas da obra</em></h2>
+          <h2 class="h2">Um levantamento, <em>várias etapas da rede</em></h2>
         </div>
         <div class="apps">
-          <div class="app reveal"><b>Extensão de rede rural</b><span>Traçado até a sede, o galpão, o secador ou a bomba d'água.</span></div>
-          <div class="app reveal"><b>Pivôs e irrigação</b><span>Rede de média tensão até o centro do pivô e as casas de bomba.</span></div>
-          <div class="app reveal"><b>Redes urbanas e loteamentos</b><span>Posteamento ao longo das ruas, com fachadas, calçadas e árvores medidas.</span></div>
-          <div class="app reveal"><b>Subestações e usinas solares</b><span>Terreno para implantação, terraplenagem e drenagem.</span></div>
-          <div class="app reveal"><b>Faixa de servidão</b><span>Vegetação na faixa e altura das copas para poda e manutenção.</span></div>
-          <div class="app reveal"><b>Acompanhamento da obra</b><span>Postes implantados conferidos contra o projeto, com novo voo.</span></div>
+          <div class="app reveal"><b>Loteamentos e bairros novos</b><span>Rede completa sobre o terreno, antes da obra, com cotas e declividades das ruas.</span></div>
+          <div class="app reveal"><b>Reforma de redes urbanas</b><span>O que existe e a rede nova sobre a mesma base 3D, quadra a quadra.</span></div>
+          <div class="app reveal"><b>Conversão para rede compacta</b><span>Vãos com conflito de copa medidos, para priorizar onde trocar o cabo nu.</span></div>
+          <div class="app reveal"><b>Iluminação pública</b><span>Postes, luminárias e potência por via, com a lista para o orçamento.</span></div>
+          <div class="app reveal"><b>Extensão de rede rural</b><span>Traçado até a sede, o galpão ou a bomba d'água, com perfil e faixa de servidão.</span></div>
+          <div class="app reveal"><b>Poda e manutenção</b><span>Copas que tocam a rede, com altura e posição, para a equipe de poda.</span></div>
         </div>
       </div>
     </section>
@@ -225,22 +391,23 @@
       <div class="container split">
         <div class="reveal">
           <span class="eyebrow">O que é entregue</span>
-          <h2 class="h2">Pronto para o <em>projeto e para a obra</em></h2>
+          <h2 class="h2">Pronto para o <em>projetista e para o campo</em></h2>
           <div class="prose" style="margin-top:18px">
-            <p>As camadas saem georreferenciadas, nos formatos que o escritório de projeto e a equipe de campo já usam. A planta e o perfil também vão em PDF para impressão.</p>
+            <p>Os arquivos saem georreferenciados, prontos para o CAD do projetista, para o SIG e para a vistoria em campo. Planta, perfil e cortes também vão em PDF para revisão e impressão.</p>
           </div>
-          <div class="chips"><span class="chip">DXF (CAD)</span><span class="chip">PDF</span><span class="chip">GeoTIFF</span><span class="chip">Shapefile</span><span class="chip">KML</span></div>
+          <div class="chips"><span class="chip">DXF (CAD)</span><span class="chip">GeoPackage</span><span class="chip">Shapefile</span><span class="chip">KML</span><span class="chip">CSV</span><span class="chip">PDF</span><span class="chip">GeoTIFF</span><span class="chip">LAZ</span></div>
         </div>
         <div class="reveal">
           <table class="attr-table">
             <caption class="sr-only">Arquivos entregues</caption>
             <tbody>
-              <tr><th>planta</th><td>Planta planialtimétrica com curvas de nível, traçado, postes, vãos e faixa de servidão</td></tr>
-              <tr><th>perfil</th><td>Perfil longitudinal com terreno, vegetação, postes, cabo e folga ao solo</td></tr>
-              <tr><th>postes</th><td>Lista com número, coordenadas, cota, vão, deflexão e tipo de estrutura</td></tr>
-              <tr><th>interferencias</th><td>Árvores, construções, cercas, estradas e travessias, com altura e posição</td></tr>
-              <tr><th>curvas_nivel</th><td>Curvas de 1 m (ou conforme o projeto), com as mestras identificadas</td></tr>
-              <tr><th>mdt · mds · orto</th><td>Modelos de terreno e de superfície e o ortomosaico, em GeoTIFF</td></tr>
+              <tr><th>rede.dxf</th><td>Planta em camadas: rede primária, secundária, ramais, postes, transformadores, eixos de rua e edificações</td></tr>
+              <tr><th>rede.gpkg</th><td>Postes, vãos, ramais e transformadores com os atributos, para SIG</td></tr>
+              <tr><th>postes.csv</th><td>Número, altura, esforço, estrutura, função e cota de cada poste</td></tr>
+              <tr><th>materiais</th><td>Postes, transformadores, cabos, ramais, estruturas e luminárias</td></tr>
+              <tr><th>interferencias</th><td>Vãos com copa ou fachada no envelope do cabo, com altura e posição</td></tr>
+              <tr><th>rede.kml</th><td>A rede para conferir em campo, no celular</td></tr>
+              <tr><th>mdt · orto · nuvem</th><td>Modelo de terreno e ortomosaico em GeoTIFF e a nuvem classificada em LAZ</td></tr>
             </tbody>
           </table>
         </div>
