@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/gd.css?v=20261226b">
+  <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
   <style>
     .split--wide-l { grid-template-columns: 5fr 7fr; }
     .checks--2 { grid-template-columns: 1fr 1fr; column-gap: 48px; }
@@ -24,6 +25,54 @@
     .stat__fonte { display: block; font-style: normal; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
     .section--paper .stat--nosso { box-shadow: inset 0 4px 0 #C27C0E; }
     .section--paper .stat--nosso .stat__fonte { color: #8A5609; }
+    /* mapa comparativo com zoom */
+    .map-block--largo { max-width: 1040px; }
+    .mapcmp-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; }
+    .mapcmp-barra__rotulo { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+    .mapcmp-chip { font: 500 13px/1 var(--font-body); padding: 9px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--white); color: var(--navy); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+    .mapcmp-chip:hover { border-color: var(--navy); }
+    .mapcmp-chip--alterna { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+    .mapcmp-chip--alterna::before { content: ''; width: 26px; height: 14px; border-radius: 7px; background: var(--line); box-shadow: inset 0 0 0 1px rgba(0,41,51,.18); transition: background .2s; background-image: radial-gradient(circle at 7px 7px, #fff 5px, transparent 5.5px); }
+    .mapcmp-chip--alterna[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--pale); }
+    .mapcmp-chip--alterna[aria-pressed="true"]::before { background-color: var(--green); background-image: radial-gradient(circle at 19px 7px, #fff 5px, transparent 5.5px); }
+    .mapcmp { position: relative; height: clamp(440px, 74vh, 780px); border-radius: var(--radius); overflow: hidden; background: var(--paper); isolation: isolate; --pos: 50%; }
+    .mapcmp__map { position: absolute; inset: 0; z-index: 0; }
+    .mapcmp .leaflet-container { background: var(--paper); font-family: var(--font-body); }
+    .mapcmp .leaflet-nosso-pane, .mapcmp .leaflet-mb-pane { opacity: .76; transition: opacity .35s ease; }
+    .mapcmp .leaflet-nosso-pane img, .mapcmp .leaflet-mb-pane img { image-rendering: pixelated; }
+    .mapcmp.is-so-imagem .leaflet-nosso-pane, .mapcmp.is-so-imagem .leaflet-mb-pane { opacity: 0; }
+    .mapcmp .compare__label { z-index: 4; }
+    .mapcmp__divisor { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 28px; margin-left: -14px; z-index: 5; cursor: ew-resize; touch-action: none; outline: none; }
+    .mapcmp__divisor::before { content: ''; position: absolute; top: 0; bottom: 0; left: 13px; width: 2px; background: var(--pale); box-shadow: 0 0 0 1px rgba(0, 27, 34, .35); }
+    .mapcmp__divisor .compare__knob { transition: transform .2s ease; }
+    .mapcmp__divisor:hover .compare__knob, .mapcmp.is-arrastando .compare__knob { transform: translate(-50%, -50%) scale(1.08); }
+    .mapcmp__divisor:focus-visible .compare__knob { outline: 3px solid var(--pale); outline-offset: 3px; }
+    .mapcmp:not(.is-pronto) .mapcmp__divisor, .mapcmp:not(.is-pronto) .compare__label { visibility: hidden; }
+    .mapcmp::after { content: 'Carregando o mapa…'; position: absolute; inset: 0; display: grid; place-items: center; z-index: 6; font-family: var(--font-mono); font-size: 13px; color: var(--muted); pointer-events: none; transition: opacity .4s; }
+    .mapcmp.is-pronto::after { opacity: 0; }
+    .mapcmp.is-erro::after { content: 'Não foi possível carregar o mapa. Recarregue a página para tentar de novo.'; opacity: 1; }
+    .mapcmp__dica { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; pointer-events: none; padding: 12px 18px; border-radius: 99px; background: rgba(0, 27, 34, .86); color: var(--pale); font-size: 14px; font-weight: 500; white-space: nowrap; opacity: 0; transition: opacity .25s; }
+    .mapcmp.is-dica .mapcmp__dica { opacity: 1; }
+    .mapcmp__reserva { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--paper); }
+    .mapcmp__reserva img { width: 100%; height: 100%; object-fit: cover; }
+    .mapcmp .leaflet-bar { border: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 18px rgba(0, 27, 34, .3); }
+    .mapcmp .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; background: rgba(0, 27, 34, .86); color: var(--pale); border-bottom-color: rgba(234, 244, 229, .14); font: 500 20px/36px var(--font-body); }
+    .mapcmp .leaflet-bar a:hover { background: var(--green-deep); color: #fff; }
+    .mapcmp .leaflet-bar a.leaflet-disabled { background: rgba(0, 27, 34, .6); color: rgba(234, 244, 229, .35); }
+    .mapcmp .leaflet-control-scale-line { background: rgba(245, 249, 243, .88); border-color: var(--navy); color: var(--navy); font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; }
+    .mapcmp .leaflet-control-attribution { background: rgba(245, 249, 243, .82); color: var(--muted); font-size: 10.5px; padding: 2px 8px; border-radius: 6px 0 0 0; }
+    .mapcmp .leaflet-control-attribution a { color: var(--green-deep); }
+    .mapcmp .leaflet-tooltip.mapcmp__tip { background: rgba(0, 27, 34, .9); color: var(--pale); border: 0; border-radius: 6px; box-shadow: none; font: 600 11.5px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; padding: 8px 10px; }
+    .mapcmp .leaflet-tooltip-top.mapcmp__tip::before { border-top-color: rgba(0, 27, 34, .9); }
+    .mapcmp path.mapcmp__quadro { cursor: zoom-in; transition: stroke .2s; }
+    .mapcmp path.mapcmp__quadro:hover { stroke: var(--green); stroke-width: 2.5; }
+    .legend i.mapcmp-grade { background: linear-gradient(#fff, #fff) 50% 0 / 1px 100% no-repeat, linear-gradient(#fff, #fff) 0 50% / 100% 1px no-repeat, #8a9a8f; }
+    @media (max-width: 720px) {
+      .mapcmp { height: clamp(400px, 72vh, 620px); }
+      .mapcmp-chip--alterna { margin-left: 0; }
+      .mapcmp .compare__label { font-size: 10px; letter-spacing: .12em; padding: 6px 8px; }
+      .mapcmp__dica { white-space: normal; width: 78%; text-align: center; border-radius: 14px; }
+    }
     @media (max-width: 900px) { .split--wide-l { grid-template-columns: 1fr; } .checks--2 { grid-template-columns: 1fr; } }
     @media (max-width: 720px) { .stats.stats--3 { grid-template-columns: 1fr; } }
   </style>
@@ -250,14 +299,54 @@
           <div class="frame shadow" style="background:#fff"><a href="img/caso7/serie_cafe.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir o gráfico em tamanho real"><img src="img/caso7/serie_cafe.jpg?v=20261227" alt="Gráfico de linhas da área de café no município de 2000 a 2025. A linha do IBGE fica entre 3.950 e 6.500&nbsp;ha e termina em 4.500&nbsp;ha em 2025. A linha do MapBiomas sobe de 1.700 para cerca de 3.500&nbsp;ha e termina em 3.423&nbsp;ha, sempre abaixo do IBGE. Em 2026, o ponto do nosso mapa de 2&nbsp;m marca 4.630&nbsp;ha, e a estimativa corrigida pela conferência marca 4.195&nbsp;ha" width="2200" height="1080" loading="lazy"></a></div>
           <figcaption><b>Área de café no município, de 2000 a 2025.</b> O MapBiomas ficou abaixo do IBGE nos 26 anos da série. O ponto cheio é a área medida no nosso mapa de 2&nbsp;m, e o círculo vazado é a estimativa corrigida pela conferência às cegas.</figcaption>
         </figure>
-        <figure class="figure reveal" style="margin-top:64px">
-          <div class="frame shadow" style="background:#fff"><a href="img/caso7/grade30m.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir a grade em tamanho real"><img src="img/caso7/grade30m.jpg?v=20261227" alt="Trecho de 380&nbsp;m com a grade de pixels do MapBiomas desenhada sobre a imagem de 2&nbsp;m e sobre o nosso mapa. Um quadrado amarelo, na quina de um talhão de café junto à sede de uma fazenda, tem 48% de café, 11% de mata nativa e 41% de outros usos" width="1628" height="914" loading="lazy"></a></div>
-          <figcaption><b>A grade real do MapBiomas sobre o nosso mapa.</b> Cada quadrado é um pixel do MapBiomas, na posição exata em que ele é publicado. O quadrado amarelo mistura café, mata e estrada. O MapBiomas dá a ele uma única classe, e o nosso mapa tem cerca de 210 pixels dentro dele, cada um com a sua.</figcaption>
-        </figure>
+        <div class="map-block map-block--largo reveal" id="cortina" style="margin-top:64px">
+          <div class="map-block__head">
+            <h3 class="h3">O município inteiro, <em>em 2&nbsp;m e em 30&nbsp;m</em></h3>
+            <p class="muted">À esquerda da linha, o nosso mapa; à direita, o MapBiomas 2025, nos seus pixels de 30&nbsp;m. Arraste a linha para comparar e aproxime até ver os talhões: com os botões + e −, com dois dedos na tela ou no trackpad, ou com Ctrl (⌘ no Mac) e a rolagem.</p>
+          </div>
+          <div class="mapcmp-barra" role="toolbar" aria-label="Controles do mapa comparativo">
+            <span class="mapcmp-barra__rotulo">Ir para</span>
+            <button type="button" class="mapcmp-chip" data-mapcmp-ir="tudo">Município inteiro</button>
+            <button type="button" class="mapcmp-chip" data-mapcmp-ir="0">Café e mata ciliar</button>
+            <button type="button" class="mapcmp-chip" data-mapcmp-ir="1">Talhões e floresta</button>
+            <button type="button" class="mapcmp-chip" data-mapcmp-ir="2">Talhões pequenos</button>
+            <button type="button" class="mapcmp-chip mapcmp-chip--alterna" data-mapcmp-imagem aria-pressed="false">Só a imagem</button>
+          </div>
+          <div class="frame shadow">
+            <div class="mapcmp" data-pasta="img/caso7/mapa/" data-versao="20261228">
+              <div class="mapcmp__map" role="region" aria-label="Mapa com zoom do município. Do lado esquerdo da linha, o café e a mata do nosso mapa de 2&nbsp;m; do lado direito, o café e a vegetação nativa do MapBiomas em pixels de 30&nbsp;m, sobre a mesma imagem de satélite"></div>
+              <span class="compare__label compare__label--l">Nosso mapa · 2&nbsp;m</span>
+              <span class="compare__label compare__label--r">MapBiomas · 30&nbsp;m</span>
+              <div class="mapcmp__divisor" role="slider" tabindex="0" aria-label="Posição da linha entre o nosso mapa e o MapBiomas" aria-valuemin="2" aria-valuemax="98" aria-valuenow="50">
+                <div class="compare__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+              </div>
+              <div class="mapcmp__dica" aria-hidden="true"></div>
+              <noscript>
+                <div class="mapcmp__reserva">
+                  <img src="img/caso7/cmp_2m.jpg?v=20261227b" alt="Trecho de 1,2&nbsp;km no nosso mapa de 2&nbsp;m: os talhões de café cobrem a maior parte da área e a mata acompanha o córrego central numa faixa contínua" width="1200" height="1200">
+                  <img src="img/caso7/cmp_mb.jpg?v=20261227b" alt="O mesmo trecho no MapBiomas 2025, em blocos de 30&nbsp;m: o café aparece em poucos blocos e a faixa de mata ao longo do córrego quase não aparece" width="1200" height="1200">
+                </div>
+              </noscript>
+            </div>
+          </div>
+          <div class="legend">
+            <span><i class="sq" style="background:#C27C0E"></i>Café</span>
+            <span><i class="sq" style="background:#1F6E43"></i>Vegetação nativa</span>
+            <span><i class="sq" style="background:transparent;border:1px solid #9fb7b0"></i>Outros usos (sem cor)</span>
+            <span><i class="sq mapcmp-grade"></i>Grade dos pixels de 30&nbsp;m (com o mapa bem aproximado)</span>
+          </div>
+          <p class="muted" style="font-size:15px;margin-top:12px">Os dois lados usam as mesmas cores sobre a mesma imagem CBERS-4A de 2&nbsp;m. Os pixels do MapBiomas não foram reamostrados: com o mapa bem aproximado, aparece a grade, e cada quadrado é um pixel de 30&nbsp;m com exatamente 225 pixels do nosso mapa. Os quadros tracejados marcam três trechos para começar. Vegetação nativa, no MapBiomas, reúne as formações florestal, savânica e campestre e o campo alagado.</p>
+        </div>
+        <h3 class="h3--plain reveal" style="margin:56px 0 16px">Pixel a pixel, no município inteiro</h3>
+        <div class="stats stats--3 reveal">
+          <div class="stat stat--nosso"><em class="stat__fonte">Café · os dois concordam</em><b>44%</b><span>do café do nosso mapa (2.032 de 4.630&nbsp;ha) cai em pixels que o MapBiomas também classifica como café</span></div>
+          <div class="stat stat--nosso"><em class="stat__fonte">Café · que o MapBiomas não vê</em><b>2.105&nbsp;<small>ha</small></b><span>do café do nosso mapa caem em pixels de pastagem (1.263&nbsp;ha) ou de mosaico de usos (842&nbsp;ha) no MapBiomas</span></div>
+          <div class="stat"><em class="stat__fonte">Mata · os dois concordam</em><b>87%</b><span>da formação florestal do MapBiomas também é mata no nosso mapa. A diferença está nas bordas e nas faixas estreitas</span></div>
+        </div>
         <div class="split reveal" style="align-items:start;margin-top:48px">
           <div class="prose">
             <h3 class="h3--plain" style="margin-bottom:12px">Por que o pixel de 30&nbsp;m perde café</h3>
-            <p>Nesta latitude, um pixel do MapBiomas cobre cerca de 830&nbsp;m² e recebe uma classe só. No Sul de Minas, os talhões são pequenos e são cortados por carreadores, estradas, sedes e árvores. Muitos pixels de 30&nbsp;m misturam café com outra coisa, e o café fica sem pixel próprio.</p>
+            <p>Um pixel do MapBiomas tem cerca de 30&nbsp;m de lado e recebe uma classe só; no mesmo espaço, o nosso mapa tem 225 pixels, cada um com a sua. No Sul de Minas, os talhões são pequenos e são cortados por carreadores, estradas, sedes e árvores. Muitos pixels de 30&nbsp;m misturam café com outra coisa, e o café fica sem pixel próprio.</p>
             <p>O MapBiomas também põe 4.160&nbsp;ha do município, 14,5% da área, em <strong>mosaico de usos</strong>: pixels em que, a 30&nbsp;m, não dá para separar lavoura de pasto. No mapa de 2&nbsp;m, cada pedaço dessas áreas recebe a sua própria classe.</p>
           </div>
           <div class="prose">
@@ -266,7 +355,7 @@
             <p>Outra parte é eucalipto: o MapBiomas o separa como silvicultura (224&nbsp;ha), e o nosso mapa ainda não.</p>
           </div>
         </div>
-        <p class="note">O IBGE informa a área destinada à colheita, sem o café em formação, que ainda não produz; por isso, um mapa da área plantada tende a ficar um pouco acima dele. A PAM é uma estimativa que o IBGE faz para cada município com informações locais, e não um mapa. O nosso mapa é de 2026; o MapBiomas e o IBGE vão até 2025, o último ano publicado. Fontes: <a href="https://sidra.ibge.gov.br/tabela/1613" target="_blank" rel="noopener">IBGE, Produção Agrícola Municipal, tabela 1613</a> e <a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/" target="_blank" rel="noopener">MapBiomas Brasil, Coleção 11, estatísticas de cobertura por município</a>.</p>
+        <p class="note">O IBGE informa a área destinada à colheita, sem o café em formação, que ainda não produz; por isso, um mapa da área plantada tende a ficar um pouco acima dele. A PAM é uma estimativa que o IBGE faz para cada município com informações locais, e não um mapa. O nosso mapa é de 2026; o MapBiomas e o IBGE vão até 2025, o último ano publicado. O cruzamento pixel a pixel usa o recorte do MapBiomas 2025 exportado do Google Earth Engine em pixels de 30&nbsp;m (projeção UTM, sem mudança de classe nem de resolução); dentro do município, ele soma 3.429&nbsp;ha de café, 0,2% acima da estatística oficial. O cruzamento usa o nosso mapa sem a correção da conferência às cegas, de modo que parte da diferença é erro do nosso próprio mapa. Fontes: <a href="https://sidra.ibge.gov.br/tabela/1613" target="_blank" rel="noopener">IBGE, Produção Agrícola Municipal, tabela 1613</a> e <a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/" target="_blank" rel="noopener">MapBiomas Brasil, Coleção 11, estatísticas de cobertura por município</a>.</p>
       </div>
     </section>
 
@@ -430,5 +519,7 @@
   <a class="wa-float" href="https://wa.me/5534992332660?text=Ol%C3%A1%2C%20GD%20Agrotech!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
   <script src="../assets/js/gd.js?v=20261226" defer></script>
+  <script src="../assets/vendor/leaflet/leaflet.js" defer></script>
+  <script src="../assets/js/mapa-comparacao.js?v=20261228" defer></script>
 </body>
 </html>
