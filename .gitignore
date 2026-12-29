@@ -1,14 +1,8 @@
 # Sistema
 .DS_Store
 
-# Imagens antigas que o site não usa mais (ficam só no computador)
-/topo_site.jpg
-/slider_rgb.jpg
-/slider_nir.jpg
-/case_topografia.jpg
-/sobre_drone.jpg
-/icon.png
-/promo_video/
-
-# Vídeo original (175 MB, acima do limite do GitHub): o site usa assets/video/gd_agrotech_promo.mp4
-/video_final_promo_gd_agrotec_mapeamento.mp4
+# Originais (vídeos brutos, masters e imagens antigas) ficam no HD externo,
+# em GD_Agrotec/Site_originais/, e nunca entram no repositório.
+/*.mp4
+/*.jpg
+/*.png
