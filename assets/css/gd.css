@@ -118,7 +118,7 @@ strong { font-weight: 600; }
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center;
   color: var(--pale); background: var(--navy); overflow: hidden; isolation: isolate; }
 .hero__bg { position: absolute; inset: 0; z-index: -2; }
-.hero__bg img { width: 100%; height: 100%; object-fit: cover; }
+.hero__bg img, .hero__bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1;
   background:
     linear-gradient(100deg, rgba(0, 27, 34, .94) 0%, rgba(0, 41, 51, .82) 42%, rgba(0, 41, 51, .35) 100%),
@@ -391,8 +391,6 @@ details.table-view summary { cursor: pointer; font-size: 14px; color: var(--gree
   .cards-2, .more-cases { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .values { grid-template-columns: 1fr; }
-  .hero__strip ul { grid-template-columns: repeat(2, 1fr); gap: 14px 20px; }
-  .hero__content { padding-bottom: 190px; }
   .case-meta { grid-template-columns: repeat(2, 1fr); }
   .case-meta div:nth-child(3) { padding-left: 0; border-left: 0; }
   .order-first-sm { order: -1; }
@@ -406,7 +404,6 @@ details.table-view summary { cursor: pointer; font-size: 14px; color: var(--gree
   .brand img.word { height: 12px; }
   .brand img.mark { width: 34px; height: 34px; }
   .compare { aspect-ratio: 4 / 3; }
-  .hero__strip b { font-size: 19px; }
   .frame::before, .frame::after { display: none; }
 }
 
@@ -537,8 +534,29 @@ details.table-view summary { cursor: pointer; font-size: 14px; color: var(--gree
 .video-wrap { max-width: 980px; margin: 0 auto; }
 .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: var(--navy-deep); box-shadow: var(--shadow); }
 .video-frame video { width: 100%; height: 100%; display: block; object-fit: cover; background: var(--navy-deep); }
-/* hero sem a faixa de números */
-@media (max-width: 900px) { .hero__content { padding-bottom: 80px; } }
+/* hero: faixa "o que fazemos" com os cinco verbos, cada um leva à sua seção */
+.hero__content { padding-bottom: 150px; }
+.hero__strip ul { grid-template-columns: repeat(5, 1fr); gap: 0; padding: 0; }
+.hero__strip li { border-left: 1px solid var(--line-on-navy); }
+.hero__strip li:first-child { border-left: 0; }
+.hero__strip a { display: block; padding: 18px 20px 20px; color: var(--muted-on-navy); text-decoration: none; transition: background .25s ease, color .25s ease; }
+.hero__strip li:first-child a { padding-left: 0; }
+.hero__strip b { font-size: 19px; margin-bottom: 4px; transition: color .25s ease; }
+.hero__strip a:hover, .hero__strip a:focus-visible { color: var(--pale); }
+.hero__strip a:hover b, .hero__strip a:focus-visible b { color: var(--green); }
+@media (max-width: 900px) {
+  .hero { flex-direction: column; align-items: stretch; }
+  .hero > .container { margin-block: auto; }
+  .hero__content { padding-bottom: 48px; }
+  .hero__strip { position: relative; }
+  .hero__strip ul { grid-template-columns: repeat(2, 1fr); gap: 0; }
+  .hero__strip li, .hero__strip li:first-child { border-left: 0; border-top: 1px solid var(--line-on-navy); }
+  .hero__strip li:nth-child(-n+2) { border-top: 0; }
+  .hero__strip li:last-child { grid-column: 1 / -1; }
+  .hero__strip a, .hero__strip li:first-child a { padding: 14px 0; }
+  .hero__strip b { font-size: 17px; }
+}
+.legend i.grad--termico { background: linear-gradient(90deg, #120838, #4b1590, #a42487, #e8552c, #f9c74f, #fff4c4); }
 /* foto e vídeo aéreo: vídeos cinematográficos e setor imobiliário */
 .media-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
 .media-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column;
@@ -590,7 +608,6 @@ details.table-view summary { cursor: pointer; font-size: 14px; color: var(--gree
 .media-feature ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
 .media-feature li { font-size: 14.5px; color: var(--pale); padding-left: 16px; position: relative; }
 .media-feature li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 1px; background: var(--green); }
-.media-feature p.media-feature__nota { font-size: 13px; line-height: 1.5; color: var(--muted-on-navy); padding-left: 12px; border-left: 2px solid rgba(255, 196, 64, .7); }
 .media-feature .btn { align-self: flex-start; margin-top: auto; }
 .media-feature .btn svg { width: 18px; height: 18px; }
 /* filme em 2,39:1: o recorte tira as faixas pretas do letterbox */
