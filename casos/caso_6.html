@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Caso 06 · Rede elétrica de um bairro projetada sobre a nuvem de pontos | GD Agrotech</title>
-  <meta name="description" content="Anteprojeto de rede elétrica sobre o levantamento por drone de um bairro: 90 postes alinhados junto ao meio-fio, 8 transformadores, rede primária e secundária, ramais e iluminação para um bairro de 8,4 ha, com ruas e calçadas mapeadas pelo SAM 3.1 e cada vão conferido contra o terreno, as copas e as fachadas na nuvem de pontos do drone.">
+  <meta name="description" content="Anteprojeto de rede elétrica sobre o levantamento por drone de um bairro de 8,4 ha: 76 postes em linha reta junto ao meio-fio, 5 transformadores, rede primária compacta, secundária, ramais e iluminação, com ruas e calçadas mapeadas pelo SAM 3.1, premissas das normas da Cemig e cada vão conferido contra o terreno, as copas e as fachadas na nuvem de pontos.">
   <meta name="theme-color" content="#002933">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Caso 06 · Rede elétrica de um bairro projetada sobre a nuvem de pontos | GD Agrotech">
-  <meta property="og:description" content="Anteprojeto de rede elétrica sobre o levantamento por drone de um bairro: 90 postes alinhados junto ao meio-fio, 8 transformadores, rede primária e secundária, ramais e iluminação para um bairro de 8,4 ha, com ruas e calçadas mapeadas pelo SAM 3.1 e cada vão conferido contra o terreno, as copas e as fachadas na nuvem de pontos do drone.">
+  <meta property="og:description" content="Anteprojeto de rede elétrica sobre o levantamento por drone de um bairro de 8,4 ha: 76 postes em linha reta junto ao meio-fio, 5 transformadores, rede primária compacta, secundária, ramais e iluminação, com ruas e calçadas mapeadas pelo SAM 3.1, premissas das normas da Cemig e cada vão conferido contra o terreno, as copas e as fachadas na nuvem de pontos.">
   <link rel="icon" type="image/svg+xml" href="../assets/brand/gd-mark.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/favicon-48.png">
   <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
@@ -21,7 +21,10 @@
     .split--wide-l { grid-template-columns: 5fr 7fr; }
     #perfil .points-table thead th { text-transform: none; letter-spacing: .04em; font-size: 13px; }
     @media (max-width: 900px) { .split--wide-l { grid-template-columns: 1fr; } }
-    @media (max-width: 640px) { #zonas .points-table th { grid-row: span 5; } #perfil .points-table th { grid-row: span 4; } }
+    @media (max-width: 640px) { #zonas .points-table th { grid-row: span 6; } #perfil .points-table th { grid-row: span 4; } }
+    .nw { white-space: nowrap; }
+    .fonte { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 12px; line-height: 1.45; color: var(--muted); }
+    #zonas .points-table thead th { letter-spacing: .06em; }
     @media (max-width: 640px) {
       #interferencias .data-table { font-size: 13px; }
       #interferencias .data-table th, #interferencias .data-table td { padding: 8px 5px; }
@@ -56,17 +59,17 @@
   <main id="conteudo">
     <!-- ============ HERO DO CASE ============ -->
     <section class="case-hero grid-bg">
-      <div class="hero__bg"><img src="img/caso6/capa.jpg?v=20261227" alt="" fetchpriority="high"></div>
+      <div class="hero__bg"><img src="img/caso6/capa.jpg?v=20261230" alt="" fetchpriority="high"></div>
       <div class="container">
         <nav class="crumbs" aria-label="Você está em"><a href="../index.html">Início</a><span>/</span><a href="../index.html#cases">Cases</a><span>/</span>Caso 06</nav>
         <span class="eyebrow">Caso 06 · Engenharia elétrica · anteprojeto de rede urbana</span>
         <h1 class="h1">A rede elétrica de um bairro, <em>projetada sobre a nuvem de pontos</em></h1>
-        <p class="lead">Com o mesmo voo do cadastro urbano, fizemos o anteprojeto completo da rede de distribuição de um bairro de 8,4 ha. O SAM 3.1 mapeou o leito das ruas e as calçadas no ortomosaico, e os postes seguem em linha reta junto ao meio-fio, sem entrar em lotes e quintais. Os transformadores foram dimensionados pela carga de cada imóvel, com rede primária e secundária, ramais e iluminação. Cada vão foi conferido contra o terreno, as copas e as fachadas medidas em 3D.</p>
+        <p class="lead">Com o mesmo voo do cadastro urbano, fizemos o anteprojeto da rede de distribuição de um bairro de 8,4 ha. O SAM 3.1 mapeou o leito, o meio-fio e as calçadas no ortomosaico de 5 cm, e os postes seguem em linha reta junto ao meio-fio, com um poste por esquina e rede em todas as ruas. Demanda, transformadores, cabos, queda de tensão, alturas, flechas e estruturas seguem as normas de distribuição da Cemig, e cada vão foi conferido contra o terreno, as copas e as fachadas medidas em 3D.</p>
         <dl class="case-meta">
           <div><dt>Serviço</dt><dd>Anteprojeto de rede de distribuição urbana sobre levantamento por drone</dd></div>
-          <div><dt>Base</dt><dd>Nuvem de 195 milhões de pontos classificada, mapa temático do SAM 3.1 e o cadastro de telhados do caso 03</dd></div>
+          <div><dt>Base</dt><dd>Nuvem de 195 milhões de pontos classificada, ortomosaico de 5 cm segmentado pelo SAM 3.1 e o cadastro de telhados do caso 03</dd></div>
           <div><dt>Área</dt><dd>8,4 ha, 328 edificações e 1,9 km de ruas</dd></div>
-          <div><dt>Entrega</dt><dd>Planta, perfil, interferências, quantitativos e arquivos para CAD e SIG</dd></div>
+          <div><dt>Entrega</dt><dd>Planta, perfil, estruturas, interferências, quantitativos e arquivos para CAD e SIG</dd></div>
         </dl>
       </div>
     </section>
@@ -76,14 +79,14 @@
     <section class="section section--light" style="padding-top:40px;padding-bottom:64px" aria-label="Números do anteprojeto">
       <div class="container">
         <div class="stats reveal">
-          <div class="stat"><b>195 <small>mi</small></b><span>de pontos na nuvem classificada, a base de todo o projeto</span></div>
-          <div class="stat"><b>90</b><span>postes a 30 cm do meio-fio, em linha reta e com vãos de até 35 m</span></div>
-          <div class="stat"><b>8</b><span>transformadores, com 525 kVA para 426 kVA de demanda com reserva</span></div>
-          <div class="stat"><b>190</b><span>imóveis atendidos, cada ramal até o padrão de entrada na frente do lote</span></div>
-          <div class="stat"><b>697 <small>m</small></b><span>de rede primária compacta e 1,52 km de secundária multiplexada</span></div>
-          <div class="stat"><b>2,4%</b><span>de queda de tensão máxima na rede secundária, abaixo dos 4% adotados</span></div>
-          <div class="stat"><b>8,3 <small>m</small></b><span>de folga mínima da rede primária ao solo, com 6,0 m exigidos</span></div>
-          <div class="stat"><b>0</b><span>vãos da rede primária com copa no caminho; as 5 árvores da secundária vão para a poda</span></div>
+          <div class="stat"><b>5 <small>cm</small></b><span>de resolução no ortomosaico em que o SAM 3.1 separou leito, meio-fio e calçadas</span></div>
+          <div class="stat"><b>76</b><span>postes em linha reta junto ao meio-fio, um por esquina, com vãos de até 40 m</span></div>
+          <div class="stat"><b>5</b><span>transformadores, com 345 kVA para os 234 kVA de demanda da tabela da norma</span></div>
+          <div class="stat"><b>190</b><span>imóveis atendidos, com ramais de no máximo 23 m e nenhum sobre lote vizinho</span></div>
+          <div class="stat"><b>699 <small>m</small></b><span>de rede primária compacta e 1,93 km de secundária multiplexada</span></div>
+          <div class="stat"><b>3,7%</b><span>de queda de tensão máxima, já com o transformador; a norma admite 5%</span></div>
+          <div class="stat"><b>7,7 <small>m</small></b><span>de folga mínima da rede primária ao solo, com 6,0 m exigidos</span></div>
+          <div class="stat"><b>30</b><span>estruturas da primária, todas dentro das distâncias às fachadas da norma</span></div>
         </div>
       </div>
     </section>
@@ -97,7 +100,8 @@
         </div>
         <div class="reveal prose">
           <p>Uma rede urbana é mais que uma fila de postes. O projeto precisa saber onde está cada imóvel e quanto ele vai consumir, onde termina o leito da rua e começa a calçada, onde acaba a via pública e começam os lotes, quanto o terreno sobe e desce e em que poste cada transformador atende melhor a sua vizinhança. Em campo, juntar tudo isso leva semanas de trena, estação total e caderneta.</p>
-          <p>Aqui partimos do mesmo voo do <a href="caso_3.html">caso 03</a>, em que a IA mediu os 328 telhados do bairro. O projeto de fotogrametria desse voo guarda uma nuvem de 195 milhões de pontos, separada em solo, vegetação, edificações, veículos e estruturas. Sobre o ortomosaico do mesmo voo, o SAM 3.1 separou o leito das ruas, as calçadas, as árvores e os quintais. Assim, terreno, copas, fachadas e o limite da via pública entram no projeto com medidas reais, e cada decisão pode ser conferida em 3D antes de a equipe ir a campo.</p>
+          <p>Aqui partimos do mesmo voo do <a href="caso_3.html">caso 03</a>, em que a IA mediu os 328 telhados do bairro. O projeto de fotogrametria desse voo guarda uma nuvem de 195 milhões de pontos, separada em solo, vegetação, edificações, veículos e estruturas. Refizemos o ortomosaico em 5 cm e, sobre ele, o SAM 3.1 separou o leito das ruas, o meio-fio, as calçadas, as árvores e os quintais. Assim, terreno, copas, fachadas e o limite da via pública entram no projeto com medidas reais, e cada decisão pode ser conferida em 3D antes de a equipe ir a campo.</p>
+          <p>Cada premissa tem fonte. Demanda, transformadores, cabos, queda de tensão, alturas, flechas, afastamentos e estruturas seguem as normas de distribuição da Cemig, citadas item a item no <a href="#premissas">fim da página</a>, e o que é escolha nossa aparece marcado como adotado.</p>
         </div>
       </div>
     </section>
@@ -112,16 +116,16 @@
             <p>A nuvem classificada e o ortomosaico viram uma grade de 20 cm com o que o projeto precisa saber sobre o bairro.</p>
           </div>
           <ul class="checks">
-            <li><span><strong>Mapa temático:</strong> o SAM 3.1 segmentou o ortomosaico em leito da rua, calçada, árvore, gramado, solo exposto, piscina e veículo, em blocos sobrepostos de 10 cm por pixel. Os telhados vêm do caso 03.</span></li>
-            <li><span><strong>Terreno:</strong> o chão sem casas e árvores, com curvas de 1 m. São 18,6 m de desnível dentro da área e ruas com até 11,5% de declividade.</span></li>
+            <li><span><strong>Mapa temático:</strong> o SAM 3.1 segmentou o ortomosaico em leito da rua, meio-fio, calçada, árvore, gramado, solo exposto, piscina e veículo, em blocos sobrepostos de 5 e 10 cm por pixel. Os telhados vêm do caso 03.</span></li>
+            <li><span><strong>Terreno:</strong> o chão sem casas e árvores, com curvas de 1 m. São 18,6 m de desnível dentro da área e ruas com até 12% de declividade.</span></li>
             <li><span><strong>Copas:</strong> 493 copas separadas uma a uma, cada uma com a sua altura.</span></li>
-            <li><span><strong>Via pública e eixos:</strong> 1,56 ha de leito e 2,26 ha de via pública, de um alinhamento de lotes ao outro, com 1,9 km de eixos retos centrados entre os meios-fios.</span></li>
+            <li><span><strong>Leito, calçadas e quadras:</strong> em cada trecho reto, os dois meios-fios foram ajustados como retas paralelas sobre as bordas do leito, descartando carros, garagens e sombras. O eixo fica no meio, e os cruzamentos saem do encontro das retas. São 1,74 ha de leito, 0,59 ha de calçadas, 13 quadras e 1,9 km de eixos.</span></li>
           </ul>
         </div>
         <div class="reveal">
           <figure class="figure">
-            <div class="frame shadow" style="background:#fff"><a href="img/caso6/camadas.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir as camadas em tamanho real"><img src="img/caso6/camadas.jpg?v=20261227" alt="Quatro mapas do bairro: o mapa temático do SAM 3.1 com leito, calçadas, árvores, gramados e telhados; o modelo de terreno com relevo sombreado e curvas de 1 m; a altura das copas; e a via pública com o leito, as calçadas e os eixos das ruas" width="2046" height="2396" loading="lazy"></a></div>
-            <figcaption><b>As camadas do bairro.</b> Grade de 20 cm. O mapa temático é a segmentação do SAM 3.1 sobre o ortomosaico; terreno e copas vêm da nuvem. Cotas relativas ao ponto mais baixo da área; coordenadas omitidas. Toque na imagem para abrir em tamanho real.</figcaption>
+            <div class="frame shadow" style="background:#fff"><a href="img/caso6/camadas.jpg?v=20261230" target="_blank" rel="noopener" aria-label="Abrir as camadas em tamanho real"><img src="img/caso6/camadas.jpg?v=20261230" alt="Quatro mapas do bairro: o mapa temático do SAM 3.1 com leito, calçadas, árvores, gramados e telhados; o modelo de terreno com relevo sombreado e curvas de 1 m; a altura das copas; e o leito, as calçadas, as quadras e os eixos das ruas" width="2044" height="2394" loading="lazy"></a></div>
+            <figcaption><b>As camadas do bairro.</b> Grade de 20 cm. O mapa temático é a segmentação do SAM 3.1 sobre o ortomosaico; terreno e copas vêm da nuvem; leito, calçadas e quadras saem das retas ajustadas aos meios-fios. Cotas relativas ao ponto mais baixo da área; coordenadas omitidas. Toque na imagem para abrir em tamanho real.</figcaption>
           </figure>
         </div>
       </div>
@@ -136,8 +140,8 @@
           <p class="lead">Postes, cabos e transformadores desenhados no mesmo espaço das casas e das árvores. É nessa vista que o projetista confere, vão a vão, se o cabo passa livre.</p>
         </div>
         <figure class="figure reveal">
-          <div class="frame shadow"><a href="img/caso6/capa.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir a vista 3D em tamanho real"><img src="img/caso6/capa.jpg?v=20261227" alt="Vista 3D oblíqua do bairro feita da nuvem de pontos, com telhados, árvores e ruas; a rede primária em laranja, a secundária em verde e os postes em branco ao longo das calçadas" width="1920" height="1080" loading="lazy"></a></div>
-          <figcaption><b>Vista 3D do anteprojeto.</b> Rede primária em laranja, secundária em verde, postes em branco e transformadores marcados com um ponto laranja. A imagem é a própria nuvem de pontos renderizada; para dar volume, as fachadas foram extrudadas dos contornos dos telhados do caso 03 até a altura medida, e o solo sem pontos foi preenchido com a cor do ortomosaico.</figcaption>
+          <div class="frame shadow"><a href="img/caso6/capa.jpg?v=20261230" target="_blank" rel="noopener" aria-label="Abrir a vista 3D em tamanho real"><img src="img/caso6/capa.jpg?v=20261230" alt="Vista 3D oblíqua do bairro feita da nuvem de pontos, com telhados, árvores e ruas; a rede primária em laranja, a secundária em verde e os postes em branco ao longo das calçadas" width="1920" height="1080" loading="lazy"></a></div>
+          <figcaption><b>Vista 3D do anteprojeto.</b> Rede primária em laranja, secundária em verde, postes em branco e transformadores marcados em laranja. A imagem é a própria nuvem de pontos renderizada; para dar volume, as fachadas foram extrudadas dos contornos dos telhados do caso 03 até a altura medida, e o solo sem pontos foi preenchido com a cor do ortomosaico.</figcaption>
         </figure>
       </div>
     </section>
@@ -149,20 +153,20 @@
           <span class="eyebrow">Planta da rede</span>
           <h2 class="h2">Postes junto ao meio-fio, <em>em linha reta</em></h2>
           <div class="prose" style="margin-top:18px">
-            <p>O meio-fio de cada trecho reto foi medido em cortes transversais sobre o leito mapeado pelo SAM 3.1. Os postes ficam numa linha reta a 30 cm do meio-fio, com espaçamento igual dentro de cada quadra. Nas esquinas, um único poste fica no encontro das duas calçadas e atende as duas ruas.</p>
-            <p>Em cada rua, os postes vão do lado com mais imóveis, para encurtar os ramais. A rede não desvia das árvores: onde uma copa fica no caminho, ela entra na lista de poda. Cabos e ramais foram conferidos contra o limite da via pública para não cruzar lotes e quintais. Os vãos têm 18,9 m em média e no máximo 35,3 m.</p>
+            <p>Os postes ficam numa linha reta a 0,35 m do meio-fio, ou a 0,50 m nas calçadas de 2,5 m ou mais, como pede a norma de locação, com vãos iguais em cada face de quadra. Em cada esquina, um único poste fica no encontro das duas calçadas e atende as duas ruas. Ruas que seguem retas através de um cruzamento formam uma só linha, sempre do mesmo lado.</p>
+            <p>Para bairros novos, a norma recomenda a rede do lado oeste nas ruas norte-sul e do lado norte nas leste-oeste, longe de árvores grandes e do lado oposto ao de praças e igrejas. Num bairro já construído, a linha vai do lado com mais imóveis de frente, que encurta os ramais, com peso contra copas e calçadas estreitas, e a recomendação da norma desempata. São 12 linhas, ligadas em todos os cruzamentos e cobrindo todas as ruas da área, com 84 vãos de 23 m em média e no máximo 39,9 m.</p>
           </div>
           <ul class="checks">
-            <li><span><strong>Rede primária:</strong> 697 m de cabo compacto de 15 kV, do ponto de conexão aos 8 transformadores.</span></li>
-            <li><span><strong>Rede secundária:</strong> 1,52 km de cabo multiplexado, 70 mm² nos troncos mais carregados e 35 mm² nas pontas.</span></li>
-            <li><span><strong>Ramais:</strong> 190 ligações com 9,9 m em média, do poste ao padrão de entrada na frente do lote. Em 51 imóveis recuados ou de fundos, o trecho dali até a casa é do consumidor.</span></li>
-            <li><span><strong>Iluminação:</strong> 60 luminárias LED, de 100 W nas vias principais e de 60 W nas demais.</span></li>
+            <li><span><strong>Rede primária:</strong> 699 m de cabo compacto de 15 kV, do ponto de conexão aos 5 transformadores.</span></li>
+            <li><span><strong>Rede secundária:</strong> 1,93 km de cabo multiplexado, de 70 mm², o mínimo da norma para loteamentos, e de 120 mm² nos troncos dos transformadores de 75 kVA. Em 13 vãos a secundária fica aberta, separando os circuitos.</span></li>
+            <li><span><strong>Ramais:</strong> 190 ligações com 10,2 m em média e no máximo 23,2 m, do poste ao padrão de entrada no limite do lote. Nenhum passa sobre lote vizinho; 57 cruzam a rua.</span></li>
+            <li><span><strong>Iluminação:</strong> 76 luminárias LED, uma por poste, com o braço 1,0 m abaixo da secundária. A potência sai do projeto luminotécnico.</span></li>
           </ul>
         </div>
         <div class="reveal">
           <figure class="figure">
-            <div class="frame shadow" style="background:#fff"><a href="img/caso6/rede.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir a planta da rede em tamanho real"><img src="img/caso6/rede.jpg?v=20261227" alt="Planta do anteprojeto sobre o ortomosaico clareado: rede primária em laranja, rede secundária em verde com traço mais grosso nos trechos de 70 mm², ramais em cinza até a frente de cada lote, postes numerados, luminárias em amarelo, oito transformadores identificados e o ponto de conexão em losango" width="2200" height="2288" loading="lazy"></a></div>
-            <figcaption><b>Planta do anteprojeto.</b> Ponto de conexão adotado numa das extremidades do bairro. Coordenadas omitidas. Toque na imagem para abrir em tamanho real.</figcaption>
+            <div class="frame shadow" style="background:#fff"><a href="img/caso6/rede.jpg?v=20261230" target="_blank" rel="noopener" aria-label="Abrir a planta da rede em tamanho real"><img src="img/caso6/rede.jpg?v=20261230" alt="Planta do anteprojeto sobre o ortomosaico clareado: rede primária em laranja, rede secundária em verde com traço mais grosso nos troncos de 120 mm², vãos com seccionamento tracejados, ramais em cinza até a frente de cada lote, postes, luminárias em amarelo, cinco transformadores identificados e o ponto de conexão em losango" width="2200" height="2288" loading="lazy"></a></div>
+            <figcaption><b>Planta do anteprojeto.</b> Ponto de conexão hipotético numa das extremidades do bairro, a confirmar com a distribuidora. Coordenadas omitidas. Toque na imagem para abrir em tamanho real.</figcaption>
           </figure>
         </div>
       </div>
@@ -173,31 +177,29 @@
       <div class="container split split--wide-r" style="align-items:start">
         <div class="reveal">
           <figure class="figure">
-            <div class="frame shadow" style="background:#fff"><a href="img/caso6/zonas.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir as zonas dos transformadores em tamanho real"><img src="img/caso6/zonas.jpg?v=20261227" alt="Mapa do bairro com os imóveis coloridos pela área de atendimento de cada um dos oito transformadores, com rótulos de potência, uso e queda de tensão máxima" width="2200" height="2288" loading="lazy"></a></div>
-            <figcaption><b>Zonas de atendimento.</b> Cada cor é a área de um transformador. Os rótulos dão a potência, o uso e a maior queda de tensão da zona.</figcaption>
+            <div class="frame shadow" style="background:#fff"><a href="img/caso6/zonas.jpg?v=20261230" target="_blank" rel="noopener" aria-label="Abrir as zonas dos transformadores em tamanho real"><img src="img/caso6/zonas.jpg?v=20261230" alt="Mapa do bairro com os imóveis coloridos pela área de atendimento de cada um dos cinco transformadores, com rótulos de potência, uso e queda de tensão máxima" width="2200" height="2288" loading="lazy"></a></div>
+            <figcaption><b>Zonas de atendimento.</b> Cada cor é a área de um transformador. Os rótulos dão a potência, o uso e a maior queda de tensão na secundária da zona; o tracejado marca os vãos com a secundária aberta entre circuitos.</figcaption>
           </figure>
         </div>
         <div class="reveal">
           <span class="eyebrow">Transformadores</span>
           <h2 class="h2">Cada transformador <em>na medida da vizinhança</em></h2>
           <div class="prose" style="margin-top:18px">
-            <p>A carga de cada imóvel foi estimada pela área construída medida no caso 03, com 20% de reserva para crescimento. Os transformadores ficam nos postes que deixam a rede mais curta até as cargas, sem passar da potência de cada um. A bitola do cabo foi escolhida trecho a trecho, pela carga e pela queda de tensão.</p>
+            <p>A demanda segue a tabela da norma para loteamentos: 1,0 kVA por lote de até 400 m², 1,5 kVA de 400 a 600 m² e 2,0 kVA acima disso. O lote de cada imóvel foi estimado dividindo a quadra entre as edificações, com mediana de 200 m², e 4 imóveis grandes entram como carga especial, pela área construída. São 234 kVA no bairro.</p>
+            <p>Os transformadores são trifásicos de 45 e 75 kVA, como a norma indica para loteamentos residenciais. Ficam perto do centro de carga e nunca em poste de esquina ou de ângulo, com até 80% de carregamento inicial, no máximo 160 m até o último poste e queda de tensão dentro do limite da norma. O projeto usa o menor número de transformadores que atende a todos esses limites.</p>
           </div>
           <table class="attr-table points-table" style="margin-top:24px">
             <caption class="sr-only">Transformadores do anteprojeto</caption>
-            <thead><tr><th scope="col">Trafo</th><th scope="col">Potência</th><th scope="col">Carga</th><th scope="col">Uso</th><th scope="col">Imóveis</th><th scope="col">Queda máx.</th></tr></thead>
+            <thead><tr><th scope="col">Trafo</th><th scope="col">Potência</th><th scope="col">Carga</th><th scope="col">Uso</th><th scope="col">Imóveis</th><th scope="col">Extensão</th><th scope="col">Queda na rede</th></tr></thead>
             <tbody>
-              <tr><th scope="row">T1</th><td data-label="Potência">75 kVA</td><td data-label="Carga">71,4 kVA</td><td data-label="Uso">95%</td><td data-label="Imóveis">32</td><td data-label="Queda máx.">1,9%</td></tr>
-              <tr><th scope="row">T2</th><td data-label="Potência">75 kVA</td><td data-label="Carga">49,2 kVA</td><td data-label="Uso">66%</td><td data-label="Imóveis">22</td><td data-label="Queda máx.">1,4%</td></tr>
-              <tr><th scope="row">T3</th><td data-label="Potência">75 kVA</td><td data-label="Carga">49,5 kVA</td><td data-label="Uso">66%</td><td data-label="Imóveis">18</td><td data-label="Queda máx.">2,4%</td></tr>
-              <tr><th scope="row">T4</th><td data-label="Potência">30 kVA</td><td data-label="Carga">23,3 kVA</td><td data-label="Uso">78%</td><td data-label="Imóveis">11</td><td data-label="Queda máx.">0,8%</td></tr>
-              <tr><th scope="row">T5</th><td data-label="Potência">75 kVA</td><td data-label="Carga">71,0 kVA</td><td data-label="Uso">95%</td><td data-label="Imóveis">33</td><td data-label="Queda máx.">2,2%</td></tr>
-              <tr><th scope="row">T6</th><td data-label="Potência">75 kVA</td><td data-label="Carga">61,4 kVA</td><td data-label="Uso">82%</td><td data-label="Imóveis">31</td><td data-label="Queda máx.">1,8%</td></tr>
-              <tr><th scope="row">T7</th><td data-label="Potência">75 kVA</td><td data-label="Carga">55,8 kVA</td><td data-label="Uso">74%</td><td data-label="Imóveis">24</td><td data-label="Queda máx.">2,2%</td></tr>
-              <tr><th scope="row">T8</th><td data-label="Potência">45 kVA</td><td data-label="Carga">44,6 kVA</td><td data-label="Uso">99%</td><td data-label="Imóveis">19</td><td data-label="Queda máx.">1,5%</td></tr>
+              <tr><th scope="row">T1</th><td data-label="Potência">75 kVA</td><td data-label="Carga">56,8 kVA</td><td data-label="Uso">76%</td><td data-label="Imóveis">50</td><td data-label="Extensão">155 m</td><td data-label="Queda na rede">1,7%</td></tr>
+              <tr><th scope="row">T2</th><td data-label="Potência">45 kVA</td><td data-label="Carga">35,5 kVA</td><td data-label="Uso">79%</td><td data-label="Imóveis">30</td><td data-label="Extensão">128 m</td><td data-label="Queda na rede">1,2%</td></tr>
+              <tr><th scope="row">T3</th><td data-label="Potência">75 kVA</td><td data-label="Carga">39,5 kVA</td><td data-label="Uso">53%</td><td data-label="Imóveis">26</td><td data-label="Extensão">98 m</td><td data-label="Queda na rede">1,1%</td></tr>
+              <tr><th scope="row">T4</th><td data-label="Potência">75 kVA</td><td data-label="Carga">46,5 kVA</td><td data-label="Uso">62%</td><td data-label="Imóveis">35</td><td data-label="Extensão">142 m</td><td data-label="Queda na rede">1,4%</td></tr>
+              <tr><th scope="row">T5</th><td data-label="Potência">75 kVA</td><td data-label="Carga">56,0 kVA</td><td data-label="Uso">75%</td><td data-label="Imóveis">49</td><td data-label="Extensão">115 m</td><td data-label="Queda na rede">1,3%</td></tr>
             </tbody>
           </table>
-          <p class="small muted" style="margin-top:14px">A carga já inclui a reserva de 20%. Queda de tensão na rede secundária, do transformador ao poste mais distante, com limite de 4% adotado.</p>
+          <p class="small muted" style="margin-top:14px">Extensão: do transformador ao último poste do circuito. Queda de tensão na secundária, do transformador ao poste mais distante. Somados os 2% que a norma atribui ao transformador quando ele não é calculado, a maior queda é de 3,7%, abaixo do limite de 5% da norma.</p>
         </div>
       </div>
     </section>
@@ -208,29 +210,29 @@
         <div class="section__head reveal">
           <span class="eyebrow">Perfil da rede primária</span>
           <h2 class="h2">Do ponto de conexão ao último transformador, <em>vão a vão</em></h2>
-          <p class="lead">O tronco da rede primária tem 25 postes e 469 m. O perfil mostra o terreno, as casas e as copas ao longo do traçado, os postes com a altura real e o cabo com a flecha de cada vão. A folga mínima ao solo é de 8,3 m, com 6,0 m exigidos.</p>
+          <p class="lead">O tronco da rede primária tem 29 postes e 666 m. O perfil mostra o terreno, as casas e as copas ao longo do traçado, os postes com a altura real e os cabos com a flecha de cada vão, tirada das tabelas da norma. A folga mínima ao solo é de 7,7 m na primária, com 6,0 m exigidos, e de 6,2 m na secundária deste trecho, com 5,5 m exigidos.</p>
         </div>
         <figure class="figure reveal">
-          <div class="frame shadow" style="background:#fff"><a href="img/caso6/perfil.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir o perfil em tamanho real"><img src="img/caso6/perfil.jpg?v=20261227" alt="Perfil longitudinal do tronco da rede primária em duas faixas: terreno, casas e copas ao longo do traçado, 25 postes numerados, o cabo primário em laranja e o secundário em verde com a flecha de cada vão, e a folga mínima ao solo indicada" width="2400" height="1420" loading="lazy"></a></div>
-          <figcaption>Exagero vertical de 2,2 vezes. O perfil foi dividido em duas faixas na mesma escala. Cotas relativas.</figcaption>
+          <div class="frame shadow" style="background:#fff"><a href="img/caso6/perfil.jpg?v=20261230" target="_blank" rel="noopener" aria-label="Abrir o perfil em tamanho real"><img src="img/caso6/perfil.jpg?v=20261230" alt="Perfil longitudinal do tronco da rede primária em duas faixas: terreno, casas e copas ao longo do traçado, 29 postes numerados, o cabo primário em laranja e o secundário em verde com a flecha de cada vão, e os transformadores marcados" width="2400" height="1420" loading="lazy"></a></div>
+          <figcaption>Exagero vertical de 3,2 vezes, com o perfil dividido em duas faixas na mesma escala. A linha laranja tracejada marca os 6,0 m exigidos acima do solo. Copas a até 1 m do eixo da rede em verde-escuro e de 1 a 3 m em verde-claro. Cotas relativas.</figcaption>
         </figure>
         <div class="split reveal" style="margin-top:48px;align-items:start">
           <div class="prose">
             <h3 class="h3--plain">Altura e esforço <em>de cada poste</em></h3>
-            <p>Os postes de 11 m levam a rede primária e os transformadores; os de 9 m, só a secundária. O esforço de cada um segue a função na rede: 300 daN nos trechos retos, 600 daN em ângulos, derivações e transformadores e 1.000 daN nos fins de linha.</p>
-            <p>A folga ao solo foi calculada em toda a extensão de cada vão, com a flecha do cabo, e não só nos postes. A menor folga da rede secundária é de 6,3 m, com 5,5 m exigidos. Nenhum poste precisou ser alteado.</p>
+            <p>Todos os postes são de concreto de seção circular, o padrão da norma para redes novas. A altura padrão é de 11 m, o mínimo da norma; os postes de 9 e 10 m já saíram do padrão da distribuidora. Os 5 postes de transformador têm 12 m, como a norma pede para equipamentos, e o poste de chegada da primária também, para manter a secundária a 7,0 m do chão. O esforço segue a função: 300 daN nos trechos retos, 600 daN em esquinas, ângulos, derivações, fins de linha e transformadores e 1.000 daN na chegada da primária. O engastamento vai de 1,80 a 2,30 m, conforme o esforço.</p>
+            <p>A primária fica a 0,50 m do topo e a secundária 1,30 m abaixo dela, ou a 1,20 m do topo nos postes só de secundária, sempre a pelo menos 7,0 m do chão. As flechas vêm das tabelas da norma para o cabo compacto de 50 mm² e o multiplexado de 70 mm² a 50 °C: no máximo 0,69 m na primária e 1,04 m na secundária. A folga foi calculada em toda a extensão de cada vão, e não só nos postes. A menor folga da secundária em toda a rede é de 5,8 m.</p>
           </div>
           <div>
             <table class="attr-table points-table">
               <caption class="sr-only">Postes por altura e esforço</caption>
               <thead><tr><th scope="col">Altura</th><th scope="col">300 daN</th><th scope="col">600 daN</th><th scope="col">1.000 daN</th><th scope="col">Total</th></tr></thead>
               <tbody>
-                <tr><th scope="row">9 m</th><td data-label="300 daN">19</td><td data-label="600 daN">16</td><td data-label="1.000 daN">20</td><td data-label="Total">55</td></tr>
-                <tr><th scope="row">11 m</th><td data-label="300 daN">16</td><td data-label="600 daN">18</td><td data-label="1.000 daN">1</td><td data-label="Total">35</td></tr>
-                <tr><th scope="row">Total</th><td data-label="300 daN">35</td><td data-label="600 daN">34</td><td data-label="1.000 daN">21</td><td data-label="Total">90</td></tr>
+                <tr><th scope="row">11 m</th><td data-label="300 daN">24</td><td data-label="600 daN">46</td><td data-label="1.000 daN">0</td><td data-label="Total">70</td></tr>
+                <tr><th scope="row">12 m</th><td data-label="300 daN">0</td><td data-label="600 daN">5</td><td data-label="1.000 daN">1</td><td data-label="Total">6</td></tr>
+                <tr><th scope="row">Total</th><td data-label="300 daN">24</td><td data-label="600 daN">51</td><td data-label="1.000 daN">1</td><td data-label="Total">76</td></tr>
               </tbody>
             </table>
-            <p class="small muted" style="margin-top:14px">Estruturas: 35 de tangente, 14 de ângulo, 12 de derivação, 8 de transformador e 21 de fim de linha.</p>
+            <p class="small muted" style="margin-top:14px">Postes por função: 24 de tangente, 22 de esquina, 16 de derivação, 5 de ângulo, 5 de transformador e 4 de fim de linha. Estruturas da primária compacta pela deflexão: 11 CE1, 5 CE1S intercaladas, 4 CE2, 2 CE4, 1 CE3-CE3, 1 CE2.3 na derivação, 3 CE3 nos fins de rede e 3 CEJ2 nos transformadores passantes.</p>
           </div>
         </div>
       </div>
@@ -242,104 +244,153 @@
         <div class="section__head reveal">
           <span class="eyebrow">Interferências</span>
           <h2 class="h2">Copas e fachadas <em>conferidas na nuvem</em></h2>
-          <p class="lead">Em cada vão, um envelope em volta do cabo foi cruzado com os pontos de vegetação e de edificação: 1,0 m para a rede primária compacta e 0,5 m para a secundária. Como a rede segue o meio-fio sem desviar, as árvores no caminho viram poda: nenhum vão da rede primária tem copa no envelope, e na secundária cinco árvores vão para a lista de poda antes da obra.</p>
+          <p class="lead">Mesmo com o cabo coberto, a norma da rede compacta não admite contato permanente com a arborização. Em cada vão, um envelope em volta do cabo foi cruzado com os pontos de vegetação da nuvem: 1,0 m para a primária compacta e 0,5 m para a secundária. A rede segue o meio-fio sem desviar, e as copas no caminho vão para a lista de poda: 3 copas em 4 vãos da primária e 8 copas em 10 vãos da secundária.</p>
         </div>
         <figure class="figure reveal">
-          <div class="frame shadow" style="background:#fff"><a href="img/caso6/corte.jpg?v=20261227" target="_blank" rel="noopener" aria-label="Abrir o corte em tamanho real"><img src="img/caso6/corte.jpg?v=20261227" alt="Corte lateral do vão P79–P80 feito com os pontos da nuvem: casas, muros e uma árvore, os dois postes, o cabo secundário em verde com o envelope de 0,5 m sombreado, e os pontos da copa que entram no envelope destacados em laranja" width="2000" height="819" loading="lazy"></a></div>
-          <figcaption><b>Corte do vão P79–P80.</b> Rede secundária, 29,3 m. Pontos da nuvem até 3 m de cada lado do eixo, sem exagero vertical. Em laranja, a parte da copa de 9,1 m que entra no envelope de 0,5 m do cabo.</figcaption>
+          <div class="frame shadow" style="background:#fff"><a href="img/caso6/corte.jpg?v=20261230" target="_blank" rel="noopener" aria-label="Abrir o corte em tamanho real"><img src="img/caso6/corte.jpg?v=20261230" alt="Corte lateral do vão P38–P70 feito com os pontos da nuvem: telhados, o solo e uma árvore, os dois postes, o cabo secundário em verde com o envelope de 0,5 m sombreado e os pontos da copa que entram no envelope destacados em laranja" width="2000" height="925" loading="lazy"></a></div>
+          <figcaption><b>Corte do vão P38–P70.</b> Rede secundária, 28,3 m. Pontos da nuvem até 3 m de cada lado do eixo, sem exagero vertical. Em laranja, a parte da copa de 9,1 m que entra no envelope de 0,5 m do cabo.</figcaption>
         </figure>
         <div class="split reveal" style="margin-top:48px;align-items:start">
           <div>
-            <h3 class="h3--plain" style="color:var(--pale);margin-bottom:8px">Vãos da secundária com copa no envelope</h3>
+            <h3 class="h3--plain" style="color:var(--pale);margin-bottom:8px">Vãos com copa no envelope</h3>
             <div style="overflow-x:auto">
             <table class="data-table">
               <caption class="sr-only">Vãos com vegetação dentro do envelope do cabo</caption>
-              <thead><tr><th scope="col">Vão</th><th scope="col">Comprimento</th><th scope="col">Folga ao solo</th><th scope="col">Altura da copa</th></tr></thead>
+              <thead><tr><th scope="col">Vão</th><th scope="col">Rede</th><th scope="col">Comprimento</th><th scope="col">Folga ao solo</th><th scope="col">Altura da copa</th></tr></thead>
               <tbody>
-                <tr><td>P5–P6</td><td>29,5 m</td><td>6,6 m</td><td>7,7 m</td></tr>
-                <tr><td>P26–P86</td><td>13,6 m</td><td>6,9 m</td><td>8,7 m</td></tr>
-                <tr><td>P29–P88</td><td>13,0 m</td><td>6,9 m</td><td>16,9 m</td></tr>
-                <tr><td>P31–P88</td><td>16,0 m</td><td>7,0 m</td><td>16,9 m</td></tr>
-                <tr><td>P43–P64</td><td>35,3 m</td><td>6,4 m</td><td>6,3 m</td></tr>
-                <tr><td>P79–P80</td><td>29,3 m</td><td>6,5 m</td><td>9,1 m</td></tr>
+                <tr><td>P1–P5</td><td>primária</td><td>21,4 m</td><td>7,9 m</td><td>16,9 m</td></tr>
+                <tr><td>P1–P47</td><td>primária</td><td>19,9 m</td><td>8,1 m</td><td>16,9 m</td></tr>
+                <tr><td>P5–P52</td><td>primária</td><td>35,7 m</td><td>8,1 m</td><td>12,3 m</td></tr>
+                <tr><td>P27–P69</td><td>primária</td><td>26,4 m</td><td>8,1 m</td><td>10,1 m</td></tr>
+                <tr><td>P1–P20</td><td>secundária</td><td>12,0 m</td><td>7,0 m</td><td>16,9 m</td></tr>
+                <tr><td>P38–P70</td><td>secundária</td><td>28,3 m</td><td>7,3 m</td><td>9,1 m</td></tr>
+                <tr><td>P19–P57</td><td>secundária</td><td>39,9 m</td><td>6,7 m</td><td>8,7 m</td></tr>
+                <tr><td>P2–P3</td><td>secundária</td><td>10,8 m</td><td>7,3 m</td><td>8,0 m</td></tr>
+                <tr><td>P45–P75</td><td>secundária</td><td>33,9 m</td><td>7,0 m</td><td>7,5 m</td></tr>
+                <tr><td>P26–P64</td><td>secundária</td><td>22,1 m</td><td>7,2 m</td><td>7,2 m</td></tr>
+                <tr><td>P31–P67</td><td>secundária</td><td>21,5 m</td><td>7,3 m</td><td>7,1 m</td></tr>
+                <tr><td>P11–P71</td><td>secundária</td><td>34,3 m</td><td>6,5 m</td><td>6,6 m</td></tr>
               </tbody>
             </table>
             </div>
-            <p class="note" style="margin-top:18px">Altura da copa acima do solo, medida pela diferença entre a nuvem e o modelo de terreno. Os vãos P29–P88 e P31–P88 passam pela mesma árvore. Outros quatro vãos têm só galhos soltos no envelope, sem copa individualizada.</p>
+            <p class="note" style="margin-top:18px">Folga ao solo do cabo indicado; altura da copa acima do solo, pela diferença entre a nuvem e o modelo de terreno. Nos vãos P1–P5 e P1–P47, a secundária, que passa abaixo da primária, também cruza a copa de 16,9 m, a mesma do vão P1–P20. Na secundária do vão P27–P69 e em outros quatro vãos, só galhos soltos entram no envelope, sem copa individualizada.</p>
           </div>
           <div>
             <h3 class="h3--plain" style="color:var(--pale);margin-bottom:12px">Por que rede compacta</h3>
             <div class="prose">
-              <p>O cabo nu pede mais distância das árvores. Com o mesmo traçado, a comparação na nuvem mostra que a rede compacta dispensa a poda na rede primária.</p>
+              <p>O cabo nu pede mais distância das árvores. No mesmo traçado, a comparação na nuvem mostra que a rede compacta reduz de 5 para 3 as copas a podar na primária.</p>
             </div>
             <table class="data-table">
               <caption class="sr-only">Comparação entre cabo nu e rede compacta na rede primária</caption>
-              <thead><tr><th scope="col">Rede primária</th><th scope="col">Afastamento</th><th scope="col">Vãos com copa</th><th scope="col">Copas</th></tr></thead>
+              <thead><tr><th scope="col">Rede primária</th><th scope="col">Afastamento</th><th scope="col">Vãos com vegetação</th><th scope="col">Copas</th></tr></thead>
               <tbody>
-                <tr><td>Cabo nu</td><td>2,0 m</td><td>4</td><td>2</td></tr>
-                <tr><td>Compacta</td><td>1,0 m</td><td>0</td><td>0</td></tr>
+                <tr><td>Cabo nu</td><td>2,0 m</td><td>7</td><td>5</td></tr>
+                <tr><td>Compacta</td><td>1,0 m</td><td>5</td><td>3</td></tr>
               </tbody>
             </table>
             <h3 class="h3--plain" style="color:var(--pale);margin:36px 0 12px">O que fica para o projeto executivo</h3>
             <div class="prose">
-              <p>Em ruas de calçada estreita, a linha junto ao meio-fio passa perto das casas: em 11 vãos da rede primária, uma fachada ou um beiral com altura próxima à do cabo fica a menos de 1,5 m na horizontal. Nesses vãos, o executivo deve usar braço afastador ou confirmar o afastamento da rede compacta no padrão da concessionária.</p>
-              <p>Um vão de esquina corta 1,4 m do canto de um lote, três ramais encostam em lotes vizinhos e outros três passam de 30 m. Todos ficam marcados para a conferência em campo.</p>
+              <p>As 30 estruturas da primária atendem à tabela da norma que escolhe a estrutura pela distância entre a fachada e o meio-fio, sem precisar de braço afastador. Em um vão, uma fachada fica a menos de 1,5 m do cabo primário, sem os 3,0 m de afastamento vertical sobre o telhado. Se essa fachada tiver janela ou sacada voltada para a rede, o executivo confere a distância no local.</p>
+              <p>Ficam também para o executivo a poda das 10 copas, a confirmação do ponto de conexão com a distribuidora, o projeto luminotécnico, o levantamento das 4 cargas especiais e o detalhamento do aterramento.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ QUANTITATIVOS E PREMISSAS ============ -->
+    <!-- ============ QUANTITATIVOS ============ -->
     <section class="section section--light" id="quantitativos">
       <div class="container">
         <div class="section__head reveal">
-          <span class="eyebrow">Quantitativos e premissas</span>
+          <span class="eyebrow">Quantitativos</span>
           <h2 class="h2">A lista de materiais <em>sai do próprio projeto</em></h2>
-          <p class="lead">Como cada poste, vão e ramal está desenhado sobre medidas reais, os quantitativos saem prontos para o orçamento, junto com as premissas que os geraram.</p>
+          <p class="lead">Como cada poste, vão e ramal está desenhado sobre medidas reais, os quantitativos saem prontos para o orçamento.</p>
         </div>
         <div class="split" style="align-items:start">
           <div class="reveal">
-            <h3 class="h3--plain" style="margin-bottom:16px">Materiais</h3>
             <table class="attr-table">
-              <caption class="sr-only">Lista de materiais do anteprojeto</caption>
+              <caption class="sr-only">Lista de materiais do anteprojeto, parte 1</caption>
               <tbody>
-                <tr><th>Postes de 9 m</th><td>55 (19 de 300, 16 de 600 e 20 de 1.000 daN)</td></tr>
-                <tr><th>Postes de 11 m</th><td>35 (16 de 300, 18 de 600 e 1 de 1.000 daN)</td></tr>
-                <tr><th>Transformadores</th><td>6 de 75 kVA, 1 de 45 kVA e 1 de 30 kVA (525 kVA)</td></tr>
-                <tr><th>Cabo compacto 15 kV</th><td>697 m de 3×50 mm² com mensageiro</td></tr>
-                <tr><th>Multiplexado 70 mm²</th><td>260 m de 3×1×70 + 54,6 mm²</td></tr>
-                <tr><th>Multiplexado 35 mm²</th><td>1.258 m de 3×1×35 + 54,6 mm²</td></tr>
-                <tr><th>Ramais</th><td>190 ligações, 1.889 m no total</td></tr>
-                <tr><th>Luminárias LED</th><td>42 de 60 W e 18 de 100 W (4,3 kW)</td></tr>
-                <tr><th>Estruturas</th><td>35 tangentes, 14 de ângulo, 12 de derivação, 8 de transformador e 21 de fim de linha</td></tr>
-                <tr><th>Poda</th><td>5 árvores na rede secundária, com altura e posição</td></tr>
+                <tr><th>Postes de 11 m</th><td>70 de concreto circular: 24 de 300 daN e 46 de 600 daN</td></tr>
+                <tr><th>Postes de 12 m</th><td>6 de concreto circular: 5 de 600 daN, nos transformadores, e 1 de 1.000 daN, na chegada da primária</td></tr>
+                <tr><th>Transformadores</th><td>4 de 75 kVA e 1 de 45 kVA, trifásicos, 13,8 kV para 127/220 V (345 kVA)</td></tr>
+                <tr><th>Cabo compacto 15 kV</th><td>2.161 m de cabo coberto de 50 mm² (3 fases) e 720 m de mensageiro, para 699 m de rede</td></tr>
+                <tr><th>Multiplexado 120 mm²</th><td>160 m de 3×1×120 + 70 mm²</td></tr>
+                <tr><th>Multiplexado 70 mm²</th><td>1.829 m de 3×1×70 + 70 mm²</td></tr>
               </tbody>
             </table>
-            <p class="small muted" style="margin-top:14px">Comprimentos medidos no traçado, sem sobras de montagem.</p>
           </div>
           <div class="reveal">
-            <h3 class="h3--plain" style="margin-bottom:16px">Premissas adotadas</h3>
             <table class="attr-table">
-              <caption class="sr-only">Premissas de projeto adotadas no anteprojeto</caption>
+              <caption class="sr-only">Lista de materiais do anteprojeto, parte 2</caption>
               <tbody>
-                <tr><th>Mapa temático</th><td>SAM 3.1 sobre o ortomosaico de 10 cm: leito da rua, calçada, árvore, gramado, solo exposto, piscina e veículo</td></tr>
-                <tr><th>Posição dos postes</th><td>Linha reta a 30 cm do meio-fio, do lado da rua com mais imóveis, com vãos de até 35 m</td></tr>
-                <tr><th>Via pública</th><td>Cabos e ramais sem cruzar lotes; o ramal termina no padrão de entrada, no alinhamento do lote</td></tr>
-                <tr><th>Tensões</th><td>Primária de 13,8 kV e secundária de 127/220 V</td></tr>
-                <tr><th>Demanda</th><td>1,2 a 2,8 kVA por imóvel, pela área construída; acima de 300 m², 0,012 kVA/m²; mais 20% de reserva</td></tr>
-                <tr><th>Imóveis</th><td>Edificações a partir de 30 m²; as menores contam como anexo do imóvel vizinho</td></tr>
-                <tr><th>Queda de tensão</th><td>Até 4% na rede secundária e 1% no ramal</td></tr>
-                <tr><th>Cabos secundários</th><td>35 mm² para até 20 kVA e 70 mm² para até 45 kVA por trecho</td></tr>
-                <tr><th>Folga ao solo</th><td>6,0 m na primária e 5,5 m na secundária, com a flecha de cada vão</td></tr>
-                <tr><th>Afastamentos</th><td>Copas: 1,0 m da primária compacta e 0,5 m da secundária. Fachadas: 1,5 m da primária</td></tr>
-                <tr><th>Iluminação</th><td>LED de 100 W nas vias principais e 60 W nas demais, com pelo menos 15 m entre luminárias</td></tr>
-                <tr><th>Conexão</th><td>Ponto adotado numa das extremidades do bairro, a confirmar com a concessionária</td></tr>
+                <tr><th>Estruturas primárias</th><td>11 CE1, 5 CE1S, 4 CE2, 2 CE4, 1 CE3-CE3, 1 CE2.3, 3 CE3 e 3 CEJ2</td></tr>
+                <tr><th>Espaçadores</th><td>88 losangulares, um a cada 8 m de primária</td></tr>
+                <tr><th>Proteção</th><td>18 para-raios de média tensão, 15 de baixa tensão e 15 chaves fusíveis</td></tr>
+                <tr><th>Ramais</th><td>190 ligações, 1.940 m no total</td></tr>
+                <tr><th>Iluminação</th><td>76 luminárias LED, com a potência do projeto luminotécnico</td></tr>
+                <tr><th>Poda</th><td>10 copas, com altura e posição</td></tr>
               </tbody>
             </table>
-            <p class="small muted" style="margin-top:14px">Valores adotados no anteprojeto. No projeto executivo, demanda, estruturas, cabos e afastamentos seguem as normas técnicas e os padrões da concessionária.</p>
+            <p class="small muted" style="margin-top:14px">Cabos com 3% de folga sobre o comprimento medido no traçado.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ PREMISSAS ============ -->
+    <section class="section section--paper" id="premissas">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Premissas e base normativa</span>
+          <h2 class="h2">De onde vem <em>cada número</em></h2>
+          <p class="lead">As premissas seguem as normas de distribuição da Cemig para redes aéreas urbanas: o manual de projetos (<span class="nw">ND-3.1</span>), as instalações básicas das redes convencional, compacta e isolada (<span class="nw">ND-2.1</span>, <span class="nw">ND-2.9</span> e <span class="nw">ND-2.7</span>) e o fornecimento em baixa tensão (<span class="nw">ND-5.1</span>). O que é escolha nossa está marcado como adotado.</p>
+        </div>
+        <div class="split" style="align-items:start">
+          <div class="reveal">
+            <h3 class="h3--plain" style="margin-bottom:16px">Carga, transformadores e cabos</h3>
+            <table class="attr-table premissas">
+              <caption class="sr-only">Premissas elétricas e suas fontes</caption>
+              <tbody>
+                <tr><th>Tensões</th><td>Primária de 13,8 kV, em rede compacta de 15 kV; secundária trifásica de 127/220 V<span class="fonte">ND-2.9, introdução; ND-5.1, 2.1</span></td></tr>
+                <tr><th>Demanda</th><td>Por lote, para loteamentos: 1,0 kVA até 400 m², 1,5 kVA de 400 a 600 m² e 2,0 kVA acima<span class="fonte">ND-3.1, Tab. 40</span></td></tr>
+                <tr><th>Lotes</th><td>Área de cada lote estimada pela divisão da quadra entre as edificações<span class="fonte">adotado</span></td></tr>
+                <tr><th>Cargas especiais</th><td>Edificações acima de 300 m²: 0,012 kVA/m², até o levantamento de carga no executivo<span class="fonte">adotado</span></td></tr>
+                <tr><th>Transformadores</th><td>Trifásicos de 45 e 75 kVA, perto do centro de carga, com carregamento inicial de até 80%<span class="fonte">ND-3.1, 1.4.1 a, b, f, j</span></td></tr>
+                <tr><th>Posição do trafo</th><td>Nunca em poste de esquina ou em estrutura de ângulo; 12 m e 600 daN<span class="fonte">ND-3.1, 1.2 d e 1.3.2 j, r</span></td></tr>
+                <tr><th>Extensão</th><td>No máximo 160 m do transformador ao último poste, em circuito trifásico<span class="fonte">ND-3.1, 1.3.4</span></td></tr>
+                <tr><th>Cabos secundários</th><td>Mínimo de 3×1×70 + 70 mm² em loteamentos; tronco de 3×1×120 + 70 mm² nos trafos de 75 kVA<span class="fonte">ND-3.1, 1.3.4, Tab. 4 e item b</span></td></tr>
+                <tr><th>Queda de tensão</th><td>Até 5% com o transformador, o limite mais restritivo da norma; 2% para o trafo quando não calculado; coeficientes de 0,1165 e 0,0721 %/(kVA·100 m)<span class="fonte">ND-3.1, Cálculo de tensão, a e d; Tab. 10</span></td></tr>
+                <tr><th>Proteção</th><td>Para-raios de média tensão nos trafos e nos fins de rede; de baixa tensão em todo trafo<span class="fonte">ND-3.1, 1.6 a e 2.2.8</span></td></tr>
+                <tr><th>Ramais</th><td>Até 30 m da base do poste ao limite do lote, sem cortar terrenos de terceiros nem passar sobre áreas construídas<span class="fonte">ND-5.1, 5.1.3.4 e 5.1.3.6</span></td></tr>
+                <tr><th>Iluminação</th><td>Uma luminária LED por poste; potência pelo projeto luminotécnico<span class="fonte">adotado; NBR 5101 no executivo</span></td></tr>
+                <tr><th>Conexão</th><td>Ponto hipotético numa das extremidades do bairro<span class="fonte">adotado; a confirmar com a distribuidora</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="reveal">
+            <h3 class="h3--plain" style="margin-bottom:16px">Locação, postes e distâncias</h3>
+            <table class="attr-table premissas">
+              <caption class="sr-only">Premissas de locação, mecânicas e de distâncias e suas fontes</caption>
+              <tbody>
+                <tr><th>Mapa temático</th><td>SAM 3.1 sobre o ortomosaico de 5 e 10 cm; meios-fios ajustados como retas paralelas<span class="fonte">adotado</span></td></tr>
+                <tr><th>Posição dos postes</th><td>0,35 m do meio-fio em calçada de até 2,50 m e 0,50 m nas mais largas<span class="fonte">ND-2.1, folha 2-1</span></td></tr>
+                <tr><th>Lado e esquinas</th><td>Um poste por esquina, vãos iguais na quadra, mesmo lado da rua; oeste e norte como desempate do lado com mais imóveis<span class="fonte">ND-3.1, Locação de postes, b, c, d, e, g, h, k; desempate adotado</span></td></tr>
+                <tr><th>Vãos</th><td>Até 40 m; a norma pede vão médio de cerca de 40 m e admite até 45 m na rede compacta<span class="fonte">ND-3.1, Vão, a e b</span></td></tr>
+                <tr><th>Postes</th><td>Concreto de seção circular, também nas esquinas; mínimo de 11 m e 12 m com equipamento<span class="fonte">ND-3.1, 1.1 a, d, 1.2 e 1.3.2 a</span></td></tr>
+                <tr><th>Engastamento</th><td>1,80 m até 300 daN, 2,20 m em 600 daN e 2,30 m em 1.000 daN<span class="fonte">ND-3.1, Tab. 24</span></td></tr>
+                <tr><th>Fixação</th><td>Primária a 0,50 m do topo e secundária 1,30 m abaixo, ou a 1,20 m do topo sem primária; secundária a 7,0 m do solo ou mais<span class="fonte">adotado; ND-3.1, 1.2; ND-2.7, cap. 3; ND-2.9, p. 2-3</span></td></tr>
+                <tr><th>Flechas</th><td>Tabelas de flecha final a 50 °C do cabo compacto de 50 mm² e do multiplexado de 70 mm²<span class="fonte">ND-2.9, cap. 11; ND-2.7, cap. 5</span></td></tr>
+                <tr><th>Folga ao solo</th><td>Ruas: 6,0 m na primária e 5,5 m na secundária, com a flecha de cada vão<span class="fonte">ND-2.9, p. 2-3, com base na NBR 15992</span></td></tr>
+                <tr><th>Fachadas</th><td>Primária a 1,0 m de paredes e 1,5 m de janelas e sacadas, na horizontal; dispensado quando o cabo passa 3,0 m acima do telhado<span class="fonte">ND-2.9, p. 2-2</span></td></tr>
+                <tr><th>Estruturas</th><td>Pela deflexão (CE1S, CE1, CE2, CE4, CE3-CE3) e pela distância entre a fachada e o meio-fio; CE1S intercalada; trafo em CEJ2 ou CE3<span class="fonte">ND-3.1, Tab. 35 e 28; ND-2.9, caps. 3, 5 e 6</span></td></tr>
+                <tr><th>Espaçadores</th><td>A cada 7 a 10 m ao longo do vão da primária compacta<span class="fonte">ND-2.9, cap. 3, nota 2</span></td></tr>
+                <tr><th>Vegetação</th><td>Sem contato permanente; envelope de 1,0 m na compacta, 0,5 m na secundária e 2,0 m para o cabo nu<span class="fonte">ND-2.9, introdução; envelopes adotados</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="small muted reveal" style="margin-top:24px">Anteprojeto sobre levantamento real, para estudo e orçamento. O projeto executivo confirma as cargas, o ponto de conexão, a poda e as distâncias em campo e segue para aprovação na distribuidora.</p>
       </div>
     </section>
 
@@ -352,9 +403,9 @@
         </div>
         <div class="steps">
           <div class="step reveal"><span class="step__n">01</span><h3>Voo e nuvem</h3><p>Voo fotogramétrico com pontos de controle e nuvem de pontos classificada em solo, vegetação, edificações, veículos e estruturas.</p></div>
-          <div class="step reveal"><span class="step__n">02</span><h3>Base 3D</h3><p>Modelo de terreno, altura das copas e das fachadas, mapa temático do SAM 3.1 com leito e calçadas, eixos das ruas e cadastro dos imóveis.</p></div>
-          <div class="step reveal"><span class="step__n">03</span><h3>Projeto</h3><p>Postes junto ao meio-fio, transformadores pela carga, cabos pela queda de tensão e rede primária até o ponto de conexão.</p></div>
-          <div class="step reveal"><span class="step__n">04</span><h3>Conferência</h3><p>Folga ao solo, copas e fachadas checadas vão a vão na nuvem, com a lista de poda e os quantitativos.</p></div>
+          <div class="step reveal"><span class="step__n">02</span><h3>Base 3D</h3><p>Terreno, altura das copas e das fachadas, ortomosaico de 5 cm segmentado pelo SAM 3.1, meios-fios ajustados em retas, eixos, calçadas e quadras.</p></div>
+          <div class="step reveal"><span class="step__n">03</span><h3>Projeto</h3><p>Postes pela norma de locação, demanda pela tabela por lote, transformadores pelo carregamento e pela extensão, cabos pela queda de tensão e primária até o ponto de conexão.</p></div>
+          <div class="step reveal"><span class="step__n">04</span><h3>Conferência</h3><p>Folga ao solo com a flecha de cada vão, fachadas, estruturas pelas tabelas da norma e copas no envelope do cabo, com a lista de poda e os quantitativos.</p></div>
         </div>
       </div>
     </section>
@@ -371,7 +422,7 @@
           <div class="app reveal"><b>Reforma de redes urbanas</b><span>O que existe e a rede nova sobre a mesma base 3D, quadra a quadra.</span></div>
           <div class="app reveal"><b>Conversão para rede compacta</b><span>Vãos com conflito de copa medidos, para priorizar onde trocar o cabo nu.</span></div>
           <div class="app reveal"><b>Iluminação pública</b><span>Postes, luminárias e potência por via, com a lista para o orçamento.</span></div>
-          <div class="app reveal"><b>Estudo de carga</b><span>Demanda de cada imóvel pela área construída, para redistribuir ou trocar transformadores.</span></div>
+          <div class="app reveal"><b>Estudo de carga</b><span>Demanda de cada imóvel pela tabela da norma ou pela área construída, para redistribuir ou trocar transformadores.</span></div>
           <div class="app reveal"><b>Poda e manutenção</b><span>Copas que tocam a rede, com altura e posição, para a equipe de poda.</span></div>
         </div>
       </div>
@@ -392,12 +443,12 @@
           <table class="attr-table">
             <caption class="sr-only">Arquivos entregues</caption>
             <tbody>
-              <tr><th>rede.dxf</th><td>Planta em camadas: rede primária, secundária, ramais, postes, transformadores, eixos de rua e edificações</td></tr>
-              <tr><th>rede.gpkg</th><td>Postes, vãos, ramais e transformadores com os atributos, para SIG</td></tr>
-              <tr><th>postes.csv</th><td>Número, altura, esforço, estrutura, função e cota de cada poste</td></tr>
-              <tr><th>materiais</th><td>Postes, transformadores, cabos, ramais, estruturas e luminárias</td></tr>
-              <tr><th>interferencias</th><td>Vãos com copa ou fachada no envelope do cabo, com altura e posição</td></tr>
-              <tr><th>rede.kml</th><td>A rede para conferir em campo, no celular</td></tr>
+              <tr><th>rede_bairro.dxf</th><td>Planta em camadas: primária, secundária, seccionamentos, ramais, postes com número, altura, esforço e estrutura, transformadores, leito, calçadas e edificações</td></tr>
+              <tr><th>rede_bairro.gpkg</th><td>Postes, vãos, ramais, transformadores, imóveis, leito, calçadas e quadras com os atributos, para SIG</td></tr>
+              <tr><th>postes.csv</th><td>Número, função, estrutura, deflexão, altura, esforço, circuito e cota de cada poste</td></tr>
+              <tr><th>vaos.csv</th><td>Comprimento, cabo, flecha, folga ao solo, seccionamento e interferências de cada vão</td></tr>
+              <tr><th>materiais.csv</th><td>Postes, transformadores, cabos, estruturas, proteção, luminárias e ramais</td></tr>
+              <tr><th>rede_bairro.kml</th><td>A rede para conferir em campo, no celular</td></tr>
               <tr><th>mdt · orto · nuvem</th><td>Modelo de terreno e ortomosaico em GeoTIFF e a nuvem classificada em LAZ</td></tr>
             </tbody>
           </table>
